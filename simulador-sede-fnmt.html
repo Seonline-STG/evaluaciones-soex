@@ -343,6 +343,189 @@ footer.footer { background: #073764; color: #fff; }
 #guide .g-tab.on { border-color: #f59e0b; color: #111; }
 #guide .g-card { background: #fffbea; border: 1px solid #f3df9c; border-radius: 8px; padding: 10px 12px; font-size: 12.5px; line-height: 1.45; }
 #guide code { background: #f3f4f6; padding: 0 4px; border-radius: 3px; font-size: 12px; }
+
+/* =====================================================================================
+   SITIOS EXTERNOS SIMULADOS (paso 5 del Módulo 1): buscador genérico y Sede de la AEAT
+   «Asistencia y Cita». Medidas tomadas de la web real (Bootstrap 4, Arial 16px).
+   ===================================================================================== */
+#ext { display: none; padding-top: 30px; min-height: 100vh; background: #fff; }
+body.ext-mode #ext { display: block; }
+body.ext-mode #banner, body.ext-mode #navigation, body.ext-mode #page, body.ext-mode #navOverlay,
+body.ext-mode #cookieBar, body.ext-mode #scrollTop { display: none !important; }
+.ax { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.2; color: #000; }
+.ax a, .ax .lnk { color: #005eb5; text-decoration: none; cursor: pointer; }
+.ax a:hover, .ax .lnk:hover { text-decoration: underline; }
+.ax-container { width: 100%; padding-left: 16px; padding-right: 16px; margin-left: auto; margin-right: auto; }
+@media (min-width: 768px)  { .ax-container { max-width: 720px; } }
+@media (min-width: 992px)  { .ax-container { max-width: 960px; } }
+@media (min-width: 1200px) { .ax-container { max-width: 1140px; } }
+@media (min-width: 1360px) { .ax-container { max-width: 1300px; } }
+@media (min-width: 1800px) { .ax-container { max-width: 1740px; } }
+.ax-row { display: flex; flex-wrap: wrap; margin-left: -16px; margin-right: -16px; }
+.ax-c9, .ax-c3, .ax-c4, .ax-c6, .ax-c5, .ax-c7, .ax-c8, .ax-c12 { width: 100%; padding: 0 16px; }
+@media (min-width: 768px) {
+  .ax-c3 { flex: 0 0 25%; max-width: 25%; } .ax-c4 { flex: 0 0 33.333%; max-width: 33.333%; }
+  .ax-c5 { flex: 0 0 41.667%; max-width: 41.667%; } .ax-c6 { flex: 0 0 50%; max-width: 50%; }
+  .ax-c7 { flex: 0 0 58.333%; max-width: 58.333%; } .ax-c8 { flex: 0 0 66.667%; max-width: 66.667%; }
+  .ax-c9 { flex: 0 0 75%; max-width: 75%; }
+}
+/* Cabecera institucional (logotipos sustituidos por marcadores) */
+.ax-hdr { background: #fff; }
+.ax-hdr .ax-sup { height: 62px; display: flex; align-items: center; justify-content: space-between; }
+.ax-hdr .ax-line { height: 8px; background: #005eb5; }
+.ax-ph { display: inline-grid; place-items: center; text-align: center; border: 2px dashed #9a9a9a; color: #666; font: 700 9.5px/1.15 Arial, sans-serif; text-transform: uppercase; letter-spacing: .3px; }
+.ax-ph-gob { width: 227px; height: 62px; background: #f6e7a6; border-color: #c9b25a; color: #6b5a12; }
+.ax-ph-aeat { width: 230px; height: 42px; margin-left: 4px; background: #eef3f9; border-color: #9fb3cc; color: #3b5675; }
+.ax-btn-area { display: inline-flex; align-items: center; gap: 8px; height: 50px; padding: 12px 16px; border-radius: 4px; background: #005eb5; color: #fff !important; font-weight: 400; box-shadow: 0 2px 4px rgba(0,0,0,.3); margin-right: 8px; white-space: nowrap; }
+.ax-btn-area:hover { background: #004d94; text-decoration: none !important; }
+.ax-fecha { font-size: 14px; color: #444; margin-right: 24px; white-space: nowrap; }
+.ax-lang { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; color: #333; }
+/* Barra de navegación azul de la Sede (portada y fichas) */
+.ax-nav { background: #005eb5; }
+.ax-nav .ax-container { display: flex; align-items: center; height: 62px; gap: 6px; }
+.ax-nav a.ax-nl { color: #fff; padding: 10px 14px; align-items: center; gap: 6px; white-space: nowrap; }
+.ax-nav a.ax-nl:not(.hidden) { display: inline-flex; }
+.ax-nav .ax-search { margin-left: auto; display: flex; height: 38px; width: 360px; max-width: 40vw; }
+.ax-nav .ax-search input { flex: 1; min-width: 0; border: 0; border-radius: 4px 0 0 4px; padding: 0 12px; font: 14px Arial, sans-serif; }
+.ax-nav .ax-search button { width: 44px; background: #fff; border-left: 1px solid #ccd6e0; border-radius: 0 4px 4px 0; display: grid; place-items: center; }
+/* Título, pestañas del asistente y tarjetas */
+.ax-title { font-size: 24px; font-weight: 500; color: #005eb5; line-height: 28.8px; margin: 32px 0 0; }
+.ax-tabs { display: flex; flex-wrap: wrap; margin: 32px 0 0 16px; padding: 0; list-style: none; }
+.ax-tabs a, .ax-tabs span { display: block; padding: 8px 16px; line-height: 19.2px; white-space: nowrap; }
+.ax-tabs .on { background: #004482; color: #fff !important; }
+.ax-tabs .off { color: #6c757d; cursor: default; }
+.ax-tabs a:not(.on):hover { text-decoration: underline; }
+.ax-card { background: #fff; border: 1px solid rgba(0,0,0,.125); border-radius: 4px; box-shadow: 0 .125rem .25rem rgba(0,0,0,.075); }
+.ax-card-body { padding: 20px; }
+.ax-alert { border: 1px solid #005eb5; border-radius: 4px; padding: 12px 20px; margin-bottom: 16px; }
+.ax-alert-info { background: #f1f8fe; }
+.ax-alert-white { background: #fff; margin-top: 4px; }
+.ax-alert p, .ax-alert div.t { font-size: 14px; line-height: 16.8px; }
+.ax-alert .j { text-align: justify; }
+.ax-alert h2 { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: #005eb5; margin: 8px 0 14px; }
+.ax-alert h3 { font-size: 16px; font-weight: 400; margin: 8px 0 18px; }
+/* Interruptores (custom-switch de Bootstrap: 28×16 px) */
+.ax-sw { position: relative; display: block; min-height: 24px; padding-left: 36px; cursor: pointer; user-select: none; }
+.ax-sw input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ax-sw .tr { position: absolute; left: 0; top: 1.6px; width: 28px; height: 16px; border-radius: 8px; border: 1px solid #adb5bd; background: #fff; transition: background .15s, border-color .15s; }
+.ax-sw .tr::after { content: ""; position: absolute; left: 1px; top: 1px; width: 12px; height: 12px; border-radius: 50%; background: #adb5bd; transition: transform .15s, background .15s; }
+.ax-sw input:checked + .tr { background: #004482; border-color: #004482; }
+.ax-sw input:checked + .tr::after { background: #fff; transform: translateX(12px); }
+.ax-sw input:focus-visible + .tr { box-shadow: 0 0 0 .2rem rgba(0,94,181,.25); }
+.ax-sw input:disabled + .tr { opacity: .5; } .ax-sw.dis { cursor: default; color: #6c757d; }
+/* Campos de formulario */
+.ax-lbl { display: block; margin-bottom: 8px; }
+.ax-req { color: #da291c; margin-left: 4px; }
+.ax-in { display: block; width: 100%; height: 45px; padding: 12px; border: 1px solid #ced4da; border-radius: 4px; color: #495057; font: 16px Arial, Helvetica, sans-serif; background: #fff; }
+.ax-in:focus { outline: 0; border-color: #36a1ff; box-shadow: 0 0 0 .2rem rgba(0,94,181,.25); }
+.ax-in.bad { border-color: #da291c; }
+.ax-in.ok { border-color: #28a745; }
+.ax-fb { display: none; margin-top: 4px; font-size: 13px; color: #da291c; }
+.ax-in.bad + .ax-fb { display: block; }
+select.ax-in { padding: 0 10px; }
+textarea.ax-in { height: 92px; resize: vertical; }
+.ax-flt { position: relative; }
+.ax-flt > .fl { position: absolute; left: 10px; top: -8px; padding: 0 4px; background: #fff; font-size: 12px; color: #444; line-height: 14px; }
+/* Botones */
+.ax-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 45px; padding: 12px 18px; border-radius: 4px; font: 16px Arial, Helvetica, sans-serif; border: 1px solid transparent; cursor: pointer; white-space: nowrap; }
+.ax-btn-p { background: #005eb5; border-color: #005eb5; color: #fff; }
+.ax-btn-p:hover { background: #004d94; }
+.ax-btn-p:disabled { opacity: .45; cursor: default; }
+.ax-btn-s { background: #6c757d; border-color: #6c757d; color: #fff; }
+.ax-btn-s:hover { background: #5a6268; }
+.ax-btn-o { background: #fff; border-color: #005eb5; color: #005eb5; height: 34px; padding: 6px 12px; font-size: 14px; min-width: 128px; }
+.ax-btn-o:hover { background: #005eb5; color: #fff; }
+.ax-btn-o.sel { background: #1e7e34; border-color: #1e7e34; color: #fff; }
+.ax-btn-w { width: 100%; }
+/* Paso «Para qué» */
+.ax-cats { list-style: none; margin: 0; padding: 0; }
+.ax-cats li > button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 10px; text-align: left; color: #000; font: 16px/1.2 Arial, sans-serif; }
+.ax-cats li > button:hover { background: #f1f8fe; }
+.ax-cats li > button.on { background: #004482; color: #fff; }
+.ax-more { margin-top: 10px; background: #e1effa; border: 1px solid #c3dcf2; border-radius: 3px; }
+.ax-more > button { width: 100%; text-align: left; padding: 12px 10px; font: 20px Arial, sans-serif; color: #1d4f86; }
+.ax-servs { list-style: none; margin: 0; padding: 0 8px 0 0; max-height: 330px; overflow: auto; }
+.ax-servs li { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+.ax-servs li > button.s { flex: 1; text-align: left; padding: 9px 10px; font: 16px/1.25 Arial, sans-serif; color: #000; border: 1px solid transparent; }
+.ax-servs li > button.s:hover { background: #f1f8fe; }
+.ax-servs li > button.s.on { background: #005eb5; color: #fff; }
+.ax-help { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #005eb5; color: #005eb5; font: 700 12px/15px Arial, sans-serif; text-align: center; }
+.ax-pop { position: absolute; z-index: 30; width: 300px; background: #fff; border: 1px solid rgba(0,0,0,.2); border-radius: 6px; box-shadow: 0 .25rem .75rem rgba(0,0,0,.15); padding: 10px 12px; font-size: 14px; line-height: 1.35; }
+/* Paso «Selección cita» */
+.ax-fbar { display: inline-flex; align-items: center; gap: 10px; height: 38px; padding: 0 12px; border: 1px solid #ced4da; border-radius: 4px; background: #fff; color: #005eb5; }
+.ax-badge { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: #005eb5; color: #fff; font-size: 12px; }
+.ax-sug-h { font-size: 16px; padding: 14px 20px; border-bottom: 1px solid #e3e3e3; }
+.ax-grp { padding: 10px 20px 12px; }
+.ax-grp:nth-child(even) { background: #f3f6f9; }
+.ax-grp .gt { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+.ax-slot { display: grid; grid-template-columns: 44px minmax(0,1fr) 200px 150px; align-items: center; gap: 12px; }
+.ax-slot .addr { font-size: 14px; line-height: 1.3; }
+.ax-slot .when { color: #005eb5; font-size: 15px; line-height: 1.3; text-align: left; }
+.ax-slot .when:hover { text-decoration: underline; }
+.ax-slot.chosen { outline: 2px solid #1e7e34; outline-offset: 4px; border-radius: 2px; }
+.ax-days { position: absolute; z-index: 40; width: 260px; max-height: 330px; overflow: auto; background: #fff; border: 1px solid #c8c8c8; box-shadow: 0 6px 18px rgba(0,0,0,.18); border-radius: 4px; padding: 8px 10px; }
+.ax-days .d { text-align: center; color: #555; font-size: 13px; margin: 8px 0 6px; }
+.ax-days .g { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.ax-days .g button { background: #004482; color: #fff; font: 12px Arial, sans-serif; padding: 5px 4px; border-radius: 3px; }
+.ax-days .g button:hover { background: #005eb5; }
+/* Ventanas modales (Dónde ir, Filtros) */
+.ax-modal { position: fixed; inset: 0; z-index: 820; background: rgba(0,0,0,.5); display: flex; align-items: flex-start; justify-content: center; padding-top: 80px; }
+.ax-modal .box { width: 500px; max-width: calc(100vw - 24px); max-height: calc(100vh - 110px); overflow: auto; background: #fff; border-radius: 4.8px; box-shadow: 0 .5rem 1rem rgba(0,0,0,.25); font-family: Arial, Helvetica, sans-serif; }
+.ax-modal .hd { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid #dee2e6; font-size: 17px; font-weight: 700; }
+.ax-modal .hd button { font-size: 26px; line-height: 1; color: #555; width: 32px; height: 32px; }
+.ax-modal .bd { padding: 18px 16px; }
+.ax-ac { position: relative; }
+.ax-ac ul { position: absolute; left: 0; right: 0; top: 100%; z-index: 5; max-height: 260px; overflow: auto; margin: 2px 0 0; padding: 4px 0; list-style: none; background: #fff; border: 1px solid #ced4da; border-radius: 0 0 4px 4px; box-shadow: 0 6px 12px rgba(0,0,0,.12); }
+.ax-ac.flow ul { position: static; box-shadow: none; margin-top: 4px; max-height: 300px; }
+.ax-ac li { padding: 7px 14px; font-size: 14px; cursor: pointer; }
+.ax-ac li:hover, .ax-ac li.act { background: #e9f2fb; }
+.ax-fs { border: 1px solid #ced4da; border-radius: 4px; padding: 6px 14px 10px; margin: 0 0 14px; }
+.ax-fs legend { font-size: 12px; color: #444; padding: 0 4px; }
+.ax-fs .ax-sw { margin-top: 8px; }
+/* Confirmación */
+.ax-ok-h { display: flex; align-items: center; gap: 14px; font-size: 24px; font-weight: 700; color: #005eb5; }
+.ax-sum dt { font-weight: 700; margin-top: 16px; }
+.ax-sum dd { margin: 2px 0 0; }
+/* Pie de página azul */
+.ax-foot { background: #005eb5; color: #fff; margin-top: 20px; }
+.ax-foot .ax-container { padding-top: 16px; padding-bottom: 16px; }
+.ax-foot h2 { font-size: 17.6px; font-weight: 500; line-height: 21.1px; margin: 0 0 16px; color: #fff; }
+.ax-foot a { display: block; color: #fff !important; margin-bottom: 8px; line-height: 19.2px; }
+.ax-foot .ext::after { content: ""; display: inline-block; width: 13px; height: 13px; margin-left: 5px; vertical-align: -1px; border: 1.6px solid #fff; border-radius: 1px; box-sizing: border-box; clip-path: polygon(0 0, 55% 0, 55% 30%, 30% 30%, 30% 70%, 70% 70%, 70% 45%, 100% 45%, 100% 100%, 0 100%); }
+/* Portada de la Sede de la AEAT */
+.ax-hero { position: relative; min-height: 295px; background: linear-gradient(110deg, #0c2d4f 0%, #24527d 45%, #6b8196 100%); color: #fff; overflow: hidden; }
+.ax-hero h1 { font-size: 32px; font-weight: 700; line-height: 1.2; margin: 0 0 10px; max-width: 520px; }
+.ax-tile { display: flex; gap: 16px; height: 100%; padding: 20px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.25); color: #000 !important; text-decoration: none !important; }
+.ax-tile:hover { box-shadow: 0 2px 10px rgba(0,0,0,.3); }
+.ax-tile h3 { font-size: 20.8px; line-height: 1.2; color: #005eb5; margin: 0 0 12px; font-weight: 400; }
+.ax-tile p { font-size: 14px; line-height: 1.3; }
+.ax-crumb { font-size: 14px; padding: 16px 0; }
+.ax-crumb a + span::before, .ax-crumb span + span::before { content: "/"; margin: 0 8px; color: #6c757d; }
+/* Buscador genérico (sin marcas) */
+.sx { font-family: Arial, Helvetica, sans-serif; color: #202124; }
+.sx-box { display: flex; align-items: center; gap: 10px; height: 46px; border: 1px solid #dfe1e5; border-radius: 24px; padding: 0 16px; background: #fff; }
+.sx-box:hover, .sx-box:focus-within { box-shadow: 0 1px 6px rgba(32,33,36,.28); border-color: transparent; }
+.sx-box input { flex: 1; min-width: 0; border: 0; outline: 0; font-size: 16px; background: transparent; }
+.sx-res { max-width: 652px; margin-bottom: 30px; }
+.sx-res .site { display: flex; align-items: center; gap: 10px; font-size: 14px; line-height: 1.3; }
+.sx-res .fav { width: 26px; height: 26px; border-radius: 50%; background: #f1f3f4; border: 1px solid #dadce0; display: grid; place-items: center; font: 700 10px Arial; color: #555; flex: none; }
+.sx-res .url { color: #4d5156; font-size: 12px; }
+.sx-res h3 { font-size: 20px; line-height: 1.3; color: #1a0dab; margin: 4px 0 3px; font-weight: 400; cursor: pointer; }
+.sx-res h3:hover { text-decoration: underline; }
+.sx-res p { font-size: 14px; line-height: 1.58; color: #4d5156; }
+.sx-links { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 40px; margin: 10px 0 0 18px; }
+.sx-links a { color: #1a0dab; font-size: 16px; cursor: pointer; }
+/* Pantallas estrechas (la Sede real también se adapta al móvil) */
+@media (max-width: 767px) {
+  .ax-ph-gob { width: 118px; height: 46px; font-size: 7.5px; } .ax-ph-aeat { width: 118px; height: 34px; font-size: 7.5px; }
+  .ax-nav .ax-container { gap: 0; } .ax-nav a.ax-nl { padding: 10px 8px; font-size: 14px; } .ax-nav .ax-search { width: 160px; max-width: 45vw; }
+  .ax-slot { grid-template-columns: 38px minmax(0,1fr); } .ax-slot .when, .ax-slot .ax-btn-o { grid-column: 2; justify-self: start; }
+  .sx-pad { padding-left: 16px !important; } .ax-hero h1 { font-size: 24px; }
+}
+/* Tarjeta flotante de ayuda del simulador en las webs externas */
+#extHint { position: fixed; right: 18px; bottom: 18px; z-index: 780; width: 380px; max-width: calc(100vw - 36px); font: 13px/1.45 Arial, sans-serif; }
+#extHint .card { background: #fffbea; border: 2px dashed #e0b100; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.18); padding: 12px 14px; color: #1b1b1b; }
+#extHint .pill { display: inline-flex; align-items: center; gap: 6px; background: #1b1b1b; color: #ffd23f; border-radius: 16px; padding: 7px 12px; font-weight: 700; box-shadow: 0 6px 16px rgba(0,0,0,.25); }
 </style>
 </head>
 <body class="font-sede text-fnmt-text bg-white">
@@ -366,6 +549,9 @@ footer.footer { background: #073764; color: #fff; }
   </button>
   <button class="sb-btn" data-tool="mail" title="Correo electrónico simulado del alumno">
     <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5h18v14H3V5zm2 2v.5l7 4.6 7-4.6V7H5zm14 2.9-7 4.6-7-4.6V17h14V9.9z"/></svg>Correo <span id="mailBadge" class="sb-badge" hidden>0</span>
+  </button>
+  <button class="sb-btn hidden sm:inline-flex" data-tool="buscador" title="Buscador de internet (para llegar a la Sede de la Agencia Tributaria)">
+    <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="m15.5 15.5 5.5 5.5" stroke="currentColor" stroke-width="2.6"/></svg>Buscador
   </button>
   <button class="sb-btn hidden sm:inline-flex" data-tool="office" title="Oficina de Acreditación de Identidad simulada">
     <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 2 7v2h20V7L12 2zM4 11v7h2v-7H4zm5 0v7h2v-7H9zm4 0v7h2v-7h-2zm5 0v7h2v-7h-2zM2 20v2h20v-2H2z"/></svg>Oficina
@@ -648,7 +834,7 @@ footer.footer { background: #073764; color: #fff; }
         <h2 class="c-h2">Software necesario para la solicitud del certificado</h2>
         <p class="c-p"><b>CONFIGURADOR FNMT-RCM</b></p>
         <p class="c-p">Programa de la FNMT-RCM que crea las claves del certificado en tu ordenador. Es compatible con los navegadores y sistemas operativos habituales.</p>
-        <p class="c-p"><b>Tras instalarla no hace falta abrirla: el navegador la lanzará cuando la necesite.</p>
+        <p class="c-p"><b>Tras instalarla no hace falta abrirla: el navegador la lanzará cuando la necesite.</b></p>
         <p class="c-p"><a class="c-link" href="#" data-modal="modalConfigurador">Área de Descarga de Configurador FNMT</a></p>
       </div>
       <div class="w-full md:w-1/4 px-[15px]" data-related="pf"></div>
@@ -744,8 +930,8 @@ footer.footer { background: #073764; color: #fff; }
         </div>
         <div class="mt-[28px] p-[14px] rounded-[6px] border-2 border-dashed border-[#e0b100] bg-[#fffbea] text-[14px]">
           <span class="sim-chip">Simulador</span>
-          <span class="ml-1">En la vida real este paso se hace en persona. Aquí puedes practicarlo en la oficina simulada:</span>
-          <button class="sim-btn ml-1 mt-2 sm:mt-0" data-tool="office">Ir a la Oficina de Acreditación (simulada)</button>
+          <span class="ml-1">Procedimiento de la gestoría: <b>paso 5</b>, llamar al cliente y pedirle cita previa en la Agencia Tributaria (buscador → Sede de la AEAT → Asistencia y Cita); <b>paso 6</b>, el cliente acude a la cita en persona.</span>
+          <div class="mt-2 flex flex-wrap gap-2"><button class="sim-btn" data-tool="buscador">Paso 5 · Pedir la cita (abrir el buscador)</button><button class="sim-btn" data-goto="tool:ficha">Ficha del cliente</button><button class="sim-btn" data-tool="office">Paso 6 · Ir a la oficina</button></div>
         </div>
       </div>
       <div class="w-full md:w-1/4 px-[15px]" data-related="pf"></div>
@@ -891,7 +1077,7 @@ footer.footer { background: #073764; color: #fff; }
         <h2 class="c-h2">Software necesario para la solicitud del certificado</h2>
         <p class="c-p"><b>CONFIGURADOR FNMT-RCM</b></p>
         <p class="c-p">Programa de la FNMT-RCM que crea las claves del certificado en tu ordenador. Es compatible con los navegadores y sistemas operativos habituales.</p>
-        <p class="c-p"><b>Tras instalarla no hace falta abrirla: el navegador la lanzará cuando la necesite.</p>
+        <p class="c-p"><b>Tras instalarla no hace falta abrirla: el navegador la lanzará cuando la necesite.</b></p>
         <p class="c-p"><a class="c-link" href="#" data-modal="modalConfigurador">Área de Descarga de Configurador FNMT</a></p>
         <p class="c-p"><b>AUTOFIRMA</b></p>
         <p class="c-p">Herramienta de firma electrónica de la Administración (Ministerio de Hacienda y Función Pública). Se abre desde el navegador cuando un trámite pide firmar.</p>
@@ -1150,6 +1336,19 @@ footer.footer { background: #073764; color: #fff; }
 <div id="ovl"></div>
 <!-- Avisos breves -->
 <div class="toast-wrap" id="toasts" aria-live="polite"></div>
+
+<!-- =====================================================================================
+     ======  VISTA 15 · WEBS EXTERNAS SIMULADAS (paso 5 del Módulo 1: cita previa)  ======
+     Buscador genérico → Sede de la Agencia Tributaria → «Asistencia y Cita»
+     (Para quién · Para qué · Selección cita · Confirmación). El contenido lo genera
+     70_aeat.js según la ruta #/ext/…  Logotipos y fotografías: marcadores genéricos.
+     ===================================================================================== -->
+<div id="ext" class="ax" aria-live="polite">
+  <div id="extPage"></div>
+</div>
+<!-- Tarjeta de ayuda del simulador (no existe en las webs reales) -->
+<aside id="extHint" hidden aria-label="Ayuda del simulador"></aside>
+<!-- ==============================  FIN VISTA 15  ============================== -->
 
 <!-- =====================================================================================
      LÓGICA DE LA APLICACIÓN (Vanilla JS)
@@ -1647,6 +1846,11 @@ const Router = {
   go(path) { if (Router.current() === path) Router.render(); else location.hash = '#' + path; },
   render() {
     const path = Router.current(); Router.path = path;
+    /* Webs externas simuladas (buscador y Sede de la AEAT, paso 5 del Módulo 1) */
+    const ext = path.startsWith('/ext/');
+    document.body.classList.toggle('ext-mode', ext);
+    if (ext) { Ext.render(path); Guide.onRoute(path); return; }
+    $('#extHint').hidden = true;
     const r = ROUTES[path] || { view: 'generic' };
     $$('[data-view]').forEach((s) => { s.hidden = s.dataset.view !== r.view; });
     $('#crumbs').hidden = r.view === 'inicio';
@@ -2710,6 +2914,7 @@ document.addEventListener('click', (e) => {
   e.preventDefault();
   const p = g.dataset.goto;
   if (p === 'tool:office') return Office.open();
+  if (p === 'tool:ficha') return AxFicha.open();
   Router.go(p);
 });
 
@@ -2727,7 +2932,7 @@ const Office = {
   },
   step1(t) {
     t.q('[data-b]').innerHTML = `<h3 class="text-[18px] font-semibold mb-1">1 · Elige una oficina</h3>
-      <p class="text-[#555] mb-4">Acude en persona con tu <b>código de solicitud</b> y tu <b>documento de identidad original y en vigor</b>. En la vida real, muchas oficinas requieren cita previa.</p>
+      <p class="text-[#555] mb-4">Acude en persona con tu <b>código de solicitud</b> y tu <b>documento de identidad original y en vigor</b>. En la Agencia Tributaria solo se atiende <b>con cita previa</b> (paso 5 del procedimiento).</p>
       <div class="grid sm:grid-cols-2 gap-3">${Office.OFICINAS.map(([k, n, d]) => `<button class="text-left border border-[#d6d6d6] rounded-[8px] p-[14px] hover:border-[#073763] hover:bg-[#f3f7fc]" data-of="${k}"><div class="font-semibold">${esc(n)}</div><div class="text-[12.5px] text-[#666]">${esc(d) || '&nbsp;'}</div></button>`).join('')}</div>`;
     t.qa('[data-of]').forEach((b) => { b.onclick = () => Office.step2(t, b.dataset.of); });
   },
@@ -3034,7 +3239,8 @@ const GUIDE_STEPS = {
     ['solicitud', 'Pulsar «Solicitar Certificado» y rellenar NIF/NIE, primer apellido y correo (dos veces). Leer y aceptar las condiciones y «Enviar petición».', P_PFS + '/solicitar-certificado'],
     ['password', 'Autorizar el Configurador y crear la contraseña de la solicitud (no se puede recuperar).', P_PFS + '/solicitar-certificado'],
     ['codigo', 'Recibir el correo con el Código de Solicitud y conservarlo.', 'tool:mail'],
-    ['acreditacion', 'Acreditar la identidad en una Oficina de Registro con el código y el DNI/NIE original en vigor.', 'tool:office'],
+    ['cita', 'Llamar al cliente y pedirle cita previa en la Agencia Tributaria. Buscador → Sede de la AEAT → Asistencia y Cita → Identificación electrónica → Certificado electrónico FNMT para personas físicas → provincia, oficina, día y hora (con el cliente al teléfono) → su teléfono y su correo.', '/ext/buscador'],
+    ['acreditacion', 'Acudir a la cita en la oficina. Va el titular en persona con el código de solicitud y el DNI/NIE original en vigor (Oficina → Ir a la cita).', 'tool:office'],
     ['descarga', 'Descargar el certificado desde el MISMO equipo y navegador: NIF/NIE, primer apellido, código y condiciones.', P_PFS + '/descargar-certificado'],
     ['export', 'Exportar la copia .PFX marcando «Sí, exportar la clave privada» (Configuración → Privacidad y seguridad → Seguridad → Gestionar certificados).', 'tool:chrome'],
     ['custodia', 'Guardar la copia en la carpeta «Firma Digital» del cliente con el nombre y el NIF del titular.', 'tool:files']
@@ -3108,7 +3314,7 @@ const Guide = {
       <div class="g-card mt-4">${tab === 'pf'
         ? '<b>Errores frecuentes del manual:</b> cambiar de ordenador/navegador entre solicitud y descarga; no recibir el correo (revisa spam); no tener el Configurador; olvidar la contraseña de la solicitud; exportar sin la clave privada.'
         : '<b>Recuerda:</b> los administradores mancomunados, apoderados o consejeros NO pueden usar esta vía. El certificado personal debe tener menos de 5 años desde la identificación presencial. La contraseña estándar interna de exportación no se incluye en el simulador: usa la que te indique tu responsable.'}</div>`;
-    $$('#guideBody [data-ggo]').forEach((g) => { g.onclick = () => { const p = g.dataset.ggo; if (p.startsWith('tool:')) ({ mail: Mail.open, office: Office.open, chrome: Browser.open, files: Files.open })[p.slice(5)](); else Router.go(p); }; });
+    $$('#guideBody [data-ggo]').forEach((g) => { g.onclick = () => { const p = g.dataset.ggo; if (p.startsWith('tool:')) ({ mail: Mail.open, office: Office.open, chrome: Browser.open, files: Files.open, ficha: () => AxFicha.open() })[p.slice(5)](); else Router.go(p); }; });
   },
   datosHTML() {
     const e = PRACTICA.pfEjemplo;
@@ -3117,11 +3323,11 @@ const Guide = {
       return `<tr><td class="font-mono pr-2 align-top">${nif}</td><td class="align-top"><b>${esc(r.razon)}</b><br><span class="text-[11.5px] text-[#555]">${esc(cargos)}<br>${esc(r.dom.dir)}, ${r.dom.cp} ${esc(r.dom.ciudad)} (${esc(r.dom.prov)})</span></td></tr>`;
     }).join('') + Object.entries(PRACTICA.noInscritas).map(([nif, n]) => `<tr><td class="font-mono pr-2 align-top">${nif}</td><td><b>${esc(n)}</b><br><span class="text-[11.5px] text-[#555]">asociación (no inscrita en el Registro Mercantil)</span></td></tr>`).join('');
     const certs = storeNow().map((c) => `<li class="mb-1"><b>${esc(c.cn)}</b><br><span class="text-[11.5px] text-[#555]">${esc(c.emisor)} · válido hasta ${fmtDate(c.hasta)}${c.ident ? ` · identificación ${fmtDate(c.ident)}` : ''}${c.renovado ? ' · obtenido por renovación' : ''}</span></li>`).join('') || '<li>Ninguno</li>';
-    const reqs = [...S.pf.map((r) => `Ciudadano · ${r.nif} · código ${r.codigo} · ${r.estado} · equipo ${r.machine}`), ...S.raus.map((r) => `Representante · ${r.entidad.nif} · código ${r.codigo} · ${r.estado}${r.pagado ? ' · pagado' : ''} · equipo ${r.machine}`)];
+    const reqs = [...S.aeat.citas.map((c) => `Cita AEAT · ${c.titular.nif} · ${axCorta(new Date(c.start))} ${axFranja(c.start).split(' a ')[0]} · ${c.of.nombre} · ${c.estado}`), ...S.pf.map((r) => `Ciudadano · ${r.nif} · código ${r.codigo} · ${r.estado} · equipo ${r.machine}`), ...S.raus.map((r) => `Representante · ${r.entidad.nif} · código ${r.codigo} · ${r.estado}${r.pagado ? ' · pagado' : ''} · equipo ${r.machine}`)];
     return `<div class="g-card mb-3"><b>Usa siempre datos ficticios.</b> Nada de lo que escribas sale de tu navegador.</div>
       <h4 class="font-semibold mb-1">Módulo 1 · Persona de práctica</h4>
-      <p class="text-[12.5px] mb-1">${e.nombre} ${e.ap1} ${e.ap2} · NIF <code>${e.nif}</code> · correo <code>${e.email}</code></p>
-      <div class="flex flex-wrap gap-2 mb-3"><button class="sim-btn" data-fill>Rellenar el formulario de solicitud</button><button class="sim-btn" data-gen>Generar otro NIF ficticio</button></div>
+      <p class="text-[12.5px] mb-1">${e.nombre} ${e.ap1} ${e.ap2} · NIF <code>${e.nif}</code> · correo <code>${e.email}</code> · móvil <code>${e.tel}</code> · vive en ${e.domicilio.mun} (CP ${e.domicilio.cp})</p>
+      <div class="flex flex-wrap gap-2 mb-3"><button class="sim-btn" data-fill>Rellenar el formulario de solicitud</button><button class="sim-btn" data-gen>Generar otro NIF ficticio</button><button class="sim-btn" data-ficha>Ficha del cliente (llamada · paso 5)</button></div>
       <p class="text-[12px] text-[#555] mb-3" data-gennif></p>
       <h4 class="font-semibold mb-1">Módulo 2 · Registro Mercantil simulado</h4>
       <table class="text-[12.5px] mb-2"><tbody>${reg}</tbody></table>
@@ -3142,6 +3348,7 @@ const Guide = {
       $('#pf_nif').value = e.nif; $('#pf_ap1').value = e.ap1; $('#pf_mail').value = e.email; $('#pf_mail2').value = e.email;
       toast('Formulario rellenado con la persona de práctica. Falta leer y aceptar las condiciones.');
     };
+    b.querySelector('[data-ficha]').onclick = () => AxFicha.open();
     b.querySelector('[data-gen]').onclick = () => { b.querySelector('[data-gennif]').innerHTML = `NIF ficticio válido: <code>${Val.genNIF()}</code>`; };
     b.querySelector('#gMachine').onchange = (ev) => {
       S.machine = ev.target.value; $('#sbMachine').textContent = S.machine; S.clientCert = null;
@@ -3159,7 +3366,7 @@ $('#guideClose').onclick = () => Guide.toggle(false);
 document.addEventListener('click', (e) => {
   const t = e.target.closest('[data-tool]'); if (!t) return;
   e.preventDefault();
-  const map = { guide: () => Guide.toggle(), mail: Mail.open, office: Office.open, chrome: Browser.open, files: Files.open, clock: () => Clock.advance(60) };
+  const map = { guide: () => Guide.toggle(), mail: Mail.open, office: Office.open, chrome: Browser.open, files: Files.open, clock: () => Clock.advance(60), buscador: () => Router.go('/ext/buscador') };
   if (map[t.dataset.tool]) map[t.dataset.tool]();
 });
 /* Enlaces de la Sede real que no forman parte del simulador */
@@ -3168,6 +3375,984 @@ document.addEventListener('click', (e) => {
   e.preventDefault();
   toast(`<b>${esc(a.dataset.ext || 'Enlace')}</b>: enlace de la Sede real no incluido en el simulador.`);
 });
+
+/* =====================================================================================
+   70 · PASO 5 DEL MÓDULO 1 · CITA PREVIA EN LA AGENCIA TRIBUTARIA (simulación)
+   Recorrido realista: buscador → Sede de la AEAT → «Asistencia y Cita» (Para quién ·
+   Para qué · Selección cita · Confirmación) → correo de confirmación → acudir a la
+   cita en la oficina. En la vida real este paso se hace AL TELÉFONO CON EL CLIENTE:
+   el simulador no simula la llamada, pero la ficha del cliente recoge lo que diría.
+   · Oficinas de Madrid: direcciones públicas del buscador de oficinas de la AEAT.
+   · Resto de provincias: oficinas de ejemplo, marcadas como tales.
+   · Textos explicativos redactados para el simulador; logotipos sustituidos por marcadores.
+   ===================================================================================== */
+
+/* ------------------------------ 70.1 Provincias y oficinas ------------------------------ */
+/* código INE → [NOMBRE EN EL LISTADO, nombre en direcciones, capital, otras 2 localidades] */
+const AX_PROV = {
+  '01': ['ARABA/ÁLAVA', 'Araba/Álava', 'Vitoria-Gasteiz', 'Laudio/Llodio', 'Amurrio'],
+  '02': ['ALBACETE', 'Albacete', 'Albacete', 'Hellín', 'Villarrobledo'],
+  '03': ['ALICANTE', 'Alicante', 'Alicante/Alacant', 'Elche/Elx', 'Benidorm'],
+  '04': ['ALMERÍA', 'Almería', 'Almería', 'El Ejido', 'Roquetas de Mar'],
+  '05': ['ÁVILA', 'Ávila', 'Ávila', 'Arévalo', 'Arenas de San Pedro'],
+  '06': ['BADAJOZ', 'Badajoz', 'Badajoz', 'Mérida', 'Don Benito'],
+  '07': ['I. BALEARS', 'Illes Balears', 'Palma', 'Manacor', 'Eivissa'],
+  '08': ['BARCELONA', 'Barcelona', 'Barcelona', "L'Hospitalet de Llobregat", 'Sabadell'],
+  '09': ['BURGOS', 'Burgos', 'Burgos', 'Miranda de Ebro', 'Aranda de Duero'],
+  '10': ['CÁCERES', 'Cáceres', 'Cáceres', 'Plasencia', 'Navalmoral de la Mata'],
+  '11': ['CÁDIZ', 'Cádiz', 'Cádiz', 'Jerez de la Frontera', 'Algeciras'],
+  '12': ['CASTELLÓN', 'Castellón', 'Castellón de la Plana', 'Vila-real', 'Vinaròs'],
+  '13': ['CIUDAD REAL', 'Ciudad Real', 'Ciudad Real', 'Puertollano', 'Tomelloso'],
+  '14': ['CÓRDOBA', 'Córdoba', 'Córdoba', 'Lucena', 'Puente Genil'],
+  '15': ['A CORUÑA', 'A Coruña', 'A Coruña', 'Santiago de Compostela', 'Ferrol'],
+  '16': ['CUENCA', 'Cuenca', 'Cuenca', 'Tarancón', 'San Clemente'],
+  '17': ['GIRONA', 'Girona', 'Girona', 'Figueres', 'Blanes'],
+  '18': ['GRANADA', 'Granada', 'Granada', 'Motril', 'Baza'],
+  '19': ['GUADALAJARA', 'Guadalajara', 'Guadalajara', 'Azuqueca de Henares', 'Sigüenza'],
+  '20': ['GIPUZKOA', 'Gipuzkoa', 'Donostia-San Sebastián', 'Irun', 'Eibar'],
+  '21': ['HUELVA', 'Huelva', 'Huelva', 'Lepe', 'Almonte'],
+  '22': ['HUESCA', 'Huesca', 'Huesca', 'Monzón', 'Barbastro'],
+  '23': ['JAÉN', 'Jaén', 'Jaén', 'Linares', 'Úbeda'],
+  '24': ['LEÓN', 'León', 'León', 'Ponferrada', 'Astorga'],
+  '25': ['LLEIDA', 'Lleida', 'Lleida', 'Tàrrega', "La Seu d'Urgell"],
+  '26': ['LA RIOJA', 'La Rioja', 'Logroño', 'Calahorra', 'Haro'],
+  '27': ['LUGO', 'Lugo', 'Lugo', 'Monforte de Lemos', 'Viveiro'],
+  '28': ['MADRID', 'Madrid', 'Madrid', '', ''],
+  '29': ['MÁLAGA', 'Málaga', 'Málaga', 'Marbella', 'Vélez-Málaga'],
+  '30': ['MURCIA', 'Murcia', 'Murcia', 'Cartagena', 'Lorca'],
+  '31': ['NAVARRA', 'Navarra', 'Pamplona/Iruña', 'Tudela', 'Estella-Lizarra'],
+  '32': ['OURENSE', 'Ourense', 'Ourense', 'O Barco de Valdeorras', 'Verín'],
+  '33': ['ASTURIAS', 'Asturias', 'Oviedo', 'Gijón', 'Avilés'],
+  '34': ['PALENCIA', 'Palencia', 'Palencia', 'Guardo', 'Aguilar de Campoo'],
+  '35': ['LAS PALMAS', 'Las Palmas', 'Las Palmas de Gran Canaria', 'Arrecife', 'Puerto del Rosario'],
+  '36': ['PONTEVEDRA', 'Pontevedra', 'Pontevedra', 'Vigo', 'Vilagarcía de Arousa'],
+  '37': ['SALAMANCA', 'Salamanca', 'Salamanca', 'Béjar', 'Ciudad Rodrigo'],
+  '38': ['S.C. TENERIFE', 'Santa Cruz de Tenerife', 'Santa Cruz de Tenerife', 'San Cristóbal de La Laguna', 'Arona'],
+  '39': ['CANTABRIA', 'Cantabria', 'Santander', 'Torrelavega', 'Castro Urdiales'],
+  '40': ['SEGOVIA', 'Segovia', 'Segovia', 'Cuéllar', 'El Espinar'],
+  '41': ['SEVILLA', 'Sevilla', 'Sevilla', 'Dos Hermanas', 'Écija'],
+  '42': ['SORIA', 'Soria', 'Soria', 'Almazán', 'El Burgo de Osma'],
+  '43': ['TARRAGONA', 'Tarragona', 'Tarragona', 'Reus', 'Tortosa'],
+  '44': ['TERUEL', 'Teruel', 'Teruel', 'Alcañiz', 'Andorra'],
+  '45': ['TOLEDO', 'Toledo', 'Toledo', 'Talavera de la Reina', 'Illescas'],
+  '46': ['VALENCIA', 'Valencia', 'València', 'Gandia', 'Torrent'],
+  '47': ['VALLADOLID', 'Valladolid', 'Valladolid', 'Medina del Campo', 'Medina de Rioseco'],
+  '48': ['BIZKAIA', 'Bizkaia', 'Bilbao', 'Barakaldo', 'Getxo'],
+  '49': ['ZAMORA', 'Zamora', 'Zamora', 'Benavente', 'Toro'],
+  '50': ['ZARAGOZA', 'Zaragoza', 'Zaragoza', 'Calatayud', 'Ejea de los Caballeros'],
+  '51': ['CEUTA', 'Ceuta', 'Ceuta', '', ''],
+  '52': ['MELILLA', 'Melilla', 'Melilla', '', '']
+};
+/* Oficinas de la AEAT en la provincia de Madrid (datos públicos del buscador de oficinas).
+   [id, nombre en la cita, vía, CP, municipio, carga de trabajo (más alta = menos huecos)] */
+const AX_OF_MADRID = [
+  ['torrejon', 'Administración de la Aeat en Torrejón de Ardoz', 'Cr Loeches, 58', '28850', 'Torrejón de Ardoz', 1.0],
+  ['arganda', 'Administración de la Aeat en Arganda', 'Cl Libertad, 6', '28500', 'Arganda Del Rey', 0.8],
+  ['colmenar', 'Administración de la Aeat en Colmenar Viejo', 'Cl Padre Claret, 15', '28770', 'Colmenar Viejo', 0.9],
+  ['aranjuez', 'Administración de la Aeat en Aranjuez', 'Cl Casa de los Caballeros, 12', '28300', 'Aranjuez', 0.8],
+  ['alcala', 'Administración de la Aeat en Alcalá de Henares', 'Cl Navarro y Ledesma, 4', '28807', 'Alcalá de Henares', 1.2],
+  ['alcobendas', 'Administración de la Aeat en Alcobendas', 'Cl Ruperto Chapí, 30', '28100', 'Alcobendas', 1.3],
+  ['alcorcon', 'Administración de la Aeat en Alcorcón', 'Cl Parque Ordesa, 3', '28924', 'Alcorcón', 1.3],
+  ['escorial', 'Administración de la Aeat en El Escorial', 'Pz de Segovia, 1', '28280', 'El Escorial', 0.9],
+  ['fuenlabrada', 'Administración de la Aeat en Fuenlabrada', 'Cl Luis Sauquillo, 44', '28944', 'Fuenlabrada', 1.3],
+  ['getafe', 'Administración de la Aeat en Getafe', 'Cl Joan Font, 4', '28904', 'Getafe', 1.4],
+  ['leganes', 'Administración de la Aeat en Leganés', 'Pz de la Comunidad de Madrid, 4', '28912', 'Leganés', 1.4],
+  ['mostoles', 'Administración de la Aeat en Móstoles', 'Av de la Reguera, 3', '28936', 'Móstoles', 1.4],
+  ['pozuelo', 'Administración de la Aeat en Pozuelo de Alarcón', 'Cl Saturno, 1', '28224', 'Pozuelo de Alarcón', 1.2],
+  ['mad-guzman', 'Delegación Especial de la Agencia Tributaria de Madrid', 'Cl Guzmán el Bueno, 139', '28003', 'Madrid', 1.8],
+  ['mad-montalban', 'Administración de la Aeat Montalbán', 'Cl Montalbán, 6', '28014', 'Madrid', 1.7],
+  ['mad-norte', 'Administración de la Aeat Madrid Norte', 'Cl Fermín Caballero, 66', '28034', 'Madrid', 1.7],
+  ['mad-molina', 'Administración de la Aeat María de Molina', 'Cl Núñez de Balboa, 116', '28006', 'Madrid', 1.7],
+  ['mad-sanblas', 'Administración de la Aeat Madrid Este (San Blas)', 'Cl Pobladura del Valle, 15', '28037', 'Madrid', 1.6],
+  ['mad-vinateros', 'Administración de la Aeat Madrid Este (Vinateros)', 'Av Vinateros, 51', '28030', 'Madrid', 1.6],
+  ['mad-suroeste', 'Administración de la Aeat Madrid Suroeste', 'Cl Guareña, 20', '28044', 'Madrid', 1.6]
+];
+const AX = {
+  /* Lista de oficinas de una provincia (Madrid con datos reales; el resto, de ejemplo) */
+  oficinas(prov) {
+    const P = AX_PROV[prov]; if (!P) return [];
+    if (prov === '28') return AX_OF_MADRID.map(([id, nombre, via, cp, mun, carga]) => ({ id, nombre, via, cp, mun, prov, carga, ejemplo: false }));
+    const pueblos = [P[2], P[3], P[4]].filter(Boolean);
+    return pueblos.map((mun, i) => ({
+      id: `${prov}-${i}`, prov, mun, cp: '', via: 'Dirección de ejemplo (simulador)', carga: i === 0 ? 1.5 : 1, ejemplo: true,
+      nombre: i === 0 ? `Delegación de la Agencia Tributaria de ${P[1]}` : `Administración de la Aeat en ${mun}`
+    }));
+  },
+  oficina(id) { for (const k of Object.keys(AX_PROV)) { const o = AX.oficinas(k).find((x) => x.id === id); if (o) return o; } return null; },
+  dir(of) { return { l1: of.via, l2: `${of.cp ? of.cp + ', ' : ''}${of.mun}, ${AX_PROV[of.prov][1]}` }; },
+  provDeCP(cp) { const k = String(cp).slice(0, 2); return /^\d{5}$/.test(cp) && AX_PROV[k] ? k : null; }
+};
+
+/* ------------------------------- 70.2 Servicios de la cita ------------------------------- */
+/* [id, nombre, explicación del botón (?)] — explicaciones redactadas para el simulador */
+const AX_CATS = [
+  ['ide', 'Identificación electrónica', [
+    ['clave', 'Registro en Cl@ve', 'Alta en el sistema Cl@ve para identificarse ante las administraciones sin certificado.'],
+    ['fnmt', 'Certificado electrónico FNMT para personas físicas', 'Comprobación presencial de la identidad para conseguir el certificado de persona física de la FNMT. Acude el propio titular con su documento de identidad original y el código de solicitud que le envió la FNMT.'],
+    ['apod', 'Apoderamiento para personas físicas', 'Dar de alta, cambiar o revocar un poder para que otra persona haga trámites en tu nombre.']]],
+  ['dest', 'Trámites destacados', [
+    ['renta', 'Renta', 'Dudas y gestiones sobre la declaración del IRPF fuera de la campaña.'],
+    ['censo', 'Censos (alta, modificación o baja)', 'Declaraciones censales de empresarios y profesionales.'],
+    ['certtrib', 'Certificados tributarios', 'Obtención de certificados de estar al corriente, de IRPF y similares.'],
+    ['notif', 'Notificaciones y comunicaciones recibidas', 'Ayuda con cartas y notificaciones de la Agencia Tributaria.']]],
+  ['pagar', 'Pagar, aplazar y consultar deudas', [
+    ['pago', 'Pago de deudas', 'Cómo pagar una deuda o una liquidación.'],
+    ['aplaz', 'Aplazamientos y fraccionamientos', 'Solicitar o consultar el aplazamiento de una deuda.'],
+    ['embargo', 'Embargos', 'Información sobre embargos y su levantamiento.']]],
+  ['reg', 'Registro y notificaciones', [
+    ['regdoc', 'Presentación de documentos en el registro', 'Entrega de escritos y documentación dirigidos a la Agencia Tributaria.'],
+    ['cotejo', 'Cotejo de documentos', 'Comprobación de documentos emitidos por la Agencia Tributaria.']]],
+  ['imp', 'Impuestos y Tasas', [
+    ['renta2', 'Renta', 'Gestiones del Impuesto sobre la Renta de las Personas Físicas.'],
+    ['iva', 'IVA (incluye VERI*FACTU)', 'Consultas sobre el IVA y los sistemas de facturación.'],
+    ['matric', 'Matriculación de Vehículos', 'Impuesto especial sobre determinados medios de transporte.'],
+    ['is', 'Impuesto sobre Sociedades', 'Consultas sobre el impuesto de las sociedades.'],
+    ['dinf', 'Declaraciones informativas (modelo 180, 184, 190, 720...)', 'Ayuda con declaraciones informativas.'],
+    ['mod', 'Módulos', 'Estimación objetiva en IRPF e IVA.'],
+    ['itp', 'I.Transmisiones Patrimoniales e I.Sucesiones (Ceuta y Melilla)', 'Solo para las oficinas de Ceuta y Melilla.']]]
+];
+const AX_CATS_MAS = [
+  ['cnif', 'Censos, NIF y domicilio fiscal', [['nif', 'NIF de personas físicas y entidades', 'Solicitud y cambios del número de identificación fiscal.'], ['domic', 'Cambio de domicilio fiscal', 'Comunicación del nuevo domicilio fiscal.']]],
+  ['nores', 'No residentes', [['nores1', 'Impuesto sobre la Renta de No Residentes', 'Gestiones de contribuyentes no residentes.']]],
+  ['adu', 'Aduanas', [['adu1', 'Aduanas e impuestos especiales', 'Trámites aduaneros de particulares.']]],
+  ['inf', 'Consultas informáticas', [['inf1', 'Soporte a cuestiones informáticas', 'Problemas técnicos con los servicios de la Sede electrónica.']]]
+];
+const AX_SIN_NIF = ['nores', 'adu', 'inf'];
+function axServicio(id) { for (const [, , ss] of [...AX_CATS, ...AX_CATS_MAS]) { const s = ss.find((x) => x[0] === id); if (s) return { id: s[0], nombre: s[1], ayuda: s[2] }; } return null; }
+
+/* ----------------------------- 70.3 Fechas en castellano ------------------------------ */
+const AX_DIAS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+const AX_MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const axDia0 = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+const axHM = (min) => `${pad(Math.floor(min / 60))}:${pad(min % 60)}`;
+const axRel = (d) => { const diff = Math.round((axDia0(d) - axDia0(Clock.now())) / 86400000); return diff === 0 ? 'Hoy' : diff === 1 ? 'Mañana' : ''; };
+const axCorta = (d) => axRel(d) || `${pad(d.getDate())}-${pad(d.getMonth() + 1)}-${d.getFullYear()}`;
+const axLarga = (d) => `${AX_DIAS[d.getDay()]}, ${d.getDate()} de ${AX_MESES[d.getMonth()]} de ${d.getFullYear()}`;
+const axFranja = (start) => { const d = new Date(start), m = d.getHours() * 60 + d.getMinutes(); return `${axHM(m)} a ${axHM(m + 30)}`; };
+/* Festivos nacionales (si el 6 de diciembre cae en domingo, se traslada al lunes) */
+function axFestivo(d) {
+  const md = `${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  if (['01-01', '01-06', '05-01', '08-15', '10-12', '11-01', '12-06', '12-08', '12-25'].includes(md)) return true;
+  return md === '12-07' && new Date(d.getFullYear(), 11, 6).getDay() === 0;
+}
+const axLaborable = (d) => d.getDay() !== 0 && d.getDay() !== 6 && !axFestivo(d);
+
+/* ------------------- 70.4 Huecos libres (deterministas por oficina y día) -------------------- */
+const AxSlots = {
+  rng(seed) { let h = 2166136261; for (const ch of seed) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 100000) / 100000; }; },
+  /* Días con huecos de una oficina a partir de hoy (máx. 30 días laborables) */
+  dias(of, f = S.aeat.draft.filtros) {
+    const out = [], now = Clock.now(), hoy = axDia0(now);
+    const desde = f.desde ? axDia0(new Date(f.desde)) : hoy;
+    const [hh, mm] = String(f.aPartir || '09:00').split(':').map(Number), minDesde = (hh || 0) * 60 + (mm || 0);
+    let k = 0;
+    for (let i = 0; k < 30 && i < 60; i++) {
+      const d = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + i);
+      if (!axLaborable(d)) continue;
+      k++;
+      if (d < desde) continue;
+      const r = AxSlots.rng(`${of.id}|${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`);
+      /* probabilidad de hueco libre: casi nada hoy, poco mañana, más con los días */
+      const base = k === 1 ? 0.05 : k === 2 ? 0.16 : k <= 4 ? 0.22 : k <= 7 ? 0.36 : 0.55;
+      const p = Math.min(0.85, base / (of.carga || 1));
+      const libres = [];
+      for (let m = 9 * 60; m < 14 * 60; m += 30) {
+        const x = r();
+        if (x >= p) continue;
+        if (!f.manana) continue;                                   /* todas las franjas son de mañana */
+        if (m < minDesde) continue;
+        const ts = new Date(d.getFullYear(), d.getMonth(), d.getDate(), Math.floor(m / 60), m % 60).getTime();
+        if (ts < now.getTime() + 60 * 60000) continue;             /* hoy, solo con 1 h de margen */
+        if (S.aeat.ocupadas.has(`${of.id}|${ts}`)) continue;
+        libres.push(ts);
+      }
+      if (libres.length) out.push({ dia: d, libres });
+    }
+    return out;
+  },
+  primero(of) { const d = AxSlots.dias(of)[0]; return d ? d.libres[0] : null; }
+};
+
+/* ------------------------------ 70.5 Estado del asistente ------------------------------ */
+function axNuevoBorrador() {
+  return {
+    paraMi: true, sinNif: false, nif: '', nombre: '', oNif: '', oNombre: '', aNif: '', aNombre: '',
+    cat: 'ide', mas: false, servicio: null, prov: null, cp: '', shown: 4, sel: null, elegida: {},
+    filtros: { presencial: true, telefonica: true, inmediata: true, manana: true, tarde: true, accesible: false, desde: '', aPartir: '' },
+    pre: '+34', pre2: '+34', tel: '', tel2: '', mail: '', mail2: '', motivo: ''
+  };
+}
+S.aeat = { draft: axNuevoBorrador(), reached: 1, citas: [], ocupadas: new Set(), ultima: null, hintMin: false, q: '' };
+
+/* ---------------------------- 70.6 Piezas comunes de la Sede ---------------------------- */
+const AXI = {
+  user: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c.8-4.2 4-6.5 8-6.5s7.2 2.3 8 6.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+  down: '<svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+  right: '<svg width="9" height="14" viewBox="0 0 9 14" aria-hidden="true"><path d="m1.5 1.5 5.5 5.5-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+  left: '<svg width="9" height="14" viewBox="0 0 9 14" aria-hidden="true"><path d="M7.5 1.5 2 7l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+  info: '<svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 8.6v6" stroke="currentColor" stroke-width="1.9"/><circle cx="10" cy="5.6" r="1.15" fill="currentColor"/></svg>',
+  search: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5.5 5.5" stroke="currentColor" stroke-width="2.2"/></svg>',
+  filtro: '<svg width="16" height="14" viewBox="0 0 16 14" aria-hidden="true"><path d="M1 2h14M3.5 7h9M6 12h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  mesa: '<svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="8.5" r="4.5" fill="none" stroke="#005eb5" stroke-width="2"/><path d="M12.5 22c.8-5 3.7-7.6 7.5-7.6s6.7 2.6 7.5 7.6" fill="none" stroke="#005eb5" stroke-width="2"/><path d="M5 24h30M9 24v12M31 24v12M14 24v6h12v-6" fill="none" stroke="#005eb5" stroke-width="2"/></svg>',
+  tel: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.3 15.3 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg>',
+  check: '<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19.5" fill="none" stroke="#2e9d3e" stroke-width="3"/><path d="m12.5 22.5 7 7 13-15" fill="none" stroke="#2e9d3e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+const AxUI = {
+  fecha() { const d = Clock.now(); return `${fmtDate(d)} ${fmtTime(d)}:${pad(d.getSeconds())}`; },
+  /* Cabecera: logotipos (marcadores), fecha y hora, ÁREA PERSONAL e idioma.
+     nav = true añade la barra azul de menús de la Sede (portada y fichas). */
+  hdr(nav = false) {
+    return `<header class="ax-hdr"><div class="ax-container"><div class="ax-sup">
+      <a class="flex items-center h-full" href="#/ext/aeat" aria-label="Agencia Tributaria · Sede electrónica (inicio, simulado)" title="Logotipos sustituidos por marcadores">
+        <span class="ax-ph ax-ph-gob">Logotipos institucionales<br>(marcador)</span><span class="ax-ph ax-ph-aeat">Logotipo Agencia Tributaria<br>Sede electrónica (marcador)</span></a>
+      <div class="flex items-center"><span class="ax-fecha hidden md:inline" data-axclock>${AxUI.fecha()}</span>
+        <a class="ax-btn-area" data-ext="Área personal de la Agencia Tributaria">${AXI.user}<span class="hidden sm:inline">ÁREA PERSONAL</span></a>
+        <button type="button" class="ax-lang" data-ext="Selector de idioma de la Agencia Tributaria">ES ${AXI.down}</button></div>
+    </div></div>
+    ${nav ? `<nav class="ax-nav"><div class="ax-container">
+      <a class="ax-nl hidden sm:inline-flex" data-ext="Sobre la Agencia Tributaria">Sobre la Agencia Tributaria ${AXI.down}</a>
+      <a class="ax-nl hidden lg:inline-flex" data-ext="Información y gestiones">Información y gestiones ${AXI.down}</a>
+      <a class="ax-nl hidden lg:inline-flex" data-ext="Todas las gestiones">Todas las gestiones</a>
+      <form class="ax-search" data-axsearch><input placeholder="Buscar por impuestos, gestiones, modelos…" aria-label="Buscar en la Sede"><button type="submit" aria-label="Buscar" class="text-[#005eb5]">${AXI.search}</button></form>
+    </div></nav>` : '<div class="ax-line"></div>'}</header>`;
+  },
+  foot() {
+    const col = (t, links) => `<div class="ax-c3"><h2>${t}</h2>${links.map(([l, e]) => `<a data-ext="${esc(l)}" class="${e ? 'ext' : ''}">${esc(l)}</a>`).join('')}</div>`;
+    return `<footer class="ax-foot"><div class="ax-container"><div class="ax-row">
+      ${col('Agencia Tributaria', [['Accesibilidad'], ['Aviso de seguridad'], ['Aviso legal'], ['Validación del certificado de sede'], ['Protección de datos'], ['Política lingüística'], ['Estructura y navegación en la sede electrónica'], ['Códigos de identificación de la Agencia Tributaria (DIR3)', 1]])}
+      ${col('Contacta con nosotros', [['Asistencia y Cita'], ['Teléfonos de interés'], ['Buscador de oficinas'], ['Buzones de sugerencias'], ['Encuesta de satisfacción de usuarios', 1], ['Denuncias'], ['Suscripción newsletter'], ['Suscripción RSS']])}
+      ${col('Ayuda', [['Buscar'], ['Consultas informáticas'], ['Contenidos en lectura fácil'], ['Diseños de registro'], ['Horario de interrupciones de sede'], ['Manuales, vídeos y folletos'], ['Simuladores'], ['Todas las ayudas']])}
+      ${col('Enlaces de interés', [['Ministerio de Hacienda'], ['Fiscalidad autonómica y local', 1], ['Tribunales Económico - Administrativos'], ['Consejo para la Defensa del Contribuyente'], ['Punto de Acceso General', 1], ['Portal de la transparencia', 1], ['Otros enlaces de interés']])}
+    </div></div></footer>`;
+  },
+  tabs(n) {
+    const T = [['Para quién', 'identificacion'], ['Para qué', 'procedimiento'], ['Selección cita', 'cita'], ['Confirmación', 'confirmacion']];
+    return `<ul class="ax-tabs" role="tablist">${T.map(([t, r], i) => {
+      const k = i + 1;
+      if (k === n) return `<li><span class="on" role="tab" aria-selected="true">${t}</span></li>`;
+      if (k <= S.aeat.reached && n < 5) return `<li><a href="#/ext/aeat/cita/${r}" role="tab">${t}</a></li>`;
+      return `<li><span class="off" role="tab" aria-disabled="true">${t}</span></li>`;
+    }).join('')}</ul>`;
+  },
+  /* Recuadro lateral con el resumen de la cita en curso */
+  pendiente(big = false) {
+    const d = S.aeat.draft, s = d.servicio ? axServicio(d.servicio) : null;
+    const para = d.paraMi ? d.nombre : d.oNombre, nif = d.paraMi ? d.nif : d.oNif;
+    const of = d.sel ? AX.oficina(d.sel.of) : null;
+    let donde = '';
+    if (of) {
+      const a = AX.dir(of), f = new Date(d.sel.start), ini = axFranja(d.sel.start).split(' a ')[0];
+      const cuando = big ? `${axRel(f) ? axRel(f) + ' ' : ''}${axLarga(f)} a las ${ini}` : `${axRel(f) || axCorta(f)} a partir de las ${ini}`;
+      donde = `<p class="mt-[10px] font-bold">Dónde:</p><ul class="list-disc pl-[18px]"><li>${cuando}<br>${esc(a.l1)}<br>${esc(a.l2)}</li></ul>`;
+    }
+    return `<div class="ax-alert ax-alert-info ${big ? '!p-[16px_20px]' : ''}">
+      <h2 class="${big ? '!text-[20px] !font-normal !text-black !mb-[8px]' : ''}">${big ? '' : AXI.info}Cita pendiente de confirmar</h2>
+      <div class="t !text-[13.5px]"><p><b>Para:</b> ${esc(para || '—')}</p><p><b>NIF:</b> ${esc(d.sinNif ? '(sin NIF)' : (nif || '—'))}</p>
+      <p class="mt-[6px]"><b>Servicio:</b></p>${s ? `<ul class="list-disc pl-[18px]"><li>${esc(s.nombre)}</li></ul>` : '<p class="text-[#6c757d]">Sin seleccionar</p>'}${donde}</div></div>`;
+  },
+  spinner(txt = 'Procesando…') {
+    const o = el(`<div class="ax-modal !items-center !pt-0" style="background:rgba(255,255,255,.75)"><div class="text-center ax"><div class="w-[42px] h-[42px] mx-auto rounded-full border-[4px] border-[#cfe0f2] border-t-[#005eb5] animate-spin"></div><p class="mt-3 text-[#005eb5]">${esc(txt)}</p></div></div>`);
+    document.body.appendChild(o); return () => o.remove();
+  }
+};
+
+/* -------------------------- 70.7 Buscador genérico (sin marcas) -------------------------- */
+const AX_RES_AEAT = [
+  { ad: true, site: 'Cita Hacienda Online', url: 'citas-hacienda-online.example › cita-previa', titulo: 'Cita previa en Hacienda en 2 minutos · Nosotros te la pedimos', txt: 'Servicio privado de gestión de citas. Rellena tus datos y te conseguimos hueco. Tarifa por cita gestionada.', go: '/ext/no-oficial' },
+  { site: 'Agencia Tributaria', url: 'https://sede.agenciatributaria.gob.es', titulo: 'Agencia Tributaria: Inicio', txt: 'Sede electrónica de la Agencia Estatal de Administración Tributaria: información, trámites, área personal y asistencia a los contribuyentes.', go: '/ext/aeat',
+    links: [['Asistencia y Cita', '/ext/aeat/asistencia-cita'], ['Área personal', null], ['Todas las gestiones', null], ['Renta', null]] },
+  { site: 'Agencia Tributaria', url: 'https://sede.agenciatributaria.gob.es › Sede › procedimientoini', titulo: 'Agencia Tributaria: Asistencia y Cita', txt: 'Servicios de asistencia de la Agencia Tributaria y petición de cita para ser atendido en sus oficinas o por teléfono.', go: '/ext/aeat/asistencia-cita' },
+  { site: 'Agencia Tributaria', url: 'https://www2.agenciatributaria.gob.es › wlpl › TOCP-MUTE', titulo: 'Asistencia y Cita - Agencia Tributaria', txt: 'Solicitud de cita: indica para quién es la cita, el servicio que necesitas y elige oficina, día y hora.', go: '/ext/aeat/cita/identificacion' },
+  { site: 'Agencia Tributaria', url: 'https://sede.agenciatributaria.gob.es › Sede › ayuda', titulo: 'Petición de cita a través de internet - Ayuda técnica', txt: 'Ayuda paso a paso para pedir, modificar o anular una cita con la Agencia Tributaria.', go: null }
+];
+const AX_RES_FNMT = [
+  { site: 'Sede Electrónica FNMT', url: 'https://www.sede.fnmt.gob.es › certificados › persona-fisica', titulo: 'Certificado Electrónico de Ciudadano - Sede', txt: 'Obtener el certificado de persona física: configuración previa, solicitud, acreditación de identidad y descarga.', go: '/certificados/persona-fisica' },
+  { site: 'Sede Electrónica FNMT', url: 'https://www.sede.fnmt.gob.es', titulo: 'Sede Electrónica - FNMT', txt: 'Certificados electrónicos de la Fábrica Nacional de Moneda y Timbre para ciudadanos, empresas y sector público.', go: '/' }
+];
+const AxBuscador = {
+  resultados(q) {
+    const n = norm(q);
+    if (/FNMT|FABRICA NACIONAL|CERTIFICADO DIGITAL|CERTIFICADO ELECTRONICO|SEDE FNMT/.test(n)) return AX_RES_FNMT;
+    if (/AEAT|HACIENDA|TRIBUTARIA|CITA|AGENCIA/.test(n)) return AX_RES_AEAT;
+    return [];
+  },
+  caja(q = '', big = true) {
+    return `<form data-sxform class="${big ? 'w-[584px] max-w-[92vw]' : 'w-[692px] max-w-full md:max-w-[60vw]'}"><div class="sx-box"><span class="text-[#9aa0a6]">${AXI.search}</span><input name="q" value="${esc(q)}" aria-label="Buscar" autocomplete="off" spellcheck="false" ${big ? 'autofocus' : ''}>
+      ${q ? '<button type="button" data-sxclear class="text-[#70757a] text-[22px] leading-none px-1" aria-label="Borrar">×</button>' : ''}</div></form>`;
+  },
+  inicio() {
+    return `<div class="sx min-h-[calc(100vh-30px)] flex flex-col bg-white">
+      <div class="flex-1 flex flex-col items-center pt-[17vh]">
+        <span class="ax-ph" style="width:272px;height:92px;border-radius:6px">Logotipo del buscador<br>(marcador)</span>
+        <div class="mt-[26px]">${AxBuscador.caja('')}</div>
+        <div class="flex justify-center gap-3 mt-[28px]"><button type="button" data-sxgo class="h-[36px] px-4 rounded-[4px] bg-[#f8f9fa] border border-[#f8f9fa] hover:border-[#dadce0] text-[14px] text-[#3c4043]">Buscar</button></div>
+      </div>
+      <div class="bg-[#f2f2f2] text-[#70757a] text-[14px] px-[30px] py-[15px] border-t border-[#dadce0]">España · Buscador genérico del simulador (no es el buscador real)</div></div>`;
+  },
+  pagina(q) {
+    const res = AxBuscador.resultados(q);
+    const item = (r, i) => `<div class="sx-res">${r.ad ? '<div class="text-[14px] font-bold text-[#202124] mb-[6px]">Patrocinado</div>' : ''}
+      <div class="site"><span class="fav">${esc(r.site.slice(0, 2).toUpperCase())}</span><div><div class="text-[#202124]">${esc(r.site)}</div><div class="url">${esc(r.url)}</div></div></div>
+      <h3 data-sxr="${i}">${esc(r.titulo)}</h3><p>${esc(r.txt)}</p>
+      ${r.links ? `<div class="sx-links">${r.links.map(([t, p]) => p ? `<a data-sxl="${esc(p)}">${esc(t)}</a>` : `<a data-ext="${esc(t)} (Agencia Tributaria)">${esc(t)}</a>`).join('')}</div>` : ''}</div>`;
+    return `<div class="sx bg-white min-h-[calc(100vh-30px)]">
+      <div class="flex items-center gap-[16px] md:gap-[30px] px-[16px] md:px-[30px] pt-[22px] pb-[14px] flex-wrap">
+        <a href="#/ext/buscador" class="ax-ph" style="width:92px;height:30px;border-radius:4px;font-size:8.5px">Buscador<br>(marcador)</a>${AxBuscador.caja(q, false)}</div>
+      <div class="sx-pad flex gap-[26px] pl-[152px] text-[14px] text-[#5f6368] border-b border-[#ebebeb] overflow-x-auto">${['Todo', 'Noticias', 'Imágenes', 'Maps', 'Vídeos', 'Más'].map((t, i) => `<span class="py-[10px] ${i === 0 ? 'text-[#1a73e8] border-b-[3px] border-[#1a73e8]' : ''}">${t}</span>`).join('')}</div>
+      <div class="sx-pad pl-[152px] pr-[16px] md:pr-[30px] pt-[14px] pb-[60px]">
+        <div class="text-[14px] text-[#70757a] mb-[22px]">${res.length ? `Aproximadamente ${res.length === AX_RES_AEAT.length ? '2.340.000' : '418.000'} resultados (0,38 segundos)` : ''}</div>
+        ${res.length ? res.map(item).join('') : `<p class="text-[16px] mb-3">No hay resultados de práctica para <b>${esc(q)}</b>.</p><p class="text-[14px] text-[#4d5156]">Prueba con <a class="text-[#1a0dab] cursor-pointer" data-sxq="agencia tributaria cita previa">agencia tributaria cita previa</a> o con <a class="text-[#1a0dab] cursor-pointer" data-sxq="agencia tributaria">agencia tributaria</a>.</p>`}
+      </div></div>`;
+  },
+  bind(q) {
+    const root = $('#extPage');
+    root.querySelectorAll('[data-sxform]').forEach((f) => {
+      f.onsubmit = (e) => { e.preventDefault(); const v = f.q.value.trim(); if (v) Router.go('/ext/buscador?q=' + v); };
+    });
+    root.querySelector('[data-sxgo]')?.addEventListener('click', () => root.querySelector('[data-sxform]').requestSubmit());
+    root.querySelector('[data-sxclear]')?.addEventListener('click', () => { const i = root.querySelector('[data-sxform] input'); i.value = ''; i.focus(); });
+    root.querySelectorAll('[data-sxq]').forEach((a) => { a.onclick = () => Router.go('/ext/buscador?q=' + a.dataset.sxq); });
+    const res = q ? AxBuscador.resultados(q) : [];
+    root.querySelectorAll('[data-sxr]').forEach((h) => {
+      h.onclick = () => { const r = res[+h.dataset.sxr]; if (r.ad) Guide.note('pf', 'Has entrado en un anuncio de una web privada de citas. La cita con la Agencia Tributaria es gratuita y se pide en su Sede oficial (agenciatributaria.gob.es).'); if (r.go) Router.go(r.go); else toast('Página de ayuda de la Agencia Tributaria: no incluida en el simulador.'); };
+    });
+    root.querySelectorAll('[data-sxl]').forEach((a) => { a.onclick = () => Router.go(a.dataset.sxl); });
+  }
+};
+/* Web privada de ejemplo (anuncio) */
+function axNoOficial() {
+  return `<div class="min-h-[calc(100vh-30px)] bg-[#f4f1ea] font-[Georgia,serif]">
+    <div class="h-[70px] bg-[#2f2f2f] text-white flex items-center px-[30px] text-[22px]">CitaHacienda<span class="text-[#f0b429]">Online</span><span class="ml-3 text-[11px] font-sans text-[#bbb]">(web privada ficticia del simulador)</span></div>
+    <div class="max-w-[760px] mx-auto px-6 py-10 font-sans">
+      <div class="border-2 border-dashed border-[#e0b100] bg-[#fffbea] rounded-[8px] p-5 text-[15px] leading-[1.55] mb-8"><span class="sim-chip">Simulador</span><br><b>Esta no es la Agencia Tributaria.</b> Es un ejemplo de las webs privadas que aparecen como anuncio y cobran por pedir una cita que en la Sede oficial es <b>gratuita</b>. Además piden datos personales que no deberías darles.<br>Comprueba siempre que la dirección termina en <b>agenciatributaria.gob.es</b>.<div class="mt-3 flex gap-2"><button class="sim-btn" data-nogo="/ext/buscador?q=agencia tributaria cita previa">Volver a los resultados</button><button class="sim-btn" data-nogo="/ext/aeat">Ir a la Sede oficial</button></div></div>
+      <h1 class="text-[30px] font-bold text-[#2f2f2f] mb-3" style="font-family:Georgia,serif">Te conseguimos tu cita en Hacienda</h1>
+      <p class="text-[#555] mb-6">Formulario desactivado en el simulador.</p>
+      <div class="grid gap-3 opacity-50 pointer-events-none"><input class="border p-3 rounded" placeholder="DNI"><input class="border p-3 rounded" placeholder="Nombre y apellidos"><input class="border p-3 rounded" placeholder="Teléfono"><button class="bg-[#f0b429] p-3 rounded font-bold">Pagar y reservar</button></div>
+    </div></div>`;
+}
+
+/* -------------------------- 70.8 Portada y ficha «Asistencia y Cita» -------------------------- */
+function axPortada() {
+  const tiles = [
+    ['Presentación de declaraciones, calendario del contribuyente', 'Modelos, formularios y plazos para presentar tus declaraciones.', 'M7 3h11l4 4v16H7zM10 11h9M10 15h9M10 19h6', null],
+    ['Registro electrónico', 'Entrega documentación y responde a requerimientos de la Agencia Tributaria.', 'M6 4h14v20H6zM11 14h12M19 10l4 4-4 4', null],
+    ['Asistencia y Cita', 'Servicios de asistencia por distintos canales y petición de cita previa.', 'M5 7h18v16H5zM5 12h18M10 4v6M18 4v6M16 17a3 3 0 1 0 6 0 3 3 0 0 0-6 0', '/ext/aeat/asistencia-cita'],
+    ['Pagar, aplazar y consultar', 'Paga, aplaza o consulta tus deudas y liquidaciones.', 'M14 4a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM18 9.5a5 5 0 1 0 0 9M8.5 12.5h7M8.5 15.5h7', null],
+    ['Notificaciones y cotejo de documentos', 'Consulta tus notificaciones y comprueba documentos emitidos.', 'M7 12a7 7 0 0 1 14 0v6l2 3H5l2-3zM11 24a3 3 0 0 0 6 0', null],
+    ['Identificación electrónica', 'Certificado electrónico, Cl@ve y otros sistemas para identificarte.', 'M14 5c-5 0-8 3.5-8 8M14 9c-2.5 0-4 2-4 4.5V18M14 13v6M18 9.5c1.3 1 2 2.4 2 4.5v4M22 13c0-4.5-3-8-8-8', null]
+  ];
+  return `${AxUI.hdr(true)}
+    <section class="ax-hero"><div class="ax-container h-[295px] flex items-center">
+      <div class="w-full lg:w-1/2"><h1>Información y trámites de la Agencia Tributaria, en un solo sitio</h1>
+        <p class="text-[17px] mb-4">Gestiona tus obligaciones de forma cómoda y segura, sin desplazarte.</p>
+        <span class="ax-ph !border-white/60 !text-white/80" style="width:64px;height:64px">Código QR<br>(marcador)</span></div>
+      <div class="hidden lg:block w-1/2"><div class="ml-auto w-[370px] bg-white/90 text-black rounded-[4px] p-[24px] shadow"><div class="text-[18px] font-bold text-[#005eb5] mb-3">Novedades</div><p class="text-[14px] mb-4">Carrusel de avisos de la Sede (contenido sustituido en el simulador).</p><button class="ax-btn ax-btn-p !h-[38px]" data-ext="Novedades de la Agencia Tributaria">Accede a la información</button></div></div>
+    </div><span class="absolute right-3 bottom-2 text-[10px] text-white/60">Fotografía sustituida por un degradado (simulador)</span></section>
+    <main class="ax-container pt-[34px] pb-[10px]">
+      <h2 class="text-[28.8px] font-bold mb-[22px]">Destacados</h2>
+      <div class="ax-row">${tiles.map(([t, d, p, go]) => `<div class="ax-c4 mb-[16px]"><a class="ax-tile" ${go ? `href="#${go}"` : `data-ext="${esc(t)}"`}><svg width="40" height="40" viewBox="0 0 28 28" class="flex-none" aria-hidden="true"><path d="${p}" fill="none" stroke="#005eb5" stroke-width="1.8" stroke-linejoin="round"/></svg><div><h3>${esc(t)}</h3><p>${esc(d)}</p></div></a></div>`).join('')}</div>
+      <h2 class="text-[28.8px] font-bold mt-[28px] mb-[18px]">Información y gestiones</h2>
+      <div class="ax-row">${['IRPF', 'IVA', 'Impuesto sobre Sociedades', 'Aduanas', 'Empresarios individuales y profesionales', 'Empresas', 'Ciudadanos, familias y personas con discapacidad', 'Vivienda y otros inmuebles', 'Censos, NIF y domicilio fiscal'].map((t) => `<div class="ax-c4 mb-[12px]"><a class="block text-[20.8px] text-[#005eb5]" data-ext="${esc(t)}">${esc(t)}</a></div>`).join('')}</div>
+    </main>${AxUI.foot()}`;
+}
+function axFichaGC29() {
+  return `${AxUI.hdr(true)}
+    <div class="ax-container"><nav class="ax-crumb" aria-label="Migas de pan"><a href="#/ext/aeat">Inicio</a><span><a data-ext="Todas las gestiones">Todas las gestiones</a></span><span><a data-ext="Otros servicios">Otros servicios</a></span><span>Asistencia y Cita</span></nav>
+    <div class="ax-row pb-[20px]">
+      <div class="ax-c4 hidden md:block"><div class="flex items-center justify-between bg-[#004482] text-white px-[12px] h-[35px]">Asistencia y Cita ${AXI.right}</div></div>
+      <div class="ax-c8">
+        <h1 class="text-[28.8px] font-bold mb-[16px]">Asistencia y Cita</h1>
+        <p class="mb-[4px]">Desde aquí puedes conocer los <b>servicios de asistencia</b> de la Agencia Tributaria y pedir <b>cita</b> para que te atiendan.</p>
+        <p class="font-bold mb-[24px]">Esta cita no sirve para que te hagan la declaración de la Renta.</p>
+        <div class="ax-alert ax-alert-info !p-[16px]">
+          <div class="flex items-center gap-2 text-[18px] mb-[12px]"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l11-11-4-4L4 16zM14 6l4 4" fill="none" stroke="#005eb5" stroke-width="2"/></svg>Gestiones</div>
+          <div class="flex justify-between gap-3 mb-[8px] text-[15px]"><a data-gc="part">Asistencia y Cita para particulares</a><a class="flex-none" data-ext="Ayuda: petición de cita por internet">(?) Ayuda</a></div>
+          <div class="flex justify-between gap-3 mb-[8px] text-[15px]"><a data-gc="col">Asistencia y Cita para colaboradores sociales</a><a class="flex-none" data-ext="Ayuda: cita para colaboradores sociales">(?) Ayuda</a></div>
+          <div class="text-[15px]"><a data-gc="cbp">Asistencia y Cita para profesionales Código de Buenas Prácticas</a></div>
+        </div>
+        <div class="ax-card p-[16px] mb-[20px]"><div class="text-[18px] mb-[8px]">Consulta los servicios de asistencia</div><p class="text-[15px] mb-[16px]">Qué tipos de asistencia ofrece la Agencia Tributaria y por qué canales.</p><a class="text-[15px]" data-ext="Catálogo de servicios de asistencia">Catálogo de servicios de asistencia</a></div>
+        <div class="text-[18px] mb-[8px]">Vídeo sobre los canales de asistencia</div>
+        <div class="ax-ph w-full max-w-[640px]" style="height:300px;background:#22303f;color:#cbd5e1;border-color:#55657a">Vídeo (marcador)</div>
+      </div></div></div>${AxUI.foot()}`;
+}
+
+/* ------------------------- 70.9 Asistente «Asistencia y Cita» ------------------------- */
+const AX_AVISO = `<div class="ax-alert ax-alert-info"><h2>${AXI.info}Aviso</h2>
+  <p class="j">Si pides la cita para otra persona, hazlo con los datos de esa persona: la cita queda a su nombre.</p>
+  <p class="j mt-[16px]">Si el titular todavía no tiene NIF/NIE, activa la opción correspondiente. En ese caso solo podrá elegir unos pocos servicios.</p></div>
+  <div class="ax-alert ax-alert-white"><h3>Consultas informáticas</h3><a class="text-[14px]" data-ext="Soporte a cuestiones informáticas">Soporte a cuestiones informáticas</a>
+  <div class="t mt-[2px]">Ayuda técnica cuando algún servicio o trámite de la Sede electrónica no funciona como debería.</div></div>`;
+const AxCita = {
+  pagina(main, aside = '') {
+    return `${AxUI.hdr(false)}<main class="ax-container pb-[4px]">${main.replace('%ASIDE%', aside)}</main>${AxUI.foot()}`;
+  },
+  campo(id, label, val, { req = true, w = '', max = 100, ph = '' } = {}) {
+    return `<label class="ax-lbl" for="${id}">${label}${req ? '<span class="ax-req">*</span><span class="sr-only">(requerido)</span>' : ''}</label>
+      <input class="ax-in ${w}" id="${id}" value="${esc(val)}" maxlength="${max}" autocomplete="off" spellcheck="false" placeholder="${esc(ph)}"><div class="ax-fb"></div>`;
+  },
+  /* ================================ PASO 1 · PARA QUIÉN ================================ */
+  paso1() {
+    const d = S.aeat.draft;
+    const sinNif = `<div class="mt-[16px]"><label class="ax-sw"><input type="checkbox" data-sinnif ${d.sinNif ? 'checked' : ''}><span class="tr"></span>El titular de la cita No tiene NIF/NIE (con esta opción solo hay unos pocos servicios disponibles)</label></div>`;
+    const ids = d.paraMi
+      ? `<p class="mt-[16px]">Introduce los datos</p>${sinNif}
+         <div class="ax-row mt-[26px]">${d.sinNif ? '' : `<div class="ax-c3">${AxCita.campo('ax_nif', 'NIF', d.nif, { max: 9 })}</div>`}<div class="${d.sinNif ? 'ax-c12' : 'ax-c9'}">${AxCita.campo('ax_nom', 'Nombre y apellidos', d.nombre)}</div></div>`
+      : `<p class="mt-[16px]">Introduce los datos de la otra persona, empresa o entidad</p>${sinNif}
+         <div class="ax-row mt-[26px]">${d.sinNif ? '' : `<div class="ax-c3">${AxCita.campo('ax_onif', 'NIF', d.oNif, { max: 9 })}</div>`}<div class="${d.sinNif ? 'ax-c12' : 'ax-c9'}">${AxCita.campo('ax_onom', 'Nombre y apellidos o razón social', d.oNombre)}</div></div>
+         <p class="mt-[26px]">Introduce los datos de la persona que acudirá a la cita</p>
+         <div class="ax-row mt-[16px]"><div class="ax-c3">${AxCita.campo('ax_anif', 'NIF', d.aNif, { max: 9 })}</div><div class="ax-c9">${AxCita.campo('ax_anom', 'Nombre y apellidos', d.aNombre)}</div></div>`;
+    return AxCita.pagina(`<h1 class="ax-title">Asistencia y Cita</h1>${AxUI.tabs(1)}
+      <div class="ax-row mt-[32px]"><div class="ax-c9 !px-0">
+        <div data-err></div>
+        <form class="ax-card" data-f1 novalidate onsubmit="return false"><div class="ax-card-body">
+          <div class="ax-row"><div class="ax-c5"><label class="ax-sw"><input type="checkbox" data-para="mi" ${d.paraMi ? 'checked' : ''}><span class="tr"></span>La cita es para mí</label></div>
+            <div class="ax-c7"><label class="ax-sw"><input type="checkbox" data-para="otra" ${d.paraMi ? '' : 'checked'}><span class="tr"></span>La cita es para otra persona, empresa o entidad</label></div></div>
+          <div data-ids>${ids}</div>
+          <p class="mt-[41px] -mb-[10px]">¿Tienes ya una cita? Puedes <a data-anular>anular o modificar tu cita.</a></p>
+        </div></form>
+        <button type="button" class="ax-btn ax-btn-p ax-btn-w mt-[16px] mb-[16px]" data-sig>Siguiente ${AXI.right}</button>
+      </div><div class="ax-c3 order-first md:order-none">%ASIDE%</div></div>`, AX_AVISO);
+  },
+  bind1() {
+    const root = $('#extPage'), d = S.aeat.draft;
+    const keep = () => {
+      const v = (id) => root.querySelector('#' + id)?.value.trim();
+      if (root.querySelector('#ax_nif')) d.nif = v('ax_nif').toUpperCase();
+      if (root.querySelector('#ax_nom')) d.nombre = v('ax_nom');
+      if (root.querySelector('#ax_onif')) d.oNif = v('ax_onif').toUpperCase();
+      if (root.querySelector('#ax_onom')) d.oNombre = v('ax_onom');
+      if (root.querySelector('#ax_anif')) d.aNif = v('ax_anif').toUpperCase();
+      if (root.querySelector('#ax_anom')) d.aNombre = v('ax_anom');
+    };
+    root.querySelectorAll('[data-para]').forEach((c) => { c.onchange = () => { keep(); d.paraMi = c.dataset.para === 'mi'; Ext.render(Router.path, true); }; });
+    root.querySelector('[data-sinnif]').onchange = (e) => { keep(); d.sinNif = e.target.checked; Ext.render(Router.path, true); };
+    root.querySelectorAll('.ax-in').forEach((i) => { i.oninput = () => i.classList.remove('bad'); });
+    root.querySelector('[data-anular]').onclick = () => AxGestion.abrir();
+    root.querySelector('[data-sig]').onclick = () => { keep(); AxCita.siguiente1(); };
+  },
+  siguiente1() {
+    const root = $('#extPage'), d = S.aeat.draft;
+    let ok = true;
+    const bad = (id, msg) => { const i = root.querySelector('#' + id); if (!i) return; i.classList.add('bad'); i.nextElementSibling.textContent = msg; if (ok) i.focus(); ok = false; };
+    const chkNif = (id, val, empresa = false) => { if (!val) bad(id, 'Este dato es obligatorio.'); else if (!(Val.esNIF(val) || (empresa && Val.esCIF(val)))) bad(id, 'El NIF no es correcto.'); };
+    const chkNom = (id, val) => { if (!val) bad(id, 'Este dato es obligatorio.'); else if (val.length < 3 || !Val.subject(val)) bad(id, 'Revise el nombre: contiene caracteres no válidos.'); };
+    if (d.paraMi) { if (!d.sinNif) chkNif('ax_nif', d.nif); chkNom('ax_nom', d.nombre); }
+    else { if (!d.sinNif) chkNif('ax_onif', d.oNif, true); chkNom('ax_onom', d.oNombre); chkNif('ax_anif', d.aNif); chkNom('ax_anom', d.aNombre); }
+    if (!ok) return;
+    /* Contraste con los datos censales de las personas ficticias de la práctica */
+    const err = root.querySelector('[data-err]');
+    const censo = (nif, nombre) => { const p = nif === PRACTICA.pfEjemplo.nif ? PRACTICA.pfEjemplo : PRACTICA.personas[nif]; return !p || norm(nombre).includes(norm(p.ap1)); };
+    const pares = d.paraMi ? [[d.nif, d.nombre]] : [[d.oNif, d.oNombre], [d.aNif, d.aNombre]];
+    if (!d.sinNif && pares.some(([n, m]) => n && !censo(n, m))) {
+      err.innerHTML = `<div class="border border-[#da291c] bg-[#fdecea] text-[#8a1c12] rounded-[4px] px-[16px] py-[12px] mb-[16px]">${AXI.info} El NIF y el nombre no coinciden con los datos de la Agencia Tributaria. Revíselos.</div>`;
+      window.scrollTo(0, 0); return;
+    }
+    err.innerHTML = '';
+    if (!d.paraMi && d.aNif && d.aNif !== d.oNif) Guide.note('pf', 'Has pedido la cita «para otra persona» indicando que acudirá alguien distinto del titular. Para acreditar la identidad del certificado FNMT tiene que ir el propio titular: pide la cita a su nombre con «La cita es para mí».');
+    if (d.sinNif) Guide.note('pf', 'Has marcado «No tiene NIF/NIE»: así no aparece el servicio del certificado FNMT. El cliente tiene NIF, desmarca esa opción.');
+    S.aeat.reached = Math.max(S.aeat.reached, 2);
+    Router.go('/ext/aeat/cita/procedimiento');
+  },
+  /* ================================= PASO 2 · PARA QUÉ ================================= */
+  cats() { const d = S.aeat.draft; const all = d.mas ? [...AX_CATS, ...AX_CATS_MAS] : AX_CATS; return d.sinNif ? [...AX_CATS, ...AX_CATS_MAS].filter((c) => AX_SIN_NIF.includes(c[0])) : all; },
+  paso2() {
+    const d = S.aeat.draft, cats = AxCita.cats();
+    if (!cats.some((c) => c[0] === d.cat)) d.cat = cats[0][0];
+    const cat = cats.find((c) => c[0] === d.cat);
+    return AxCita.pagina(`<h1 class="ax-title">Asistencia y Cita</h1>${AxUI.tabs(2)}
+      <div class="ax-row mt-[32px]"><div class="ax-c9 !px-0">
+        <div class="ax-card"><div class="ax-card-body">
+          <p class="mb-[14px]">Seleccione el servicio de la cita:</p>
+          <div class="ax-row">
+            <div class="ax-c5"><ul class="ax-cats">${cats.map(([id, n]) => `<li><button type="button" data-cat="${id}" class="${id === d.cat ? 'on' : ''}"><span>${esc(n)}</span>${AXI.right}</button></li>`).join('')}</ul>
+              ${d.sinNif ? '' : `<div class="ax-more"><button type="button" data-mas>${d.mas ? 'Menos gestiones' : 'Más gestiones'}</button></div>`}</div>
+            <div class="ax-c7 relative" data-servcol><ul class="ax-servs">${cat[2].map(([id, n]) => `<li><button type="button" class="s ${id === d.servicio ? 'on' : ''}" data-serv="${id}">${esc(n)}</button><button type="button" class="ax-help" data-help="${id}" aria-label="Información sobre ${esc(n)}">?</button></li>`).join('')}</ul></div>
+          </div>
+        </div></div>
+        <div class="flex justify-between mt-[16px] mb-[16px]"><button type="button" class="ax-btn ax-btn-s" data-atras>${AXI.left} Atrás</button><button type="button" class="ax-btn ax-btn-p" data-sig ${d.servicio ? '' : 'disabled'}>Siguiente ${AXI.right}</button></div>
+      </div><div class="ax-c3 order-first md:order-none">%ASIDE%</div></div>`,
+    `<div class="ax-alert ax-alert-info"><h2>${AXI.info}Atención</h2><p class="j">Se muestran los servicios para personas físicas. Puedes consultar todos los servicios de asistencia en el <a data-ext="Catálogo de servicios de asistencia">Catálogo de servicios de asistencia</a>.</p></div>${AxUI.pendiente()}`);
+  },
+  bind2() {
+    const root = $('#extPage'), d = S.aeat.draft;
+    root.querySelectorAll('[data-cat]').forEach((b) => { b.onclick = () => { d.cat = b.dataset.cat; Ext.render(Router.path, true); }; });
+    root.querySelector('[data-mas]')?.addEventListener('click', () => { d.mas = !d.mas; Ext.render(Router.path, true); });
+    root.querySelectorAll('[data-serv]').forEach((b) => { b.onclick = () => { if (d.servicio !== b.dataset.serv) { d.servicio = b.dataset.serv; d.sel = null; d.elegida = {}; } Ext.render(Router.path, true); }; });
+    root.querySelectorAll('[data-help]').forEach((b) => {
+      b.onclick = (e) => {
+        e.stopPropagation(); root.querySelector('.ax-pop')?.remove();
+        const s = axServicio(b.dataset.help), col = root.querySelector('[data-servcol]');
+        const pop = el(`<div class="ax-pop" role="tooltip"><b class="block mb-1">${esc(s.nombre)}</b>${esc(s.ayuda)}</div>`);
+        col.appendChild(pop); const r = b.getBoundingClientRect(), c = col.getBoundingClientRect();
+        pop.style.top = (r.bottom - c.top + 6) + 'px'; pop.style.right = '0px';
+        setTimeout(() => document.addEventListener('click', () => pop.remove(), { once: true }), 0);
+      };
+    });
+    root.querySelector('[data-atras]').onclick = () => Router.go('/ext/aeat/cita/identificacion');
+    root.querySelector('[data-sig]').onclick = () => {
+      if (!d.servicio) return;
+      if (d.servicio !== 'fnmt') Guide.note('pf', `Has elegido el servicio «${axServicio(d.servicio).nombre}». Para el certificado de la FNMT es «Identificación electrónica → Certificado electrónico FNMT para personas físicas».`);
+      S.aeat.reached = Math.max(S.aeat.reached, 3);
+      Router.go('/ext/aeat/cita/cita');
+    };
+  },
+  /* =============================== PASO 3 · SELECCIÓN CITA =============================== */
+  lista() {
+    const d = S.aeat.draft, f = d.filtros;
+    if (!d.prov) return { ofs: [], txt: 'Debe indicar una provincia o código postal para solicitar cita' };
+    if (!f.presencial) return { ofs: [], txt: 'Este servicio solo se presta de forma presencial. Active «Cita presencial» en los filtros.' };
+    let ofs = AX.oficinas(d.prov).map((of) => ({ of, first: AxSlots.primero(of) })).filter((x) => x.first);
+    if (d.cp) {             /* con código postal, primero las oficinas más cercanas */
+      const n = +d.cp; ofs.sort((a, b) => (Math.abs((+a.of.cp || 99999) - n) - Math.abs((+b.of.cp || 99999) - n)) || (a.first - b.first));
+    } else ofs.sort((a, b) => a.first - b.first);
+    return { ofs, txt: ofs.length ? '' : 'No se han encontrado citas disponibles con los filtros seleccionados.' };
+  },
+  nFiltros() { const d = S.aeat.draft, f = d.filtros; return (d.prov ? 1 : 0) + (!f.manana || !f.tarde ? 1 : 0) + (f.accesible ? 1 : 0) + (f.desde ? 1 : 0) + (f.aPartir ? 1 : 0); },
+  paso3() {
+    const d = S.aeat.draft, { ofs, txt } = AxCita.lista();
+    const vis = ofs.slice(0, d.shown);
+    const fila = ({ of, first }) => {
+      const sel = d.sel && d.sel.of === of.id, ts = sel ? d.sel.start : (d.elegida[of.id] || first), a = AX.dir(of);
+      return `<div class="ax-grp" data-ofrow="${of.id}"><div class="gt">${esc(of.nombre)}</div>
+        <div class="ax-slot ${sel ? 'chosen' : ''}"><span>${AXI.mesa}</span>
+          <div class="addr">${esc(a.l1)}${of.ejemplo ? ' <span class="sim-chip">ejemplo</span>' : ''}<br>${esc(a.l2)}</div>
+          <button type="button" class="when" data-when="${of.id}">${axCorta(new Date(ts))}<br>${axFranja(ts)} ${AXI.down}</button>
+          <button type="button" class="ax-btn ax-btn-o ${sel ? 'sel' : ''}" data-pick="${of.id}" data-ts="${ts}">${sel ? 'Seleccionado' : 'Seleccionar'}</button></div></div>`;
+    };
+    return AxCita.pagina(`<h1 class="ax-title">Asistencia y Cita</h1>${AxUI.tabs(3)}
+      <div class="ax-row mt-[32px]"><div class="ax-c9 !px-0">
+        <div class="mb-[16px]"><span class="ax-fbar"><button type="button" class="inline-flex items-center gap-2" data-filtros>${AXI.filtro} Filtros ${AxCita.nFiltros() ? `<span class="ax-badge">${AxCita.nFiltros()}</span>` : ''}</button>
+          ${d.prov ? `<span class="text-[#adb5bd]">|</span><button type="button" class="inline-flex items-center gap-2" data-donde>${esc(d.cp ? d.cp + ' · ' : '')}${esc(AX_PROV[d.prov][0])} ${AXI.down}</button>` : ''}</span></div>
+        <div class="ax-card"><div class="ax-sug-h">Citas sugeridas</div>
+          ${d.prov && d.prov !== '28' ? '<div class="px-[20px] py-[8px] text-[12.5px] bg-[#fffbea] border-b border-[#f0e2a8]"><span class="sim-chip">Simulador</span> Solo se han cargado las oficinas reales de la provincia de Madrid; en esta provincia se muestran oficinas de ejemplo.</div>' : ''}
+          ${d.prov && ofs.length ? `<div class="px-[20px] py-[10px] text-[13px] text-[#005eb5] flex gap-2 items-start border-b border-[#e3e3e3]">${AXI.info}<span>El servicio «${esc(axServicio(d.servicio)?.nombre || '')}» se presta de forma presencial: solo se ofrecen citas en oficina, a las que debe acudir el titular.</span></div>` : ''}
+          <div data-list>${vis.length ? vis.map(fila).join('') : `<p class="px-[20px] py-[18px] text-[14px]">${esc(txt)}</p>`}</div>
+          ${ofs.length > d.shown ? `<div class="text-center py-[12px]"><button type="button" class="text-[#005eb5] inline-flex items-center gap-2" data-vermas>Ver más ${AXI.down}</button></div>` : ''}
+        </div>
+        <div class="flex justify-between mt-[16px] mb-[16px]"><button type="button" class="ax-btn ax-btn-s" data-atras>${AXI.left} Atrás</button><button type="button" class="ax-btn ax-btn-p" data-confcita ${d.sel ? '' : 'disabled'}>Confirmar cita ${AXI.right}</button></div>
+      </div><div class="ax-c3 order-first md:order-none">%ASIDE%</div></div>`, AxUI.pendiente());
+  },
+  bind3() {
+    const root = $('#extPage'), d = S.aeat.draft;
+    root.querySelector('[data-filtros]').onclick = () => AxModal.filtros();
+    root.querySelector('[data-donde]')?.addEventListener('click', () => AxModal.donde());
+    root.querySelector('[data-vermas]')?.addEventListener('click', () => { d.shown += 4; Ext.render(Router.path, true); });
+    root.querySelector('[data-atras]').onclick = () => Router.go('/ext/aeat/cita/procedimiento');
+    root.querySelectorAll('[data-pick]').forEach((b) => {
+      b.onclick = () => {
+        const id = b.dataset.pick;
+        if (d.sel && d.sel.of === id && d.sel.start === +b.dataset.ts) { d.sel = null; } else d.sel = { of: id, start: +b.dataset.ts };
+        Ext.render(Router.path, true);
+      };
+    });
+    root.querySelectorAll('[data-when]').forEach((b) => { b.onclick = (e) => { e.stopPropagation(); AxModal.dias(b); }; });
+    root.querySelector('[data-confcita]').onclick = () => {
+      if (!d.sel) return;
+      const of = AX.oficina(d.sel.of), c = PRACTICA.pfEjemplo;
+      if (of.prov !== '28') Guide.note('pf', `Has elegido una oficina de ${AX_PROV[of.prov][1]}. Según la llamada, la clienta vive en Colmenar Viejo (Madrid): pregunta siempre al cliente dónde le viene bien.`);
+      else if (of.id !== 'colmenar') Guide.note('pf', `Has elegido ${of.nombre}. En la llamada, la clienta pidió la oficina de Colmenar Viejo si había hueco por la mañana; si eliges otra, confírmalo con ella.`);
+      S.aeat.reached = Math.max(S.aeat.reached, 4);
+      Router.go('/ext/aeat/cita/confirmacion');
+    };
+    if (!d.prov) setTimeout(() => AxModal.donde(), 250);
+  },
+  /* ================================ PASO 4 · CONFIRMACIÓN ================================ */
+  paso4() {
+    const d = S.aeat.draft;
+    const pre = (id, v) => `<div class="ax-flt"><select class="ax-in" id="${id}">${[['+34', 'ESPAÑA'], ['+33', 'FRANCIA'], ['+351', 'PORTUGAL'], ['+44', 'REINO UNIDO'], ['+49', 'ALEMANIA'], ['+39', 'ITALIA']].map(([p, n]) => `<option value="${p}" ${p === v ? 'selected' : ''}>${p} - ${n}</option>`).join('')}</select><span class="fl">Prefijo telefónico*</span></div>`;
+    const inp = (id, lab, v, t = 'text', max = 100) => `<div class="ax-flt"><input class="ax-in" id="${id}" type="${t}" value="${esc(v)}" maxlength="${max}" autocomplete="off"><span class="fl">${lab}</span><div class="ax-fb"></div></div>`;
+    return AxCita.pagina(`${AxUI.tabs(4).replace('ax-tabs', 'ax-tabs !mt-[32px]')}
+      <div class="ax-alert ax-alert-info mt-[24px] flex items-center gap-2 !text-[14px]">${AXI.info}<span>Si no indica un correo electrónico, después no podrá anular ni modificar la cita que va a pedir.</span></div>
+      <div class="ax-row mt-[8px]"><div class="ax-c4">${AxUI.pendiente(true)}</div>
+        <div class="ax-c8"><div class="ax-card"><div class="ax-card-body">
+          <h2 class="text-[20px] mb-[14px]">Datos para confirmar la cita</h2>
+          <h3 class="font-bold mb-[14px]">Teléfono</h3>
+          <div class="ax-row"><div class="ax-c5 mb-[18px]">${pre('ax_pre', d.pre)}</div><div class="ax-c7 mb-[18px]">${inp('ax_tel', 'Teclee teléfono *', d.tel, 'tel', 15)}</div>
+            <div class="ax-c5 mb-[8px]">${pre('ax_pre2', d.pre2)}</div><div class="ax-c7 mb-[8px]">${inp('ax_tel2', 'Confirme teléfono *', d.tel2, 'tel', 15)}</div></div>
+          <hr class="my-[18px] border-[#e3e3e3]">
+          <h3 class="font-bold mb-[14px]">Correo electrónico</h3>
+          <div class="ax-row"><div class="ax-c6 mb-[8px]">${inp('ax_mail', 'Teclee correo', d.mail, 'email')}</div><div class="ax-c6 mb-[8px]">${inp('ax_mail2', 'Confirme correo', d.mail2, 'email')}</div></div>
+          <hr class="my-[18px] border-[#e3e3e3]">
+          <h3 class="font-bold mb-[10px]">Motivo de la consulta</h3>
+          <textarea class="ax-in" id="ax_mot" maxlength="250">${esc(d.motivo)}</textarea><div class="text-right text-[13px] text-[#555] mt-1" data-cnt>${d.motivo.length}/250</div>
+          <div class="flex justify-between mt-[18px]"><button type="button" class="ax-btn ax-btn-s" data-atras>${AXI.left} Atrás</button><button type="button" class="ax-btn ax-btn-p" data-ok>Confirmar</button></div>
+        </div></div></div></div>`);
+  },
+  bind4() {
+    const root = $('#extPage'), d = S.aeat.draft;
+    const v = (id) => root.querySelector('#' + id).value.trim();
+    const keep = () => { d.pre = v('ax_pre'); d.pre2 = v('ax_pre2'); d.tel = v('ax_tel'); d.tel2 = v('ax_tel2'); d.mail = v('ax_mail'); d.mail2 = v('ax_mail2'); d.motivo = root.querySelector('#ax_mot').value; };
+    root.querySelector('#ax_mot').oninput = (e) => { root.querySelector('[data-cnt]').textContent = `${e.target.value.length}/250`; };
+    root.querySelectorAll('.ax-in').forEach((i) => { i.addEventListener('input', () => i.classList.remove('bad')); });
+    root.querySelector('[data-atras]').onclick = () => { keep(); Router.go('/ext/aeat/cita/cita'); };
+    root.querySelector('[data-ok]').onclick = () => { keep(); AxCita.confirmar(); };
+  },
+  async confirmar() {
+    const root = $('#extPage'), d = S.aeat.draft;
+    let ok = true;
+    const bad = (id, msg) => { const i = root.querySelector('#' + id); i.classList.add('bad'); i.parentElement.querySelector('.ax-fb').textContent = msg; if (ok) i.focus(); ok = false; };
+    const tel = d.tel.replace(/[\s.-]/g, ''), tel2 = d.tel2.replace(/[\s.-]/g, '');
+    const telOk = d.pre === '+34' ? /^[6-9]\d{8}$/.test(tel) : /^\d{6,14}$/.test(tel);
+    if (!tel) bad('ax_tel', 'Indique un teléfono de contacto.'); else if (!telOk) bad('ax_tel', 'El teléfono no es válido.');
+    if (!tel2) bad('ax_tel2', 'Repita el teléfono.'); else if (tel2 !== tel || d.pre2 !== d.pre) bad('ax_tel2', 'Los teléfonos no coinciden.');
+    if (d.mail || d.mail2) {
+      if (!Val.email(d.mail)) bad('ax_mail', 'El correo electrónico no es válido.');
+      else if (d.mail.toLowerCase() !== d.mail2.toLowerCase()) bad('ax_mail2', 'Los correos no coinciden.');
+    }
+    if (!ok) return;
+    const fin = AxUI.spinner('Confirmando la cita…'); await sleep(1300); fin();
+    const of = AX.oficina(d.sel.of), serv = axServicio(d.servicio);
+    const titular = d.paraMi ? { nif: d.sinNif ? '' : d.nif, nombre: d.nombre } : { nif: d.sinNif ? '' : d.oNif, nombre: d.oNombre };
+    const acude = d.paraMi ? titular : { nif: d.aNif, nombre: d.aNombre };
+    /* una sola cita viva por titular y servicio: la anterior queda anulada */
+    S.aeat.citas.filter((c) => c.estado === 'confirmada' && c.titular.nif === titular.nif && c.servicio.id === serv.id).forEach((c) => { c.estado = 'anulada'; S.aeat.ocupadas.delete(`${c.of.id}|${c.start}`); });
+    const loc = Array.from({ length: 8 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[rnd(0, 31)]).join('');
+    const cita = { id: uid('cita'), loc, titular, acude, servicio: serv, of, start: d.sel.start, tipo: 'Presencial', tel: `${d.pre} ${tel}`, email: d.mail, motivo: d.motivo.trim(), creada: Clock.now(), estado: 'confirmada' };
+    S.aeat.citas.push(cita); S.aeat.ocupadas.add(`${of.id}|${cita.start}`); S.aeat.ultima = cita.id;
+    AxCita.evaluar(cita);
+    S.aeat.draft = axNuevoBorrador(); S.aeat.reached = 1;
+    if (cita.email) setTimeout(() => Mail.aeatCita(cita), 2200);
+    Router.go('/ext/aeat/cita/confirmada');
+  },
+  /* Comprobaciones didácticas de la cita frente al procedimiento */
+  evaluar(c) {
+    const req = [...S.pf].reverse().find((r) => r.estado === 'solicitada');
+    const cli = PRACTICA.pfEjemplo;
+    if (c.servicio.id !== 'fnmt') Guide.note('pf', `La cita es para «${c.servicio.nombre}», no para el certificado FNMT. En la oficina no te acreditarán: pide otra cita con el servicio correcto.`);
+    if (req && c.titular.nif && c.titular.nif !== req.nif) Guide.note('pf', `La cita está a nombre del NIF ${c.titular.nif}, pero la solicitud de la FNMT es del ${req.nif}. La cita debe estar a nombre del titular del certificado.`);
+    if (!c.email) Guide.note('pf', 'Has confirmado la cita sin correo electrónico: ni tú ni el cliente podréis anularla o cambiarla por internet.');
+    else if (c.titular.nif === cli.nif && c.email.toLowerCase() !== cli.email) Guide.note('pf', 'Has puesto un correo distinto del de la clienta: la confirmación de la cita no le llegará a ella. Usa sus datos de contacto (ficha del cliente).');
+    const telCli = cli.tel.replace(/\s/g, '');
+    if (c.titular.nif === cli.nif && !c.tel.replace(/\s/g, '').endsWith(telCli)) Guide.note('pf', `El teléfono de la cita no es el de la clienta (${cli.tel}): los avisos de la AEAT no le llegarán.`);
+    if (c.servicio.id === 'fnmt' && (!req || c.titular.nif === req.nif)) Guide.done('pf', 'cita');
+  },
+  confirmada() {
+    const c = S.aeat.citas.find((x) => x.id === S.aeat.ultima);
+    if (!c) return AxCita.pagina('<p class="mt-10">No hay ninguna cita reciente.</p>');
+    const f = new Date(c.start), a = AX.dir(c.of);
+    return AxCita.pagina(`<div class="ax-card mt-[32px] mb-[20px]"><div class="ax-card-body !p-[24px_28px]">
+      <h1 class="ax-title !mt-0 !mb-[18px]">Asistencia y Cita</h1>
+      <div class="flex items-center gap-[40px]"><div class="ax-ok-h"><span class="scale-150 inline-flex">${AXI.info}</span>Su cita ha sido confirmada</div>${AXI.check}</div>
+      <p class="text-[20px] mt-[12px] pb-[14px] border-b border-[#e3e3e3]">Resumen de la cita solicitada</p>
+      <dl class="ax-sum grid md:grid-cols-2 gap-x-[40px]">
+        <div><dt>Tipo de cita</dt><dd>${c.tipo}</dd></div>
+        <div><dt>Fecha y hora de la cita</dt><dd>${axRel(f) ? axRel(f) + ' ' : ''}${axLarga(f)} a las ${axFranja(c.start).split(' a ')[0]}</dd></div>
+        <div class="md:col-span-2"><dt>Lugar de la cita</dt><dd>${esc(c.of.nombre)}<br>${esc(a.l1)}<br>${esc(a.l2)}</dd></div>
+        <div class="md:col-span-2"><dt>Datos de la persona o empresa</dt><dd>${c.titular.nif ? `(NIF ${esc(c.titular.nif)}) ` : ''}${esc(c.titular.nombre.toUpperCase())}</dd></div>
+        <div class="md:col-span-2"><dt>Servicio solicitado</dt><dd>${esc(c.servicio.nombre)}</dd></div>
+        ${c.motivo ? `<div class="md:col-span-2"><dt>Motivo de la consulta</dt><dd>${esc(c.motivo)}</dd></div>` : ''}
+      </dl>
+      <p class="font-bold mt-[26px] mb-[8px]">No olvide llevar a la cita los siguientes documentos</p>
+      ${c.servicio.id === 'fnmt' ? `<ul class="list-disc pl-[22px] leading-[1.45]"><li>Documento de identidad <b>original y en vigor</b> del titular (DNI; o NIE junto con el pasaporte o el documento de identidad de su país).</li><li>El <b>código de solicitud</b> que la FNMT envió por correo electrónico al pedir el certificado.</li></ul>
+        <p class="mt-[8px] text-[14px]">Para este servicio tiene que acudir el propio titular del certificado.</p>` : '<p class="leading-[1.45]">La documentación relacionada con la gestión que vaya a realizar.</p>'}
+      <p class="mt-[18px]">Si no puede asistir, entre en <a data-anular>Anulación o modificación de cita</a> y gestione su cita.</p>
+      ${c.email ? `<p class="mt-[10px] text-[14px] text-[#444]">Le hemos enviado los datos de la cita a <b>${esc(c.email)}</b>.</p>` : ''}
+    </div></div>`);
+  }
+};
+
+/* ---------------------- 70.10 Ventanas: Dónde ir, Filtros, días y horas ---------------------- */
+const AxModal = {
+  abrir(titulo, cuerpo, onClose) {
+    $$('.ax-modal[data-axm]').forEach((m) => m.remove());
+    const m = el(`<div class="ax-modal" data-axm role="dialog" aria-modal="true" aria-label="${esc(titulo)}"><div class="box ax"><div class="hd"><span>${esc(titulo)}</span><button type="button" data-cerrar aria-label="Cerrar">×</button></div><div class="bd">${cuerpo}</div></div></div>`);
+    document.body.appendChild(m);
+    const close = () => { m.remove(); if (onClose) onClose(); };
+    m.querySelector('[data-cerrar]').onclick = close;
+    m.addEventListener('mousedown', (e) => { if (e.target === m) close(); });
+    return { m, q: (s) => m.querySelector(s), qa: (s) => [...m.querySelectorAll(s)], close };
+  },
+  /* Autocompletado de provincia o código postal (coincidencia por letras en orden, sin tildes) */
+  coinciden(txt) {
+    const t = norm(txt).replace(/\s/g, '');
+    const lista = Object.entries(AX_PROV).map(([k, p]) => [k, p[0]]).sort((a, b) => norm(a[1]).localeCompare(norm(b[1])));
+    if (!t) return lista;
+    if (/^\d+$/.test(t)) { const k = AX.provDeCP(t.padEnd(5, '0')); return t.length === 5 && AX.provDeCP(t) ? [[AX.provDeCP(t), `${t} · ${AX_PROV[AX.provDeCP(t)][0]}`, t]] : (k && t.length >= 2 ? [[k, AX_PROV[k][0]]] : []); }
+    return lista.filter(([, n]) => { let i = 0; const s = norm(n).replace(/\s/g, ''); for (const ch of s) if (ch === t[i]) i++; return i === t.length; });
+  },
+  autocompletar(input, ul, onPick) {
+    let act = -1, items = [];
+    const pintar = () => {
+      items = AxModal.coinciden(input.value);
+      ul.innerHTML = items.map(([k, n], i) => `<li data-i="${i}" class="${i === act ? 'act' : ''}">${esc(n)}</li>`).join('') || '<li class="text-[#6c757d] cursor-default">Sin coincidencias</li>';
+      ul.hidden = false;
+      ul.querySelectorAll('[data-i]').forEach((li) => { li.onmousedown = (e) => { e.preventDefault(); const it = items[+li.dataset.i]; onPick(it); ul.hidden = true; }; });
+    };
+    input.addEventListener('input', () => { act = -1; pintar(); });
+    input.addEventListener('focus', pintar);
+    input.addEventListener('blur', () => setTimeout(() => { ul.hidden = true; }, 120));
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { act = Math.min(items.length - 1, act + 1); pintar(); e.preventDefault(); }
+      if (e.key === 'ArrowUp') { act = Math.max(0, act - 1); pintar(); e.preventDefault(); }
+      if (e.key === 'Enter') { e.preventDefault(); const it = items[act >= 0 ? act : 0]; if (it) { onPick(it); ul.hidden = true; } }
+    });
+  },
+  elegirProv([k, n, cp], input, okBtn, store) { store.prov = k; store.cp = cp || ''; input.value = cp ? `${cp} · ${AX_PROV[k][0]}` : AX_PROV[k][0]; input.classList.add('ok'); if (okBtn) okBtn.disabled = false; },
+  donde() {
+    const d = S.aeat.draft, tmp = { prov: d.prov, cp: d.cp };
+    const w = AxModal.abrir('Dónde ir', `<div class="ax-ac ax-flt flow"><input class="ax-in" data-prov placeholder=" " value="${esc(d.prov ? (d.cp ? d.cp + ' · ' : '') + AX_PROV[d.prov][0] : '')}" autocomplete="off" aria-label="Provincia o código postal"><span class="fl">Provincia o código postal*</span><ul hidden></ul></div>
+      <p class="text-[12.5px] text-[#555] mt-[8px]">Elija la provincia de la lista o escriba un código postal de 5 dígitos.</p>
+      <div class="flex justify-end mt-[18px]"><button type="button" class="ax-btn ax-btn-p !h-[40px]" data-acep ${d.prov ? '' : 'disabled'}>Aceptar</button></div>`);
+    const input = w.q('[data-prov]'), ok = w.q('[data-acep]');
+    AxModal.autocompletar(input, w.q('ul'), (it) => AxModal.elegirProv(it, input, ok, tmp));
+    input.addEventListener('input', () => { tmp.prov = null; ok.disabled = true; input.classList.remove('ok'); const t = input.value.trim(); if (/^\d{5}$/.test(t) && AX.provDeCP(t)) AxModal.elegirProv([AX.provDeCP(t), '', t], input, ok, tmp); });
+    ok.onclick = () => { if (!tmp.prov) return; d.prov = tmp.prov; d.cp = tmp.cp; d.shown = 4; d.sel = null; d.elegida = {}; w.close(); Ext.render(Router.path, true); };
+    setTimeout(() => input.focus(), 50);
+  },
+  filtros() {
+    const d = S.aeat.draft, f = d.filtros, tmp = { prov: d.prov, cp: d.cp };
+    const sw = (k, t, dis = false) => `<label class="ax-sw ${dis ? 'dis' : ''}"><input type="checkbox" data-f="${k}" ${f[k] ? 'checked' : ''} ${dis ? 'disabled' : ''}><span class="tr"></span>${t}</label>`;
+    const w = AxModal.abrir('Filtros', `<div class="ax-ac ax-flt mb-[6px]"><input class="ax-in ${d.prov ? 'ok' : ''}" data-prov value="${esc(d.prov ? (d.cp ? d.cp + ' · ' : '') + AX_PROV[d.prov][0] : '')}" autocomplete="off" aria-label="Provincia o código postal"><span class="fl">Provincia o código postal*</span><ul hidden></ul></div>
+      <p class="text-[12.5px] text-[#2e7d32] mb-[14px]">Seleccione provincia de la lista o introduzca código postal de 5 dígitos</p>
+      <fieldset class="ax-fs"><legend>Tipo de cita</legend>${sw('presencial', 'Cita presencial')}${sw('telefonica', 'Cita telefónica', true)}${sw('inmediata', 'Atención inmediata', true)}
+        <p class="text-[12px] text-[#6c757d] mt-[6px]">El servicio elegido solo admite cita presencial.</p></fieldset>
+      <fieldset class="ax-fs"><legend>Horario</legend>${sw('manana', 'Mañana')}${sw('tarde', 'Tarde')}</fieldset>
+      <fieldset class="ax-fs"><legend>Accesibilidad</legend>${sw('accesible', 'Oficina Accesible/Adaptada')}</fieldset>
+      <div class="ax-flt mb-[16px] mt-[18px]"><input class="ax-in" type="date" data-desde value="${esc(f.desde)}"><span class="fl">Buscar citas desde el</span></div>
+      <div class="ax-flt mb-[18px]"><input class="ax-in" type="time" data-hora value="${esc(f.aPartir)}" step="1800"><span class="fl">A partir de las</span></div>
+      <div class="flex justify-center gap-[20px]"><button type="button" class="ax-btn ax-btn-p !h-[40px] min-w-[125px]" data-aplicar>Aplicar</button><button type="button" class="ax-btn !h-[40px] min-w-[125px]" style="border-color:#005eb5;color:#005eb5;background:#fff" data-limpiar>Limpiar</button></div>`);
+    const input = w.q('[data-prov]');
+    AxModal.autocompletar(input, w.q('ul'), (it) => AxModal.elegirProv(it, input, null, tmp));
+    w.q('[data-aplicar]').onclick = () => {
+      if (!tmp.prov) { input.classList.add('bad'); input.focus(); return; }
+      w.qa('[data-f]').forEach((c) => { f[c.dataset.f] = c.checked; });
+      f.desde = w.q('[data-desde]').value; f.aPartir = w.q('[data-hora]').value;
+      d.prov = tmp.prov; d.cp = tmp.cp; d.shown = 4; d.sel = null; d.elegida = {};
+      w.close(); Ext.render(Router.path, true);
+    };
+    w.q('[data-limpiar]').onclick = () => { d.filtros = axNuevoBorrador().filtros; w.close(); Ext.render(Router.path, true); };
+  },
+  /* Desplegable con días y franjas libres de una oficina */
+  dias(btn) {
+    document.querySelector('.ax-days')?.remove();
+    const d = S.aeat.draft, of = AX.oficina(btn.dataset.when), dias = AxSlots.dias(of).slice(0, 6);
+    const box = el(`<div class="ax-days ax" role="listbox" aria-label="Días y horas disponibles">${dias.map(({ dia, libres }) => `<div class="d">${axRel(dia) || axLarga(dia)}</div><div class="g">${libres.map((ts) => `<button type="button" data-ts="${ts}">${axFranja(ts)}</button>`).join('')}</div>`).join('')}</div>`);
+    const row = btn.closest('.ax-grp'); row.style.position = 'relative'; row.appendChild(box);
+    box.style.left = (btn.offsetLeft - 20) + 'px'; box.style.top = (btn.offsetTop + btn.offsetHeight + 4) + 'px';
+    box.querySelectorAll('[data-ts]').forEach((b) => {
+      b.onclick = () => { const ts = +b.dataset.ts; d.elegida[of.id] = ts; if (d.sel && d.sel.of === of.id) d.sel.start = ts; box.remove(); Ext.render(Router.path, true); };
+    });
+    setTimeout(() => document.addEventListener('click', function off(e) { if (!box.contains(e.target)) { box.remove(); document.removeEventListener('click', off); } }), 0);
+  }
+};
+
+/* ----------------------------- 70.11 Anular o modificar la cita ----------------------------- */
+const AxGestion = {
+  abrir() {
+    const w = AxModal.abrir('Anular o modificar cita', `<p class="text-[14px] mb-[14px]">Indique el NIF del titular y el localizador que figura en el correo de confirmación.</p>
+      <div class="ax-flt mb-[16px]"><input class="ax-in" data-gnif maxlength="9"><span class="fl">NIF*</span></div>
+      <div class="ax-flt mb-[16px]"><input class="ax-in uppercase" data-gloc maxlength="8"><span class="fl">Localizador*</span></div>
+      <div data-gres class="text-[14px]"></div>
+      <div class="flex justify-end mt-[14px]"><button type="button" class="ax-btn ax-btn-p !h-[40px]" data-gbus>Buscar cita</button></div>`);
+    w.q('[data-gbus]').onclick = () => {
+      const nif = w.q('[data-gnif]').value.trim().toUpperCase(), loc = w.q('[data-gloc]').value.trim().toUpperCase();
+      const c = S.aeat.citas.find((x) => x.estado === 'confirmada' && x.titular.nif === nif && x.loc === loc);
+      const res = w.q('[data-gres]');
+      if (!c) { res.innerHTML = '<p class="text-[#da291c]">No se ha encontrado ninguna cita pendiente con esos datos.</p>'; return; }
+      const f = new Date(c.start);
+      res.innerHTML = `<div class="ax-alert ax-alert-info"><b>${esc(c.servicio.nombre)}</b><br>${axLarga(f)} a las ${axFranja(c.start).split(' a ')[0]}<br>${esc(c.of.nombre)}</div>
+        <div class="flex gap-2 justify-end"><button type="button" class="ax-btn ax-btn-s !h-[38px]" data-gan>Anular cita</button><button type="button" class="ax-btn ax-btn-p !h-[38px]" data-gmod>Modificar cita</button></div>`;
+      res.querySelector('[data-gan]').onclick = () => { c.estado = 'anulada'; S.aeat.ocupadas.delete(`${c.of.id}|${c.start}`); w.close(); toast('Cita anulada correctamente (simulado).'); Guide.render(); };
+      res.querySelector('[data-gmod]').onclick = () => {
+        c.estado = 'anulada'; S.aeat.ocupadas.delete(`${c.of.id}|${c.start}`);
+        const d = S.aeat.draft = axNuevoBorrador();
+        Object.assign(d, { nif: c.titular.nif, nombre: c.titular.nombre, servicio: c.servicio.id, prov: c.of.prov, tel: c.tel.split(' ')[1] || '', tel2: c.tel.split(' ')[1] || '', mail: c.email, mail2: c.email });
+        S.aeat.reached = 3; w.close(); toast('Elige el nuevo día y hora. La cita anterior queda anulada al confirmar la nueva (simulado).'); Router.go('/ext/aeat/cita/cita');
+      };
+    };
+  }
+};
+
+/* -------------------------- 70.12 Correo de confirmación de la cita -------------------------- */
+Mail.aeatCita = (c) => {
+  const f = new Date(c.start), a = AX.dir(c.of), nif = c.titular.nif ? `${'*'.repeat(3)}${c.titular.nif.slice(3, 7)}**` : '';
+  Mail.push({ to: c.email, kind: 'aeat', from: 'Agencia Tributaria', fromAddr: 'citaprevia@correo-aeat.simulado', subject: `Servicio de cita para ${c.servicio.nombre}`, html: `
+    <div class="max-w-[460px] border border-[#d5dde6] rounded-[4px] p-[14px]">
+      <div class="flex gap-2 mb-[10px]"><span class="ax-ph ax-ph-gob" style="width:110px;height:34px;font-size:7.5px">Logotipos<br>(marcador)</span><span class="ax-ph ax-ph-aeat" style="width:120px;height:34px;font-size:7.5px">Agencia Tributaria<br>(marcador)</span></div>
+      <p class="text-[17px] text-[#005eb5] font-bold">Servicio de cita para ${esc(c.servicio.nombre)}</p>
+      <p class="text-[#005eb5] font-bold">Estos son los datos de la cita que ha concertado. Si no puede ir, anúlela para que otra persona pueda aprovecharla.</p>
+      <table class="mt-[10px] text-[14px]"><tbody>
+        <tr><td class="pr-3 align-top text-[#555]">Titular:</td><td><b>${esc(nif)} ${esc(c.titular.nombre.toUpperCase())}</b></td></tr>
+        <tr><td class="pr-3 align-top text-[#555]">Oficina:</td><td><b>${esc(c.of.nombre)}</b></td></tr>
+        <tr><td class="pr-3 align-top text-[#555]">Dirección:</td><td>${esc(a.l1)}<br>${esc(a.l2)}</td></tr>
+        <tr><td class="pr-3 align-top text-[#555]">Fecha y hora:</td><td><b>A las ${axFranja(c.start).split(' a ')[0]} horas del ${axLarga(f)}</b></td></tr>
+        <tr><td class="pr-3 align-top text-[#555]">Localizador:</td><td class="font-mono font-bold tracking-[2px]">${c.loc}</td></tr>
+      </tbody></table>
+      <p class="mt-[10px]">Para cambiarla o anularla: <a class="text-[#0b57d0] underline cursor-pointer" data-goto="/ext/aeat/cita/identificacion">Anulación o modificación de cita</a> (necesitará el NIF y el localizador).</p>
+      <p class="font-bold mt-[8px]">Documentación que debe llevar</p>
+      <p>${c.servicio.id === 'fnmt' ? 'Documento de identidad original y en vigor del titular y el código de solicitud del certificado que le envió la FNMT.' : 'La relacionada con la gestión que va a realizar.'}</p>
+    </div>
+    <p class="text-[12px] text-[#666] mt-2">Correo simulado: el texto no reproduce el mensaje real de la Agencia Tributaria.</p>` });
+};
+
+/* ------------------- 70.13 Ficha del cliente (lo que se habla por teléfono) ------------------- */
+PRACTICA.pfEjemplo.tel = '600 000 000';
+PRACTICA.pfEjemplo.domicilio = { mun: 'Colmenar Viejo', cp: '28770', prov: 'Madrid' };
+const AxFicha = {
+  open() {
+    const e = PRACTICA.pfEjemplo, otro = S.pf.find((r) => r.nif !== e.nif);
+    const t = Tools.window({ key: 'ficha', title: 'Ficha del cliente · llamada telefónica (datos ficticios)', w: 560, h: 520, html: `<div class="flex-1 overflow-auto p-[18px] text-[13.5px] leading-[1.55] text-[#222]">
+      <div class="flex items-center gap-3 mb-3"><span class="w-[46px] h-[46px] rounded-full bg-[#dbe7f5] grid place-items-center text-[#005eb5] font-bold">LM</span><div><div class="text-[16px] font-semibold">${e.nombre} ${e.ap1} ${e.ap2}</div><div class="text-[#555]">Clienta · Certificado de Ciudadano (Módulo 1)</div></div></div>
+      <table class="mb-3"><tbody>
+        <tr><td class="pr-4 text-[#555]">NIF</td><td><code>${e.nif}</code></td></tr>
+        <tr><td class="pr-4 text-[#555]">Teléfono móvil</td><td><code>${e.tel}</code> <span class="text-[11.5px] text-[#777]">(ficticio)</span></td></tr>
+        <tr><td class="pr-4 text-[#555]">Correo</td><td><code>${e.email}</code></td></tr>
+        <tr><td class="pr-4 text-[#555]">Domicilio</td><td>${e.domicilio.mun} (${e.domicilio.prov}) · CP ${e.domicilio.cp}</td></tr>
+      </tbody></table>
+      <div class="border-2 border-dashed border-[#e0b100] bg-[#fffbea] rounded-[8px] p-[10px] mb-3"><b class="flex items-center gap-2">${AXI.tel} Llamada al cliente (en la vida real)</b>
+        En este paso se llama al cliente y la cita se busca <b>sobre la marcha, con él al teléfono</b>: se le dicen las fechas y oficinas disponibles y se elige la que mejor le venga. El simulador no reproduce la llamada; esto es lo que te ha dicho la clienta:</div>
+      <ul class="list-disc pl-5 mb-3">
+        <li>Prefiere la oficina de <b>Colmenar Viejo</b>, al lado de su casa.</li>
+        <li>Mejor <b>por la mañana</b>; cualquier día laborable le viene bien.</li>
+        <li>La confirmación, a su móvil y a su correo (así podrá anularla si le surge algo).</li>
+        <li>Irá ella en persona con su DNI original y el código de solicitud que le reenviaste.</li></ul>
+      <p class="text-[12.5px] text-[#555]">Al terminar la llamada, dile el día, la hora, la oficina y qué debe llevar. ${otro ? 'Si hiciste la solicitud de la FNMT con otros datos ficticios, pide la cita con esos datos.' : ''}</p></div>` });
+    return t;
+  }
+};
+
+/* ------------------------ 70.14 Tarjeta de ayuda en las webs externas ------------------------ */
+const AX_HINTS = {
+  buscador: ['Paso 5 · Pedir cita en la Agencia Tributaria', 'Busca la Agencia Tributaria (por ejemplo, <b>agencia tributaria cita previa</b>) y entra en su web oficial: la dirección termina en <b>agenciatributaria.gob.es</b>.', ['ficha']],
+  resultados: ['Elige la web oficial', 'Entra en el resultado oficial de la Agencia Tributaria. Cuidado con los <b>anuncios</b>: hay webs privadas que cobran por pedir una cita que es gratuita.', ['ficha']],
+  noOficial: ['Web no oficial', 'Esta página es un ejemplo de web privada. Vuelve atrás y usa la Sede oficial.', []],
+  portada: ['Portada de la Sede', 'Entra en <b>«Asistencia y Cita»</b>.', ['ficha']],
+  gc29: ['Asistencia y Cita', 'Pulsa <b>«Asistencia y Cita para particulares»</b>.', ['ficha']],
+  paso1: ['Para quién', 'Llama al cliente: le vas a pedir la cita <b>a su nombre</b>, porque es él quien irá a la oficina. Deja activado «La cita es para mí» y escribe <b>su NIF</b> y <b>su nombre y apellidos</b>.', ['ficha']],
+  paso2: ['Para qué', '<b>Identificación electrónica → Certificado electrónico FNMT para personas físicas</b>. El botón (?) explica cada servicio.', ['ficha']],
+  paso3: ['Selección cita · con el cliente al teléfono', 'Escribe la provincia o el código postal del cliente y, <b>mientras habláis</b>, elegid la oficina, el día y la hora que mejor le vengan (la flecha junto a la fecha muestra más días). Pulsa «Seleccionar» y «Confirmar cita».', ['ficha']],
+  paso4: ['Confirmación', 'Pon el <b>teléfono y el correo del cliente</b>: le llegarán la confirmación y los avisos, y podrá anular o cambiar la cita.', ['ficha']],
+  confirmada: ['Cita confirmada', 'Antes de colgar, repite al cliente el <b>día, la hora y la oficina</b> y recuérdale que lleve su <b>documento de identidad original en vigor</b> y el <b>código de solicitud</b> de la FNMT. El día de la cita: barra superior → <b>Oficina</b> → «Ir a la cita».', ['ir', 'fnmt']]
+};
+const ExtHint = {
+  key: null,
+  show(key) {
+    ExtHint.key = key; const box = $('#extHint'); const h = AX_HINTS[key];
+    if (!h) { box.hidden = true; return; }
+    box.hidden = false;
+    if (S.aeat.hintMin) { box.innerHTML = `<button type="button" class="pill" data-hmax><span class="sim-chip">Simulador</span> Ayuda del paso 5</button>`; box.querySelector('[data-hmax]').onclick = () => { S.aeat.hintMin = false; ExtHint.show(key); }; return; }
+    const btn = { ficha: '<button type="button" class="sim-btn" data-hficha>Ficha del cliente</button>', ir: '<button type="button" class="sim-btn" data-hir>Ir a la cita (oficina)</button>', fnmt: '<button type="button" class="sim-btn" data-hfnmt>Volver a la Sede FNMT</button>' };
+    box.innerHTML = `<div class="card"><div class="flex items-start justify-between gap-2 mb-1"><b><span class="sim-chip mr-1">Simulador</span>${h[0]}</b><button type="button" class="text-[18px] leading-none px-1" data-hmin aria-label="Minimizar la ayuda">–</button></div>
+      <div>${h[1]}</div>${h[2].length ? `<div class="flex flex-wrap gap-2 mt-2">${h[2].map((b) => btn[b]).join('')}</div>` : ''}</div>`;
+    box.querySelector('[data-hmin]').onclick = () => { S.aeat.hintMin = true; ExtHint.show(key); };
+    box.querySelector('[data-hficha]')?.addEventListener('click', () => AxFicha.open());
+    box.querySelector('[data-hir]')?.addEventListener('click', () => { Office.open(); AxOficina.entrar(Tools.open.office); });
+    box.querySelector('[data-hfnmt]')?.addEventListener('click', () => Router.go('/certificados/persona-fisica/obtener-certificado-software/acreditar-identidad'));
+  }
+};
+
+/* ------------------------------- 70.15 Enrutado de las webs externas ------------------------------- */
+const EXT_PAGES = {
+  '/ext/buscador': { title: 'Buscador', url: () => 'www.google.es', hint: 'buscador' },
+  '/ext/no-oficial': { title: 'Cita previa Hacienda (web privada)', url: () => 'citas-hacienda-online.example', hint: 'noOficial', html: axNoOficial },
+  '/ext/aeat': { title: 'Agencia Tributaria: Inicio', url: () => 'sede.agenciatributaria.gob.es/', hint: 'portada', html: axPortada },
+  '/ext/aeat/asistencia-cita': { title: 'Agencia Tributaria: Asistencia y Cita', url: () => 'sede.agenciatributaria.gob.es/Sede/procedimientoini/GC29.shtml', hint: 'gc29', html: axFichaGC29 },
+  '/ext/aeat/cita/identificacion': { step: 1, title: 'Asistencia y Cita', url: () => 'www2.agenciatributaria.gob.es/wlpl/TOCP-MUTE/internet/identificacion', hint: 'paso1', html: AxCita.paso1, bind: AxCita.bind1 },
+  '/ext/aeat/cita/procedimiento': { step: 2, title: 'Asistencia y Cita', url: () => 'www2.agenciatributaria.gob.es/wlpl/TOCP-MUTE/internet/procedimiento', hint: 'paso2', html: AxCita.paso2, bind: AxCita.bind2 },
+  '/ext/aeat/cita/cita': { step: 3, title: 'Asistencia y Cita', url: () => 'www2.agenciatributaria.gob.es/wlpl/TOCP-MUTE/internet/cita', hint: 'paso3', html: AxCita.paso3, bind: AxCita.bind3 },
+  '/ext/aeat/cita/confirmacion': { step: 4, title: 'Asistencia y Cita', url: () => 'www2.agenciatributaria.gob.es/wlpl/TOCP-MUTE/internet/confirmacion', hint: 'paso4', html: AxCita.paso4, bind: AxCita.bind4 },
+  '/ext/aeat/cita/confirmada': { title: 'Asistencia y Cita', url: () => 'www2.agenciatributaria.gob.es/wlpl/TOCP-MUTE/internet/confirmacion', hint: 'confirmada', html: AxCita.confirmada,
+    bind: () => { $('#extPage [data-anular]')?.addEventListener('click', () => AxGestion.abrir()); } }
+};
+const Ext = {
+  render(path, keepScroll = false) {
+    const [p, qs] = path.split('?'), q = new URLSearchParams(qs || '').get('q') || '';
+    let page = EXT_PAGES[p] || EXT_PAGES['/ext/buscador'];
+    /* el asistente no deja saltarse pasos (igual que la aplicación real) */
+    if (page.step && page.step > S.aeat.reached) { Router.go('/ext/aeat/cita/identificacion'); return; }
+    if (p === '/ext/aeat/cita/confirmada' && !S.aeat.ultima) { Router.go('/ext/aeat/cita/identificacion'); return; }
+    $$('.ax-modal[data-axm], .ax-days').forEach((m) => m.remove());
+    const y = window.scrollY;
+    const root = $('#extPage');
+    if (p === '/ext/buscador' || !EXT_PAGES[p]) {
+      root.innerHTML = q ? AxBuscador.pagina(q) : AxBuscador.inicio();
+      AxBuscador.bind(q);
+      document.title = q ? `[SIMULADOR] ${q} - Buscar` : '[SIMULADOR] Buscador';
+      $('#sbUrl').textContent = q ? `www.google.es/search?q=${q}` : 'www.google.es';
+      ExtHint.show(q ? 'resultados' : 'buscador');
+      if (!q) setTimeout(() => root.querySelector('[data-sxform] input')?.focus(), 60);
+    } else {
+      root.innerHTML = page.html();
+      if (page.bind) page.bind();
+      root.querySelectorAll('[data-gc]').forEach((a) => { a.onclick = () => {
+        if (a.dataset.gc === 'part') Router.go('/ext/aeat/cita/identificacion');
+        else toast('Ese acceso exige identificarse con certificado como colaborador social. Para este paso usa «Asistencia y Cita para particulares».');
+      }; });
+      root.querySelector('[data-axsearch]')?.addEventListener('submit', (e) => { e.preventDefault(); toast('Buscador interno de la Sede: no incluido en el simulador.'); });
+      root.querySelectorAll('[data-nogo]').forEach((b) => { b.onclick = () => Router.go(b.dataset.nogo); });
+      document.title = `[SIMULADOR] ${page.title}`;
+      $('#sbUrl').textContent = page.url();
+      ExtHint.show(page.hint);
+    }
+    window.scrollTo(0, keepScroll ? y : 0);
+  }
+};
+
+/* --------------------- 70.16 La oficina: acudir a la cita (paso 6 del módulo) --------------------- */
+Clock.setTo = (d) => { S.clockOffset = d.getTime() - Date.now(); Timed.check(); Hdr.tick(); Guide.render(); };
+const AxOficina = {
+  vigente() { return [...S.aeat.citas].reverse().find((c) => c.estado === 'confirmada'); },
+  entrar(t) {
+    if (!t) return;
+    const body = t.q('[data-b]'), c = AxOficina.vigente();
+    if (!c) {
+      body.innerHTML = `<div class="flex gap-4 items-start"><svg width="70" height="70" viewBox="0 0 70 70" aria-hidden="true"><circle cx="35" cy="24" r="13" fill="#c9d6e6"/><path d="M10 66c2-16 12-24 25-24s23 8 25 24z" fill="#c9d6e6"/></svg>
+        <div><div class="text-[12px] text-[#666]">Agencia Tributaria · información en la entrada</div><div class="bg-[#fde8e8] border border-[#f5b5b5] rounded-[8px] p-3 mt-1 mb-3">«Para acreditar la identidad del certificado de la FNMT <b>hace falta cita previa</b>. Pídala por internet en la Sede de la Agencia Tributaria, en «Asistencia y Cita".»</div>
+        <div class="flex flex-wrap gap-2"><button class="sim-btn" data-pedir>Pedir la cita (abrir el buscador)</button><button class="px-3 py-1 border rounded" data-back>Elegir otra oficina</button></div></div></div>`;
+      Guide.note('pf', 'En la oficina de la AEAT no te atienden sin cita previa: primero pide la cita (paso 5).');
+      body.querySelector('[data-pedir]').onclick = () => { t.close(); Router.go('/ext/buscador'); };
+      body.querySelector('[data-back]').onclick = () => Office.step1(t);
+      return;
+    }
+    const f = new Date(c.start), now = Clock.now().getTime(), a = AX.dir(c.of);
+    const estado = now > c.start + 20 * 60000 ? 'pasada' : now >= c.start - 15 * 60000 ? 'ahora' : 'futura';
+    body.innerHTML = `<h3 class="text-[18px] font-semibold mb-1">Cita en la Agencia Tributaria</h3>
+      <div class="border border-[#cfe0f3] bg-[#eef4fb] rounded-[8px] p-3 mb-3 text-[14px] leading-[1.5]"><b>${esc(c.of.nombre)}</b><br>${esc(a.l1)} · ${esc(a.l2)}<br>${axLarga(f)} a las <b>${axFranja(c.start).split(' a ')[0]}</b> · ${esc(c.servicio.nombre)}<br>Titular: ${esc(c.titular.nombre.toUpperCase())}${c.titular.nif ? ' (' + esc(c.titular.nif) + ')' : ''}</div>
+      ${estado === 'futura' ? `<p class="mb-3">Ahora es ${axLarga(Clock.now())}, ${fmtTime(Clock.now())}. El cliente debe ir el día y a la hora de la cita.</p><button class="sim-btn" data-ir>Ir a la cita (avanzar el reloj simulado hasta ese momento)</button>` : ''}
+      ${estado === 'ahora' ? '<button class="sim-btn" data-ir>Entrar en la oficina</button>' : ''}
+      ${estado === 'pasada' ? '<div class="bg-[#fde8e8] border border-[#f5b5b5] rounded-[8px] p-3 mb-3">La hora de la cita ya ha pasado: se ha perdido la cita. Hay que pedir una nueva.</div><button class="sim-btn" data-pedir>Pedir otra cita</button>' : ''}
+      <button class="ml-2 px-3 py-1 border rounded" data-back>Volver</button>`;
+    if (estado === 'pasada') { c.estado = 'perdida'; Guide.note('pf', 'La cita se perdió: el reloj simulado pasó de la hora de la cita sin acudir.'); }
+    body.querySelector('[data-back]').onclick = () => Office.step1(t);
+    body.querySelector('[data-pedir]')?.addEventListener('click', () => { t.close(); Router.go('/ext/aeat/cita/identificacion'); });
+    body.querySelector('[data-ir]')?.addEventListener('click', () => {
+      if (estado === 'futura') { Clock.setTo(new Date(c.start - 10 * 60000)); toast(`<b>Reloj simulado:</b> es ${axLarga(Clock.now())}, ${fmtTime(Clock.now())}. Llegáis a la oficina 10 minutos antes de la cita.`, 5200); }
+      AxOficina.ventanilla(t, c);
+    });
+  },
+  ventanilla(t, c) {
+    AxOficina.cur = c;
+    Office.step2orig(t, 'aeat');
+    const turno = `C${String(rnd(11, 89)).padStart(3, '0')}`;
+    t.q('[data-b]').insertAdjacentHTML('afterbegin', `<div class="flex items-center gap-3 mb-3 text-[13px]"><span class="font-mono font-bold text-[18px] bg-[#1b1b1b] text-[#ffd23f] rounded px-2 py-1">${turno}</span><span>Turno de su cita de las ${axFranja(c.start).split(' a ')[0]} · ${esc(c.of.nombre)}</span></div>`);
+  }
+};
+/* Integración con la «Oficina de Acreditación» de la barra del simulador */
+Office.step2orig = Office.step2;
+Office.step2 = (t, k) => {
+  if (k === 'aeat') return AxOficina.entrar(t);
+  if (k === 'ss' || k === 'ayto') {
+    t.q('[data-b]').innerHTML = `<div class="border-2 border-dashed border-[#e0b100] bg-[#fffbea] rounded-[8px] p-4 text-[14px] leading-[1.5]"><span class="sim-chip">Simulador</span> En el procedimiento de la gestoría (paso 5) la cita se pide en la <b>Agencia Tributaria</b>. Elige «Delegación de la Agencia Tributaria (AEAT)».<div class="mt-3"><button class="sim-btn" data-back>Elegir otra oficina</button></div></div>`;
+    t.q('[data-back]').onclick = () => Office.step1(t);
+    return;
+  }
+  return Office.step2orig(t, k);
+};
+Office.checkOrig = Office.check;
+Office.check = (t, of) => {
+  if (of[0] !== 'aeat' || !AxOficina.cur) return Office.checkOrig(t, of);
+  const c = AxOficina.cur, res = t.q('[data-res]'), num = t.q('#of_num').value.trim().toUpperCase();
+  const say = (msg) => { res.innerHTML = `<div class="bg-[#fde8e8] border-[#f5b5b5] border rounded-[8px] p-3">«${msg}»</div>`; };
+  if (c.servicio.id !== 'fnmt') { Guide.note('pf', 'La cita era para otro servicio: en la oficina no pueden acreditar la identidad del certificado FNMT con esa cita.'); return say(`Su cita es para «${esc(c.servicio.nombre)}». Para el certificado de la FNMT necesita una cita del servicio «Certificado electrónico FNMT para personas físicas».`); }
+  if (c.titular.nif && num && num !== c.titular.nif) return say('La cita no está a nombre de la persona que se presenta. Para el certificado de la FNMT tiene que venir el titular con una cita a su nombre.');
+  Office.checkOrig(t, ['aeat', c.of.nombre, '']);
+  const req = S.pf.find((r) => r.oficina === c.of.nombre && r.estado === 'acreditada' && Math.abs(r.acreditadaEn - Clock.now()) < 5000);
+  if (req) { c.estado = 'atendida'; AxOficina.cur = null; }
+};
+
+/* Reloj de la cabecera de la AEAT */
+const _hdrTick = Hdr.tick;
+Hdr.tick = () => { _hdrTick(); const e = document.querySelector('[data-axclock]'); if (e) e.textContent = AxUI.fecha(); };
 
 /* =====================================================================================
    99 · ARRANQUE
@@ -3181,7 +4366,7 @@ const Welcome = {
         <h2 class="text-[20px] font-semibold mb-2">Simulador de la Sede Electrónica de la FNMT</h2>
         <p class="mb-3">Réplica <b>no oficial</b> para practicar, paso a paso y según el manual interno, la obtención de:</p>
         <ul class="list-disc pl-5 mb-3"><li><b>Módulo 1</b> · Certificado de Persona Física (Ciudadano) con acreditación presencial.</li><li><b>Módulo 2</b> · Certificado de Representante para Administrador Único o Solidario.</li></ul>
-        <p class="mb-3">La barra amarilla superior te da acceso a la <b>Guía</b>, al <b>Correo</b> donde llegan los códigos, a la <b>Oficina</b> de acreditación, al <b>Navegador</b> (gestor de certificados), a los <b>Archivos</b> y al reloj simulado. Usa siempre <b>datos ficticios</b>: nada sale de tu navegador.</p>
+        <p class="mb-3">La barra amarilla superior te da acceso a la <b>Guía</b>, al <b>Correo</b> donde llegan los códigos, al <b>Buscador</b> (para pedir la cita en la Agencia Tributaria), a la <b>Oficina</b> de acreditación, al <b>Navegador</b> (gestor de certificados), a los <b>Archivos</b> y al reloj simulado. Usa siempre <b>datos ficticios</b>: nada sale de tu navegador.</p>
         <div class="flex flex-wrap gap-2 mt-4"><button class="sim-btn !py-2" data-w="pf">Empezar el Módulo 1 · Ciudadano</button><button class="sim-btn !py-2" data-w="raus">Empezar el Módulo 2 · Adm. Único o Solidario</button><button class="px-3 py-2 border border-[#bbb] rounded text-[13px]" data-w="free">Explorar la portada</button></div>
       </div></div>`);
     box.style.pointerEvents = 'auto';
