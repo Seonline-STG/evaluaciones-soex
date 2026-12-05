@@ -1,0 +1,1912 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LA BALANZA DEL CIERRE • Módulo 4: Análisis de Balance • somostugestoría</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              blue: '#0055FF',
+              darkblue: '#0040CC',
+              orange: '#FF5500',
+              orangeDark: '#E04B00',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Física suave de la balanza */
+    #scaleBeamGroup {
+      transform-origin: 350px 135px;
+      transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    #leftPanGroup, #rightPanGroup {
+      transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes dropWeight {
+      0% { transform: translateY(-28px) scale(0.75); opacity: 0; }
+      75% { transform: translateY(2px) scale(1.04); opacity: 1; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    .weight-block {
+      animation: dropWeight 0.4s ease-out forwards;
+    }
+    .node-circle {
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .node-circle:hover {
+      transform: translate(-50%, -50%) scale(1.16) !important;
+      z-index: 25;
+    }
+    .node-selected {
+      box-shadow: 0 0 0 6px rgba(0, 85, 255, 0.22), 0 10px 20px -4px rgba(0, 85, 255, 0.4);
+      transform: translate(-50%, -50%) scale(1.18) !important;
+      z-index: 25;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f8fafc; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="bg-slate-100/80 text-slate-800 font-sans min-h-screen flex flex-col antialiased selection:bg-brand-blue selection:text-white">
+
+  <!-- ==================== HEADER CORPORATIVO OFICIAL ==================== -->
+  <header class="bg-white border-b border-slate-200/80 sticky top-0 z-30 shadow-2xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+      
+      <!-- Logo Oficial -->
+      <div class="flex items-center gap-4 select-none">
+        <div class="flex flex-col items-center">
+          <div class="text-2xl sm:text-[28px] font-black tracking-tight leading-none">
+            <span class="text-[#0055FF]">somos</span><span class="text-[#FF5500]">tu</span><span class="text-[#0055FF]">gestoría</span>
+          </div>
+          <div class="text-[11px] font-black text-[#FF5500] tracking-wide self-end mt-0.5">
+            desde 1997
+          </div>
+        </div>
+
+        <div class="h-8 w-px bg-slate-200"></div>
+
+        <div class="bg-[#0055FF] text-white text-xs font-extrabold px-4 py-2 rounded-full uppercase tracking-wider shadow-xs">
+          SOEX VENEZUELA
+        </div>
+      </div>
+
+      <!-- Controles en Cápsulas -->
+      <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+        
+        <div class="flex items-center gap-2 bg-slate-50/80 border border-slate-200/90 rounded-full px-4 py-2 text-xs">
+          <span class="font-bold text-slate-400 uppercase tracking-wider text-[11px]">SUPERADAS:</span>
+          <span id="headerCompletedBadge" class="font-mono font-black text-[#0055FF] text-sm tracking-tight">0 / 15</span>
+        </div>
+
+        <button onclick="app.openPinModal()" title="Administrar Banco de Preguntas y Participantes" class="flex items-center gap-2 bg-white hover:bg-slate-50 text-slate-800 border border-slate-200/90 font-bold px-4 py-2 rounded-full text-xs transition-all shadow-2xs cursor-pointer">
+          <svg class="w-4 h-4 text-[#0055FF]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+          </svg>
+          <span>Banco de Preguntas</span>
+        </button>
+
+        <button onclick="app.openReportModal()" title="Ver resumen de estado e incidencias" class="flex items-center gap-2 bg-[#090D16] hover:bg-slate-800 text-white font-bold px-4 py-2 rounded-full text-xs transition-all shadow-xs cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-[#FF5500]" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M5 5a3 3 0 015-2.236A3 3 0 0114.83 6H16a2 2 0 110 4h-5V9a1 1 0 10-2 0v1H4a2 2 0 110-4h1.17C5.06 5.687 5 5.35 5 5zm4 1V5a1 1 0 10-1 1h1zm3 0a1 1 0 10-1-1v1h1z" clip-rule="evenodd"></path>
+            <path d="M9 11H3v5a2 2 0 002 2h4v-7zM11 18h4a2 2 0 002-2v-5h-6v7z"></path>
+          </svg>
+          <span>Calificaciones (<span id="headerCalifCount">0</span>)</span>
+        </button>
+
+        <button onclick="app.openRestoreModal()" title="Reiniciar el progreso a 0% sin borrar el banco de preguntas" class="p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-all cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+          </svg>
+        </button>
+
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ==================== ESCENARIO PRINCIPAL (ORGANIZACIÓN TIPO ÓRBITA + TARJETA LATERAL) ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 flex flex-col justify-center">
+    
+    <!-- Lienzo Central Estilo Infografía Limpia -->
+    <div class="bg-gradient-to-b from-white via-blue-50/30 to-orange-50/20 rounded-3xl border-2 border-white shadow-xl p-5 sm:p-8 relative overflow-hidden">
+      
+      <!-- Decoración sutil de documentos contables en las esquinas (como en la imagen 1) -->
+      <svg class="hidden lg:block absolute top-5 left-5 w-24 h-24 text-[#0055FF]/10 pointer-events-none" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="10" y="10" width="80" height="80" rx="6"/>
+        <line x1="10" y1="30" x2="90" y2="30"/>
+        <line x1="10" y1="50" x2="90" y2="50"/>
+        <line x1="10" y1="70" x2="90" y2="70"/>
+        <line x1="36" y1="30" x2="36" y2="90"/>
+        <line x1="64" y1="30" x2="64" y2="90"/>
+      </svg>
+      <svg class="hidden lg:block absolute top-5 right-5 w-24 h-24 text-[#0055FF]/10 pointer-events-none" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="15" y="8" width="70" height="84" rx="6"/>
+        <text x="50" y="30" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor" stroke="none">TAX</text>
+        <line x1="25" y1="44" x2="75" y2="44"/>
+        <line x1="25" y1="58" x2="75" y2="58"/>
+        <line x1="25" y1="72" x2="60" y2="72"/>
+      </svg>
+
+      <!-- Encabezado del Escenario + Barra de Progreso Compacta -->
+      <div class="text-center max-w-2xl mx-auto mb-4 relative z-10">
+        <h1 class="text-2xl sm:text-4xl font-black text-[#0F2942] tracking-tight uppercase">
+          LA BALANZA DEL CIERRE
+        </h1>
+        
+        <!-- Barra de progreso integrada -->
+        <div class="mt-3 flex items-center justify-center gap-3">
+          <div class="flex-1 max-w-md bg-white/90 h-3 rounded-full overflow-hidden p-0.5 border border-blue-200/80 shadow-inner">
+            <div id="balanceProgressBar" class="h-full rounded-full bg-gradient-to-r from-[#FF5500] via-[#0055FF] to-emerald-500 transition-all duration-700" style="width: 0%"></div>
+          </div>
+          <span id="kpiPercentText" class="font-mono text-xs font-black text-[#0055FF] bg-white px-2.5 py-0.5 rounded-full border border-slate-200 shadow-2xs">0%</span>
+        </div>
+
+        <!-- Leyenda rápida de estados -->
+        <div class="mt-2.5 flex flex-wrap items-center justify-center gap-4 text-[11px] font-bold text-slate-600">
+          <span class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#0055FF]"></span> Pendiente (Activo)
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#FF5500]"></span> Pendiente (Pasivo + Capital)
+          </span>
+          <span class="flex items-center gap-1.5 text-emerald-700">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#4EC28E]"></span> Chequeado OK (<span id="kpiOkCount">0</span>)
+          </span>
+          <span class="flex items-center gap-1.5 text-amber-700">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#FBBF24]"></span> Incidencia (<span id="kpiWarnCount">0</span>)
+          </span>
+        </div>
+      </div>
+
+      <!-- Cartel Flotante de Celebración al 100% -->
+      <div id="celebrationBanner" class="hidden max-w-xl mx-auto mb-3 p-3 rounded-2xl bg-emerald-600 text-white text-center shadow-lg border-2 border-emerald-300 relative z-20">
+        <div class="text-base sm:text-xl font-black tracking-wider uppercase flex items-center justify-center gap-2">
+          <span>🎉</span>
+          <span>¡BALANCE CUADRADO AL 100%!</span>
+          <span>⚖️</span>
+        </div>
+      </div>
+
+      <!-- CONTENEDOR DIVIDIDO: IZQUIERDA (BALANZA + ÓRBITA DE PARTICIPANTES) / DERECHA (FICHA DE PREGUNTAS TIPO IMAGEN 2) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center relative z-10">
+        
+        <!-- COLUMNA IZQUIERDA: LA BALANZA + CÍRCULOS ORBITALES DE PARTICIPANTES -->
+        <div id="orbitColumn" class="lg:col-span-7 flex flex-col items-center justify-center">
+          
+          <!-- Etiqueta de Estado de Desviación fuera de la órbita (sin chocar con los números) -->
+          <div class="mb-2 text-center">
+            <span id="tiltAngleBadge" class="inline-block font-mono text-xs font-black px-4 py-1.5 rounded-full bg-white text-[#0F2942] border border-slate-200 shadow-xs">
+              Desviación: -12.0° (Descuadrado)
+            </span>
+          </div>
+
+          <!-- Arena de Órbita (Aspecto cuadrado responsivo con mayor separación) -->
+          <div id="orbitStage" class="relative w-full max-w-[560px] aspect-square mx-auto flex items-center justify-center select-none">
+
+            <!-- SVG de la Balanza Central (Escalada al 76% para dejar amplio margen con los números) -->
+            <svg id="balanceScaleSvg" viewBox="0 0 700 480" class="w-[76%] h-[76%] pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="brandBluePillar" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#0040CC"/>
+                  <stop offset="50%" stop-color="#0055FF"/>
+                  <stop offset="100%" stop-color="#003BB3"/>
+                </linearGradient>
+                <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+                  <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.14"/>
+                </filter>
+              </defs>
+
+              <!-- Sombra base -->
+              <ellipse cx="350" cy="405" rx="150" ry="11" fill="#CBD5E1" opacity="0.6"/>
+
+              <!-- Base de la Balanza (Naranja #FF5500 + Azul #0055FF) -->
+              <path d="M 240 402 L 460 402 L 442 384 L 258 384 Z" fill="#FF5500" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M 268 384 L 432 384 L 416 366 L 284 366 Z" fill="url(#brandBluePillar)" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round"/>
+
+              <!-- Columna Central Azul Corporativo -->
+              <rect x="340" y="135" width="20" height="231" rx="4" fill="url(#brandBluePillar)" stroke="#0F172A" stroke-width="2.5"/>
+
+              <!-- Fiel Superior Naranja Corporativo -->
+              <polygon points="350,92 341,135 359,135" fill="#FF5500" stroke="#0F172A" stroke-width="2"/>
+
+              <!-- Grupo Giratorio: Brazo + Platillos -->
+              <g id="scaleBeamGroup" transform="rotate(-12)">
+                
+                <!-- Brazo Principal -->
+                <path d="M 160 135 L 540 135" stroke="#0F172A" stroke-width="13" stroke-linecap="round"/>
+                <path d="M 160 135 L 540 135" stroke="#0055FF" stroke-width="7" stroke-linecap="round"/>
+
+                <!-- Extremos del Brazo -->
+                <circle cx="160" cy="135" r="10" fill="#0055FF" stroke="#FFFFFF" stroke-width="2.5"/>
+                <circle cx="540" cy="135" r="10" fill="#FF5500" stroke="#FFFFFF" stroke-width="2.5"/>
+
+                <!-- ==================== PLATILLO IZQUIERDO (ACTIVO) ==================== -->
+                <g id="leftPanGroup" transform="rotate(12, 160, 135)">
+                  <!-- Cuerdas de suspensión -->
+                  <line x1="160" y1="135" x2="88" y2="262" stroke="#0F172A" stroke-width="2.4"/>
+                  <line x1="160" y1="135" x2="232" y2="262" stroke="#0F172A" stroke-width="2.4"/>
+
+                  <!-- Bloques/Pesas -->
+                  <g id="leftWeightsContainer"></g>
+
+                  <!-- Plato Activo -->
+                  <path d="M 76 262 L 244 262 C 240 284, 80 284, 76 262 Z" fill="#0055FF" stroke="#0F172A" stroke-width="2.5" filter="url(#softShadow)"/>
+                  <rect x="72" y="258" width="176" height="7" rx="3.5" fill="#3B82F6" stroke="#0F172A" stroke-width="2"/>
+                  
+                  <!-- Etiqueta Grande y Clara: ACTIVO -->
+                  <rect x="92" y="288" width="136" height="32" rx="16" fill="#0055FF" stroke="#FFFFFF" stroke-width="2.5" filter="url(#softShadow)"/>
+                  <text x="160" y="309" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="900" fill="#FFFFFF" letter-spacing="1.4">ACTIVO</text>
+                </g>
+
+                <!-- ==================== PLATILLO DERECHO (PASIVO + CAPITAL) ==================== -->
+                <g id="rightPanGroup" transform="rotate(12, 540, 135)">
+                  <!-- Cuerdas de suspensión -->
+                  <line x1="540" y1="135" x2="468" y2="262" stroke="#0F172A" stroke-width="2.4"/>
+                  <line x1="540" y1="135" x2="612" y2="262" stroke="#0F172A" stroke-width="2.4"/>
+
+                  <!-- Bloques/Pesas -->
+                  <g id="rightWeightsContainer"></g>
+
+                  <!-- Plato Pasivo + Neto -->
+                  <path d="M 456 262 L 624 262 C 620 284, 460 284, 456 262 Z" fill="#FF5500" stroke="#0F172A" stroke-width="2.5" filter="url(#softShadow)"/>
+                  <rect x="452" y="258" width="176" height="7" rx="3.5" fill="#FB923C" stroke="#0F172A" stroke-width="2"/>
+                  
+                  <!-- Etiqueta Grande y Clara: PASIVO + CAPITAL -->
+                  <rect x="448" y="288" width="184" height="32" rx="16" fill="#FF5500" stroke="#FFFFFF" stroke-width="2.5" filter="url(#softShadow)"/>
+                  <text x="540" y="309" text-anchor="middle" font-family="Inter, sans-serif" font-size="14.5" font-weight="900" fill="#FFFFFF" letter-spacing="0.8">PASIVO + CAPITAL</text>
+                </g>
+
+              </g>
+
+              <!-- Pivote Central Naranja y Azul -->
+              <circle cx="350" cy="135" r="15" fill="#FF5500" stroke="#FFFFFF" stroke-width="3"/>
+              <circle cx="350" cy="135" r="6" fill="#0055FF"/>
+            </svg>
+
+            <!-- Capa de Círculos Numerados de Participantes en Órbita -->
+            <div id="orbitNodesContainer" class="absolute inset-0">
+              <!-- Inyección dinámica de los nodos circulares -->
+            </div>
+
+          </div>
+        </div>
+
+        <!-- COLUMNA DERECHA: TARJETA DE FICHA ABIERTA (OCULTA HASTA CLIC EN UN NÚMERO) -->
+        <div id="activeCardColumn" class="lg:col-span-5">
+          
+          <!-- Estado Inicial en Espera (Sin preguntas visibles) -->
+          <div id="emptyCardPlaceholder" class="bg-white/90 backdrop-blur-xs rounded-2xl border-2 border-dashed border-slate-300 p-8 text-center shadow-sm flex flex-col items-center justify-center min-h-[380px] space-y-3">
+            <div class="w-14 h-14 rounded-2xl bg-blue-50 text-[#0055FF] flex items-center justify-center text-2xl font-black border border-blue-100 shadow-2xs">
+              👆
+            </div>
+            <h3 class="text-base sm:text-lg font-black text-slate-800">Selecciona un Participante</h3>
+            <p class="text-xs sm:text-sm text-slate-500 max-w-xs leading-relaxed">
+              Haz clic en cualquiera de los números alrededor de la balanza para revelar sus preguntas y evaluar su intervención.
+            </p>
+            <div class="pt-2 flex flex-wrap justify-center gap-2 text-[11px] font-bold text-slate-400">
+              <span class="bg-slate-100 px-2.5 py-1 rounded-md">2 Proceso A3</span>
+              <span class="bg-slate-100 px-2.5 py-1 rounded-md">2 Criterio Contable</span>
+            </div>
+          </div>
+
+          <!-- Tarjeta Activa del Participante (Se muestra solo al hacer clic en un número) -->
+          <div id="activeParticipantCard" class="hidden bg-white rounded-2xl border border-slate-200/90 shadow-xl overflow-hidden flex flex-col">
+            
+            <!-- Encabezado Azul Suave estilo Imagen 2 ("ESTUDIANTE X - Preguntas") -->
+            <div class="bg-[#DCE8FC] px-5 py-3.5 border-b border-blue-200/80 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span id="cardParticipantBadge" class="w-7 h-7 rounded-full bg-[#0055FF] text-white font-mono font-black text-xs flex items-center justify-center shadow-2xs">
+                  1
+                </span>
+                <h2 id="cardParticipantTitle" class="text-sm sm:text-base font-black text-[#0F2942] uppercase tracking-tight">
+                  PARTICIPANTE 1 - Preguntas
+                </h2>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <!-- Mini Cronómetro integrado -->
+                <div class="flex items-center gap-1.5 bg-white/90 px-2.5 py-1 rounded-full border border-blue-200 text-xs">
+                  <span id="cardTimerDisplay" class="font-mono font-black text-slate-800">02:00</span>
+                  <button id="cardPlayBtn" onclick="app.startTimer()" title="Iniciar" class="text-emerald-600 hover:text-emerald-700 font-bold px-1">▶</button>
+                  <button id="cardPauseBtn" onclick="app.pauseTimer()" title="Pausar" class="hidden text-amber-600 hover:text-amber-700 font-bold px-1">⏸</button>
+                  <button onclick="app.resetTimer()" title="Reiniciar" class="text-slate-400 hover:text-slate-700 font-bold">↺</button>
+                </div>
+
+                <!-- Botón Cerrar / Ocultar Ficha -->
+                <button type="button" onclick="app.hideActiveCard()" title="Ocultar preguntas" class="w-7 h-7 rounded-full bg-white/80 hover:bg-white text-slate-600 hover:text-slate-900 font-bold text-xs flex items-center justify-center border border-blue-200 transition-all cursor-pointer">
+                  ✕
+                </button>
+              </div>
+            </div>
+
+            <!-- Estado actual y botón Mostrar Todas -->
+            <div class="px-5 py-2 bg-slate-50 border-b border-slate-100 flex items-center justify-between text-[11px]">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-slate-400 uppercase">Estado:</span>
+                <span id="cardStatusBadge" class="font-extrabold px-2 py-0.5 rounded bg-slate-200 text-slate-700 uppercase">Pendiente</span>
+              </div>
+              <button type="button" onclick="app.revealAllCardAnswers()" class="font-bold text-[#0055FF] hover:underline cursor-pointer">
+                👁 Ver todas las respuestas
+              </button>
+            </div>
+
+            <!-- Lista de las 4 Preguntas Numeradas (1), 2), 3), 4) como en la Imagen 2) -->
+            <div id="cardQuestionsContainer" class="p-5 space-y-4 max-h-[430px] overflow-y-auto">
+              <!-- Inyección dinámica -->
+            </div>
+
+            <!-- Campo de Nota al Responsable / Rescate -->
+            <div class="px-5 py-2.5 bg-amber-50/70 border-t border-amber-200/70 flex items-center gap-2">
+              <span class="text-xs font-bold text-amber-800 shrink-0">📌 Nota:</span>
+              <input type="text" id="cardIncidentNote" placeholder="Observación al responsable o rescate..." class="flex-1 bg-white border border-amber-300 rounded-lg px-2.5 py-1 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400">
+            </div>
+
+            <!-- Botón Único de Cierre de Ficha: REVISADO (Conserva intactos los bloques verdes/amarillos de la balanza) -->
+            <div class="p-4 bg-slate-50 border-t border-slate-200/80 flex items-center justify-between gap-2.5">
+              <button type="button" onclick="app.closeTurnAsReviewed()" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-black text-xs py-3 px-4 rounded-xl shadow-sm transition-all flex items-center justify-center gap-1.5 uppercase tracking-wide cursor-pointer" title="Guarda la nota si existe y cierra la ficha como REVISADO sin alterar la balanza">
+                <span>✓ REVISADO</span>
+              </button>
+
+              <button id="clearStampBtn" type="button" onclick="app.clearParticipantStatus()" title="Reiniciar marcas de este participante" class="hidden p-3 rounded-xl bg-white hover:bg-rose-50 text-rose-600 border border-slate-200 font-bold text-xs transition-all cursor-pointer">
+                ✕
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ==================== MODAL: ACCESO PIN PANEL DOCENTE ==================== -->
+  <div id="pinModal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl border border-slate-200 p-6 space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-slate-900 text-brand-orange flex items-center justify-center font-bold shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+        </div>
+        <div>
+          <h3 class="text-base font-black text-slate-900">Banco de Preguntas (Docente)</h3>
+          <p class="text-xs text-slate-500 font-medium">Ingresa el PIN de acceso (Por defecto: <code class="font-mono font-bold text-brand-blue">1997</code>)</p>
+        </div>
+      </div>
+
+      <div>
+        <input type="password" id="pinInput" maxlength="10" placeholder="••••" onkeydown="if(event.key==='Enter') app.verifyPin()" class="w-full text-center font-mono text-2xl tracking-widest font-black bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-blue">
+        <p id="pinErrorMsg" class="hidden text-xs text-rose-600 font-bold mt-1.5 text-center">PIN incorrecto. Intenta nuevamente.</p>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-1 text-xs">
+        <button onclick="app.closePinModal()" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-bold">Cancelar</button>
+        <button onclick="app.verifyPin()" class="px-5 py-2 rounded-xl bg-brand-blue hover:bg-brand-darkblue text-white font-extrabold">Ingresar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PANEL PRIVADO DOCENTE (CRUD COMPLETO) ==================== -->
+  <div id="teacherAdminModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-xs z-50 hidden flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white w-full max-w-5xl max-h-[92vh] rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden">
+      
+      <div class="p-4 sm:p-5 border-b border-slate-200 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-brand-orange text-white flex items-center justify-center font-black">⚙</div>
+          <div>
+            <h3 class="text-sm sm:text-base font-black uppercase tracking-wider">Administración del Banco de Preguntas</h3>
+            <p class="text-[11px] text-slate-400 font-medium">Escalabilidad dinámica de participantes, edición de preguntas y respaldo JSON</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="app.addParticipant()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition-all">
+            <span>+ Agregar Participante</span>
+          </button>
+          <button onclick="app.closeTeacherAdminModal()" class="p-2 text-slate-400 hover:text-white rounded-lg">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="app.exportBankJSON()" class="px-3 py-1.5 bg-white hover:bg-blue-50 text-brand-blue border border-blue-200 font-bold rounded-lg flex items-center gap-1.5 transition-all">
+            <span>⬇ Exportar JSON</span>
+          </button>
+          <label class="px-3 py-1.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold rounded-lg flex items-center gap-1.5 cursor-pointer transition-all">
+            <span>⬆ Importar JSON</span>
+            <input type="file" accept=".json" onchange="app.importBankJSON(event)" class="hidden">
+          </label>
+          <button onclick="app.changeTeacherPin()" class="px-3 py-1.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold rounded-lg flex items-center gap-1.5 transition-all">
+            <span>🔑 Cambiar PIN</span>
+          </button>
+        </div>
+
+        <button onclick="app.restoreFactoryDefaults()" class="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold rounded-lg transition-all">
+          🔄 Restaurar Valores de Fábrica (60 Preguntas)
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+        
+        <div class="lg:col-span-4 border border-slate-200 rounded-xl bg-slate-50/70 p-3 flex flex-col max-h-[60vh]">
+          <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-200">
+            <span class="text-xs font-black text-slate-700 uppercase">Participantes (<span id="adminTotalParticipants">15</span>)</span>
+          </div>
+          <div id="adminParticipantsList" class="flex-1 overflow-y-auto space-y-1.5 pr-1"></div>
+        </div>
+
+        <div class="lg:col-span-8 border border-slate-200 rounded-xl bg-white p-4 space-y-4 max-h-[60vh] overflow-y-auto">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div class="flex-1 min-w-[200px]">
+              <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Nombre / Etiqueta del Participante:</label>
+              <input type="text" id="adminEditParticipantName" onchange="app.updateParticipantName(this.value)" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-1.5 text-sm font-black text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-blue">
+            </div>
+
+            <div class="flex items-center gap-2 pt-4">
+              <button onclick="app.addQuestionToSelected()" class="px-3 py-1.5 bg-brand-blue hover:bg-brand-darkblue text-white font-bold text-xs rounded-lg transition-all">
+                + Añadir Pregunta
+              </button>
+              <button onclick="app.deleteSelectedParticipant()" class="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 font-bold text-xs rounded-lg transition-all">
+                Eliminar Ficha
+              </button>
+            </div>
+          </div>
+
+          <div id="adminQuestionsEditorList" class="space-y-4"></div>
+        </div>
+
+      </div>
+
+      <div class="p-4 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <span class="text-slate-500 font-medium">Edita los enunciados o respuestas y pulsa <strong>Guardar Cambios</strong> para confirmar y actualizar el tablero.</span>
+        <div class="flex items-center gap-2.5">
+          <button type="button" onclick="app.saveAdminChanges()" class="bg-[#0055FF] hover:bg-[#0040CC] text-white font-extrabold px-5 py-2.5 rounded-xl shadow-sm shadow-blue-500/20 transition-all flex items-center gap-1.5 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+            <span>Guardar / Actualizar</span>
+          </button>
+          <button type="button" onclick="app.closeTeacherAdminModal()" class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-5 py-2.5 rounded-xl transition-all cursor-pointer">
+            Cerrar Panel
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: REPORTE CALIFICACIONES / CONTROL CIERRE ==================== -->
+  <div id="reportModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-3xl max-h-[88vh] rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden">
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div>
+          <h3 class="text-base font-black text-slate-900 uppercase tracking-tight">Control de Cierre • Estado por Participante</h3>
+          <p class="text-xs text-slate-500 font-medium">Resumen de fichas chequeadas OK e incidencias reportadas</p>
+        </div>
+        <button onclick="app.closeReportModal()" class="p-2 text-slate-400 hover:text-slate-700 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-5">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="border-b border-slate-200 bg-slate-50 text-slate-500 font-bold uppercase tracking-wider text-[10px]">
+              <th class="p-3">#</th>
+              <th class="p-3">Participante</th>
+              <th class="p-3 text-center">Estado</th>
+              <th class="p-3">Observación / Nota al Responsable</th>
+            </tr>
+          </thead>
+          <tbody id="reportTableBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+
+      <div class="p-4 border-t border-slate-200 bg-slate-50 flex items-center justify-end gap-2 text-xs">
+        <button onclick="app.closeReportModal()" class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-4 py-2 rounded-xl">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CONFIRMACIÓN RESTAURAR BALANCE ==================== -->
+  <div id="restoreModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 p-6 space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center font-bold shrink-0">
+          ⚖️
+        </div>
+        <div>
+          <h3 class="text-base font-black text-slate-900">¿Restaurar Balance a 0%?</h3>
+          <p class="text-xs text-slate-500 font-medium">Se vaciarán los platillos y todos los círculos volverán a su color inicial sin borrar tus preguntas.</p>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-2 text-xs">
+        <button onclick="app.closeRestoreModal()" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-bold">Cancelar</button>
+        <button onclick="app.executeRestoreBalance()" class="px-4 py-2 rounded-xl bg-brand-orange hover:bg-orange-600 text-white font-extrabold">Sí, Reiniciar Balance</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-xs font-bold border border-slate-800">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toastMessage">Acción completada</span>
+  </div>
+
+  <script>
+    function playTone(freq = 520, type = 'sine', duration = 0.15) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.1, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    const FACTORY_PARTICIPANTS = [
+      {
+        id: 1,
+        name: "Participante 1",
+        questions: [
+          {
+            category: "Proceso A3",
+            q: "¿Qué significan las siglas EI y ED en la pantalla principal de resumen en A3?",
+            a: "EI significa Entregada por Internet (trimestre cerrado y presentado a Hacienda) y ED significa Entrando Datos (trimestre abierto en curso)."
+          },
+          {
+            category: "Proceso A3",
+            q: "Al descargar el Balance de Situación en Excel desde A3, ¿qué dos pestañas te genera automáticamente el sistema?",
+            a: "Una primera pestaña con el Activo (activo corriente y total activo) y una segunda pestaña con el Pasivo (total pasivo)."
+          },
+          {
+            category: "Criterio Contable",
+            q: "¿Qué significa encontrar una cuenta de cliente (430) con saldo negativo (acreedor) y qué dos posibles causas debes investigar?",
+            a: "Significa que el cliente pagó de más, lo cual rara vez ocurre; indica que falta emitir una factura o que se imputó un cobro en una ficha de cliente equivocada por error de dedo."
+          },
+          {
+            category: "Criterio Contable",
+            q: "¿Cuál es el importe mínimo (base imponible) que debe superar una factura para darla de alta como inmovilizado, y qué otro factor del cliente debes evaluar?",
+            a: "Debe superar los 300 € de base imponible y debe evaluarse la actividad del cliente (si se dedica a vender ordenadores o teléfonos, esa compra va a inventario/mercaderías y no a inmovilizado)."
+          }
+        ]
+      },
+      {
+        id: 2,
+        name: "Participante 2",
+        questions: [
+          {
+            category: "Proceso A3",
+            q: "Antes de descargar el Balance de Situación del 3T en A3, ¿cómo verificas visualmente en el Modelo 303 que el IVA ya está liquidado y qué haces si aparece en blanco?",
+            a: "Al hacer clic en el importe del 3T, el botón 'Generar asiento' debe aparecer en azul. Si aparece en blanco, hay que pulsarlo para que liquide automáticamente el IVA del trimestre antes de bajar el balance."
+          },
+          {
+            category: "Proceso A3",
+            q: "¿Por qué vuelves a descargar el balance al finalizar toda la revisión en A3?",
+            a: "Para dejar en la carpeta Cierre del cliente un balance limpio y actualizado donde ya no aparezcan los inmovilizados dados de baja ni las cuentas que se reclasificaron durante el análisis."
+          },
+          {
+            category: "Criterio Contable",
+            q: "¿Qué significa encontrar una cuenta de proveedor (400) o acreedor (410) con saldo negativo (deudor) y cómo se marca en el Excel?",
+            a: "Significa que salió un pago hacia ese proveedor pero falta la factura por contabilizar. Se marca en amarillo para reclamar la factura al cliente."
+          },
+          {
+            category: "Criterio Contable",
+            q: "¿Qué es un contrato de renting, en qué cuenta se contabiliza su cuota mensual (621) y en qué cuenta se registra la fianza entregada (260) si se devuelve al finalizar?",
+            a: "Es un alquiler a medio o largo plazo con cuota mensual fija que incluye mantenimiento, reparaciones y seguro sin opción de compra. La cuota mensual va a la 621 (Arrendamientos y cánones) y la fianza recuperable va a la 260 (Fianzas constituidas a largo plazo)."
+          }
+        ]
+      },
+      {
+        id: 3,
+        name: "Participante 3",
+        questions: [
+          {
+            category: "Proceso A3",
+            q: "Si estamos trabajando en noviembre (4T) contabilizando facturas nuevas, pero vas a analizar el cierre del 3T, ¿qué fecha exacta debes colocar al pedir el Balance y los Mayores en A3?",
+            a: "El 30 de septiembre (30/09), que es el último día del 3T cerrado."
+          },
+          {
+            category: "Proceso A3",
+            q: "Al descargar los Mayores de cuentas corrientes en A3, ¿qué rango de cuentas colocas desde la cuenta 1 hasta la última?",
+            a: "Desde la cuenta 1 hasta nueve nueves (999999999), que es la longitud de dígitos de las cuentas contables en A3."
+          },
+          {
+            category: "Criterio Contable",
+            q: "Si detectas un saldo en la cuenta 260 (fianza por renting de un vehículo), pero en la carpeta del cliente no está el contrato de arrendamiento, ¿de qué color lo marcas en Excel y qué acción tomas?",
+            a: "Se marca en amarillo y se deja una nota para solicitar el contrato al responsable y corroborar con el cliente si esa fianza es recuperable."
+          },
+          {
+            category: "Criterio Contable",
+            q: "Si encuentras una cuenta de cliente (430) con un saldo pendiente que viene arrastrado desde antes del 2022 ('saldo anterior'), ¿cómo buscas su origen en A3 y qué tratamiento le da el responsable?",
+            a: "Se cambia de ejercicio en A3 hacia atrás (2025, 2024, 2023, hasta 4 años atrás) en Apuntes y movimientos → Saldos para ver de dónde viene, se anota en el Excel y el responsable habla con el cliente para darle tratamiento de incobrable y sacarlo del balance."
+          }
+        ]
+      },
+      {
+        id: 4,
+        name: "Participante 4",
+        questions: [
+          {
+            category: "Proceso A3",
+            q: "Antes de exportar el balance a Excel, lo visualizas por pantalla. ¿Cuál es la primera cuenta que debes revisar y en qué carpeta del cliente verificas que el saldo coincida?",
+            a: "Verificar que las cuentas de bancos (572) estén cuadradas al céntimo con el extracto bancario guardado en la carpeta Bancos del cliente (Clientes K -> Cliente -> Bancos -> Año)."
+          },
+          {
+            category: "Proceso A3",
+            q: "Cuando descargas el Excel de los Mayores de cuentas corrientes, ¿cómo lo integras dentro del libro Excel del Balance de Situación?",
+            a: "Usando la opción de Excel 'Mover o copiar' → 'Mover al final' (sin crear copia) para unir la pestaña de mayores al final del libro donde está el Activo y el Pasivo."
+          },
+          {
+            category: "Criterio Contable",
+            q: "Si ves dos cuentas aparentemente duplicadas para el mismo proveedor (ej. dos cuentas de Amazon), ¿qué dato fiscal de la factura debes revisar para saber si realmente están duplicadas o son distintas sucursales?",
+            a: "El NIF/CIF (o número de IVA intracomunitario) en la factura dentro del visor; si tienen distinto identificador fiscal, corresponden a distintas sucursales y es correcto tener dos cuentas."
+          },
+          {
+            category: "Criterio Contable",
+            q: "¿Bajo qué tres condiciones puedes liquidar contra la cuenta de Caja (570) una factura de proveedor pequeña que aparece abierta de meses anteriores?",
+            a: "(1) Que no se le lleve caja detallada al cliente; (2) que la cuenta 570 tenga saldo suficiente; y (3) que la factura sea de importe pequeño (menor de 300 € o menor de 100 €) y/o indique que fue pagada en efectivo/metálico."
+          }
+        ]
+      },
+      {
+        id: 5,
+        name: "Participante 5",
+        questions: [
+          {
+            category: "Proceso A3",
+            q: "Si al bajar el balance aparece descuadrado en la página del pasivo por la cuenta 478 ('cuenta inexistente'), ¿cuál suele ser el motivo principal y a qué cuenta contable debe llevarse tras verificarlo en A3?",
+            a: "Suele deberse a un descuadre de nóminas; se busca el importe en A3 para verificarlo y se reclasifica a la cuenta 465."
+          },
+          {
+            category: "Proceso A3",
+            q: "¿Dónde se encuentra ubicada exactamente la carpeta Bancos dentro del directorio de un cliente en el servidor (Clientes K)?",
+            a: "Se encuentra por fuera de las carpetas de los años (a nivel raíz del cliente), mientras que cierre, chequeo, fiscal e impuestos van dentro de la carpeta de cada año (2026)."
+          },
+          {
+            category: "Criterio Contable",
+            q: "Al abrir facturas antiguas pendientes en el visor (Disview), menciona tres hallazgos o alertas que debes reportar al responsable.",
+            a: "(1) Factura emitida a nombre personal del socio/administrador sin el NIF de la sociedad; (2) Factura pagada con tarjeta de crédito o pago móvil no dado de alta en contabilidad; (3) Tickets de gasolina sin la matrícula del vehículo."
+          },
+          {
+            category: "Criterio Contable",
+            q: "Si al revisar las facturas recibidas ves que la administradora de la empresa le emite una factura profesional a su propia sociedad (cuenta 623), ¿qué requisito debe cumplir ese servicio para que Hacienda no lo considere fraude?",
+            a: "El trabajo facturado como profesional debe ser completamente ajeno a la actividad o cargo que ejerce como administradora de la sociedad."
+          }
+        ]
+      },
+      {
+        id: 6,
+        name: "Participante 6",
+        questions: [
+          {
+            category: "Proceso A3",
+            q: "Al descargar los Mayores de cuentas corrientes en A3, ¿qué casilla marcas por defecto para evitar un listado demasiado largo, y en qué caso excepcional debes desmarcarla?",
+            a: "Se marca 'No listar cuentas con saldo cero' porque las cuentas en cero ya están liquidadas. Se desmarca solo cuando el cliente tiene una incidencia grave y el responsable pide revisar todo el año completo."
+          },
+          {
+            category: "Proceso A3",
+            q: "¿Cuáles son las cuatro subcarpetas que encontramos dentro de la carpeta del año (2026) de un cliente?",
+            a: "Chequeo, Cierre, Fiscal e Impuestos."
+          },
+          {
+            category: "Criterio Contable",
+            q: "¿Por qué la cuenta 551 (Cuenta corriente con socios) con un saldo elevado y sin contrato en la carpeta es una alerta amarilla prioritaria, y qué datos debe contener el contrato interno cuando existe un préstamo entre socio y empresa?",
+            a: "Hacienda la audita por riesgo de fraude o dividendos encubiertos. El contrato interno debe especificar fecha, importe, plazo y mensualidades (e intereses si aplica)."
+          },
+          {
+            category: "Criterio Contable",
+            q: "¿Qué significan las palabras españolas 'en metálico' o 'en líquido' que aparecen en las facturas o justificantes y qué palabra escriben a mano los clientes en los tickets?",
+            a: "'En metálico' o 'en líquido' significan pagado en efectivo; los clientes suelen escribir con lapicero la palabra 'Caja' en los tickets escaneados."
+          }
+        ]
+      },
+      {
+        id: 7,
+        name: "Participante 7",
+        questions: [
+          {
+            category: "Proceso A3",
+            q: "En A3, cuando calculas la amortización de un inmovilizado (ej. cuenta 2161), ¿cómo identificas cuál es su cuenta de amortización acumulada correspondiente?",
+            a: "Al calcular la amortización, A3 agrega un 8 después del 2 (ej. 2161 → 28161) y conserva el mismo nombre que se le puso al dar de alta el bien."
+          },
+          {
+            category: "Proceso A3",
+            q: "¿Quiénes se encargan de subir los PDFs de las declaraciones presentadas a la carpeta Impuestos y quiénes gestionan la carpeta Notificaciones AEAT?",
+            a: "Las chicas de laboral o el responsable de la cuenta (no el analista contable)."
+          },
+          {
+            category: "Criterio Contable",
+            q: "Al revisar la cuenta 471 (Organismos de la Seguridad Social, deudores), notas que el cliente no tiene trabajadores ni nóminas (465/476). ¿Cómo procedes en el Excel?",
+            a: "Se marca en amarillo y se deja una nota para preguntar al responsable o indagar en saldos anteriores, ya que sin trabajadores ni 476 no debería haber créditos frente a la Seguridad Social."
+          },
+          {
+            category: "Criterio Contable",
+            q: "Explica el funcionamiento de la cuenta 473 (Retenciones y pagos a cuenta, como el Modelo 202) durante el año y con qué cuentas (4752 o 4709) se regulariza al cierre del ejercicio para dejarla en cero.",
+            a: "Aumenta por el Debe con los pagos fraccionados (Modelo 202) y retenciones sufridas. Al cierre del año se salda por el Haber contra el impuesto calculado: si sale a pagar va a la 4752 y si sale a devolver va a la 4709."
+          }
+        ]
+      },
+      {
+        id: 8,
+        name: "Participante 8",
+        questions: [
+          {
+            category: "Proceso A3",
+            q: "Encuentras un ordenador en la cuenta 2171 adquirido en 2017 cuya amortización acumulada ya cubre el 100 % de su valor. ¿Qué debes hacer en el módulo de inmovilizado de A3 y qué fecha exacta le colocas para no afectar ejercicios cerrados?",
+            a: "Se entra al módulo de inmovilizado en A3 y se le da de baja por amortización acumulada con fecha 2 de enero del ejercicio en curso (02/01/2026), ya que el ejercicio en que terminó de amortizarse está cerrado y no repercute fiscalmente."
+          },
+          {
+            category: "Proceso A3",
+            q: "¿Cuál es la ruta exacta dentro de A3 para verificar quién es el administrador o socio de una empresa?",
+            a: "En la pantalla principal de A3: pestaña Empresa → Personas relacionadas."
+          },
+          {
+            category: "Criterio Contable",
+            q: "¿Para qué se utiliza la cuenta puente 629 terminada en 99 (629.99) al cerrar el análisis de balance y qué se hace cuando el cliente finalmente envía la factura faltante?",
+            a: "Se usa al cierre para llevar a gasto (629.99) los pagos realizados de los que aún no tenemos factura, creando una pestaña de 'Facturas que faltan' para pedirlas al cliente. Cuando llega la factura, se reversa ese apunte."
+          },
+          {
+            category: "Criterio Contable",
+            q: "Explica el significado estricto de los dos colores que utilizan todos los compañeros en la gestoría al analizar el balance y por qué no se deben usar otros colores.",
+            a: "Verde: Todo OK / cuadrado. Amarillo: Incidencia, duda o pendiente de revisar/reclamar. Se usan estrictamente esos dos colores para que cualquier compañero o responsable entienda el análisis sin confusiones."
+          }
+        ]
+      },
+      {
+        id: 9,
+        name: "Participante 9",
+        questions: [
+          {
+            category: "Proceso A3",
+            q: "En el video revisamos la cuenta 526 (Dividendo activo por pagar) por 23.000 €. ¿Cómo compruebas en A3 si ese dividendo sigue pendiente de pago o ya salió del banco?",
+            a: "Se busca el importe exacto (23.000 €) en los movimientos de la 526 y se revisa en el ejercicio actual (2026) si hubo una salida de banco por ese importe; si no existe, se marca en amarillo como dividendo pendiente por pagar."
+          },
+          {
+            category: "Proceso A3",
+            q: "¿En qué subcarpeta específica dentro de Bancos se guarda la información de los préstamos bancarios de un cliente?",
+            a: "En una subcarpeta por fuera de los extractos llamada Pool bancario."
+          },
+          {
+            category: "Criterio Contable",
+            q: "¿Cuáles son los dos modelos tributarios que, según explicaste en el video, permiten solicitar aplazamiento o fraccionamiento ante Hacienda?",
+            a: "El Modelo 303 (IVA) y, en algunos casos, el Modelo 200 (Impuesto sobre Sociedades)."
+          },
+          {
+            category: "Criterio Contable",
+            q: "¿Por qué cuando un cliente tiene facturas de gasolineras (como Repsol) de forma recurrente, debemos revisar que la factura incluya la matrícula del vehículo?",
+            a: "Porque para que Hacienda acepte la deducibilidad del gasto de combustible en una sociedad, la factura debe identificar la matrícula del vehículo afecto a la actividad."
+          }
+        ]
+      },
+      {
+        id: 10,
+        name: "Participante 10",
+        questions: [
+          {
+            category: "Proceso A3",
+            q: "¿Cuál es la ruta exacta en A3 para unificar varias subcuentas individuales de nóminas (465xxx) hacia la cuenta 465 genérica, y por qué se hace este proceso en clientes con alta rotación?",
+            a: "Empresa → Apuntes y movimientos → Traspaso de asientos → Entre cuentas. Se hace para no estar creando decenas de subcuentas individuales cuando los trabajadores entran y salen constantemente."
+          },
+          {
+            category: "Proceso A3",
+            q: "Al usar la herramienta 'Traspaso de asientos' en A3, si no quieres pasar todos los movimientos de una cuenta sino solo dos o tres importes específicos, ¿qué pasos haces en la ventana de selección?",
+            a: "Pulsas 'Desmarcar todos' para quitar los chulitos (checks) y luego haces doble clic únicamente sobre los importes específicos que deseas trasladar."
+          },
+          {
+            category: "Criterio Contable",
+            q: "Al revisar el reparto de dividendos en la cuenta 526 (23.000 € netos sobre un bruto de 28.395,06 € con cargo a reservas 113), ¿qué porcentaje de retención se aplicó y en qué modelo fiscal se declaró?",
+            a: "Una retención del 19 % (cuenta 4751) declarada en el Modelo 123."
+          },
+          {
+            category: "Criterio Contable",
+            q: "En el caso del Impuesto sobre Sociedades (cuenta 473), vimos en la carpeta Impuestos un Modelo 202 presentado el 14 de octubre por 1.324,64 €. ¿Por qué no aparecía reflejado en el balance que estábamos analizando?",
+            a: "Porque estábamos analizando el cierre del 3T (al 30 de septiembre) y el pago o presentación ocurrió en octubre (4T), por lo que se verá reflejado en el análisis del próximo trimestre."
+          }
+        ]
+      },
+      {
+        id: 11,
+        name: "Participante 11",
+        questions: [
+          {
+            category: "Proceso A3",
+            q: "¿Qué diferencia existe entre usar la opción 'Traspaso de asientos entre cuentas' frente a 'Traspaso entre empresas y ejercicios' en A3?",
+            a: "Entre cuentas mueve apuntes de una cuenta contable a otra dentro de la misma empresa; Entre empresas y ejercicios se usa cuando un cliente tiene dos actividades distintas y se contabilizó una factura en la actividad equivocada."
+          },
+          {
+            category: "Proceso A3",
+            q: "Después de ejecutar un traspaso de asientos en A3 y ver que se llena la barra de progreso, ¿qué comprobación obligatoria haces en el plan contable?",
+            a: "Entrar al plan contable o saldos, buscar la cuenta de origen (ej. 46511) para verificar que quedó en cero y comprobar que el saldo pasó íntegro a la cuenta destino (465 genérica)."
+          },
+          {
+            category: "Criterio Contable",
+            q: "En la cuenta de peajes (629), al abrir la factura en el visor viste que decía 'Pagos con Movil' y traía la matrícula. ¿Por qué lo marcaste en amarillo como incidencia si la matrícula estaba bien?",
+            a: "Porque en el banco contabilizado al 30/09 no aparecía ese cargo ni la caja tenía saldo suficiente, por lo que se pagó con un medio de pago móvil o tarjeta cuya información no nos ha enviado el cliente."
+          },
+          {
+            category: "Criterio Contable",
+            q: "En la pestaña de Control Balance, viste que en la cuenta 4751 (Retenciones practicadas) había un saldo de ejercicio anterior correspondiente a una sanción. ¿Qué debe hacer el analista ante un saldo antiguo por sanción?",
+            a: "Dejarlo anotado en el control/correo para que el responsable indique a qué cuenta debe llevarse o verifique si aún está pendiente de pago por el cliente."
+          }
+        ]
+      },
+      {
+        id: 12,
+        name: "Participante 12",
+        questions: [
+          {
+            category: "Proceso A3",
+            q: "Cuando un cliente tiene concedido un aplazamiento de IVA (4750) y paga una cuota mensual por banco (ej. 713,28 €), ¿de dónde sacas el desglose entre deuda e intereses (6623), y qué línea del asiento nunca debes modificar?",
+            a: "El desglose está en el PDF de la resolución dentro de la carpeta Notificaciones AEAT. Se lleva el principal a la 4750 y los intereses a la 6623, pero nunca se toca la línea o importe del banco (572) porque descuadraría la tesorería."
+          },
+          {
+            category: "Proceso A3",
+            q: "Al revisar la cuenta 4750 de un cliente que tiene un aplazamiento, ¿en qué página exacta del PDF de Notificaciones AEAT suele aparecer el cuadro con el desglose detallado de deuda e intereses?",
+            a: "En la página 8 del PDF de la resolución."
+          },
+          {
+            category: "Criterio Contable",
+            q: "En la plantilla de Control Balance, ¿qué se comprueba exactamente en la cuenta 1200 (o 120 Resultados pendientes de aplicación)?",
+            a: "Comprobar que, si existe, tenga saldo final cero; si tiene saldo, significa que no se ha contabilizado la distribución de resultados del ejercicio anterior."
+          },
+          {
+            category: "Criterio Contable",
+            q: "¿Qué son las cuentas del grupo 55 (como la 555 Partidas pendientes de aplicación) que aparecen en la plantilla de Control Balance y cómo deben estar al cierre?",
+            a: "Son partidas transitorias o pendientes de identificar en bancos; no deben quedar con saldo vivo sin revisar (se intenta cruzar con los extractos bancarios o se reporta al responsable)."
+          }
+        ]
+      },
+      {
+        id: 13,
+        name: "Participante 13",
+        questions: [
+          {
+            category: "Proceso A3",
+            q: "¿Por qué descargamos la Cuenta de Pérdidas y Ganancias (PyG) de forma mensual (de enero a septiembre) al final del análisis, y qué tipo de anomalías buscamos?",
+            a: "Para detectar desviaciones o incongruencias mes a mes (ej. meses con 0 € de ventas en la 705, cuotas de alquiler dobles en la 621, picos por facturas profesionales en la 623, seguros anuales únicos en la 625 o meses sin facturas de gasolina)."
+          },
+          {
+            category: "Proceso A3",
+            q: "Además de los clientes trimestrales como Conecto, mencionaste otro tipo de cliente al que se le hace análisis de balance al cierre de cada mes (por ejemplo al 31 de octubre). ¿Qué entregables se le preparan mensualmente a ese tipo de cliente?",
+            a: "El análisis de balance, los mayores y la cuenta de Pérdidas y Ganancias (PyG) mensual."
+          },
+          {
+            category: "Criterio Contable",
+            q: "Si estás analizando los mayores de proveedores (400) y encuentras una factura pagada parcialmente (abonos por partes) donde es difícil cruzar cada pago con cada factura, ¿qué regla práctica aplicas para saber si la cuenta está sana?",
+            a: "Verificar que el saldo final de la cuenta no esté en negativo (ya que un proveedor o cliente en negativo indica error de imputación o falta de facturas) y revisar las descripciones de los apuntes para detectar errores de dedo."
+          },
+          {
+            category: "Criterio Contable",
+            q: "Si encuentras una factura emitida en los últimos días del trimestre que estamos cerrando (por ejemplo, fechada el 29 de septiembre), ¿por qué no te alarma que aparezca pendiente de cobro o pago al 30/09?",
+            a: "Porque al ser de finales de septiembre, lo normal es que se haya cobrado o pagado en octubre (4T), período que aún no está cerrado ni contabilizado al analizar el 3T."
+          }
+        ]
+      },
+      {
+        id: 14,
+        name: "Participante 14",
+        questions: [
+          {
+            category: "Proceso A3",
+            q: "¿Qué diferencia operativa existe en A3 al enlazar una factura pagada en efectivo frente a un justificante o ticket pagado en efectivo?",
+            a: "Con la factura, al validar y enlazar el documento, A3 hace el asiento completo y lo paga automáticamente por caja; con un justificante/ticket, después de enlazarlo hay que hacer el apunte de pago manual contra la caja (570)."
+          },
+          {
+            category: "Proceso A3",
+            q: "Al revisar la cuenta 625 (Primas de seguro) en la PyG mensual de Conecto, viste un único pago en julio (Mutua Madrileña). ¿Cómo verificaste en A3 que no hubiera otros recibos de seguro metidos por error en otra cuenta?",
+            a: "Usando el buscador de A3 por concepto ('Mutua') desde enero hasta septiembre para comprobar que no existieran más movimientos en otras cuentas."
+          },
+          {
+            category: "Criterio Contable",
+            q: "En la cuenta de PyG mensual, ¿qué ocurre si detectas un pequeño importe en la cuenta de Diferencias negativas de cambio o un asiento de Reversión Modelo 200 en enero?",
+            a: "Son ajustes contables realizados directamente por el responsable de la cuenta; si el importe es pequeño se deja pasar, pero si fuera muy alto se marca en amarillo y se consulta."
+          },
+          {
+            category: "Criterio Contable",
+            q: "Al redactar el correo al responsable cuando detectas un error repetitivo en un proveedor (por ejemplo, 10 facturas de Amazon que vienen todas a nombre de la administradora), ¿debes enviarle capturas de pantalla de todas las facturas?",
+            a: "No, basta con adjuntar un solo print de pantalla como muestra e indicarle que todas las facturas de ese proveedor vienen con la misma incidencia."
+          }
+        ]
+      },
+      {
+        id: 15,
+        name: "Participante 15",
+        questions: [
+          {
+            category: "Proceso A3",
+            q: "Al finalizar el análisis, ¿dónde se guarda el archivo con tus anotaciones personales frente al archivo limpio, y qué debes hacer si el cliente pide un balance para llevarlo al banco?",
+            a: "El Excel con anotaciones personales se guarda en la carpeta personal del analista (dentro de SOEX Contable) para responder dudas futuras, y el balance ya corregido/limpio se guarda en la carpeta Cierre del cliente. Si el cliente pide un balance para el banco, se pide autorización al responsable y se descarga uno limpio a cuentas de nivel 3 (nunca con notas internas)."
+          },
+          {
+            category: "Proceso A3",
+            q: "Cuando necesitas reclasificar un solo apunte contable mal metido (por ejemplo, una factura en una cuenta equivocada), ¿qué haces en A3 en lugar de usar la herramienta de 'Traspaso de asientos'?",
+            a: "Lo buscas directamente en A3 (por importe, proveedor o número de documento) y modificas la cuenta de manera manual en la pantalla del asiento."
+          },
+          {
+            category: "Criterio Contable",
+            q: "Al revisar los mayores de clientes (430) y proveedores (400/410), ¿cómo distingues visualmente en el Excel cuál línea corresponde a la factura y cuál corresponde al pago?",
+            a: "En clientes (430), la factura va al Debe y el pago al Haber (apareciendo la cuenta bancaria 572 dada de alta en A3); en proveedores (400/410), la factura va al Haber (con su número de documento) y el pago va al Debe (con la cuenta 572)."
+          },
+          {
+            category: "Criterio Contable",
+            q: "¿Para qué sirve la plantilla de Control Balance (de la carpeta SOEX Contable → Plantillas) que se pega al inicio del Excel de análisis, y qué dos personas la rellenan?",
+            a: "Sirve para estandarizar el chequeo punto por punto bajo un mismo criterio en toda la gestoría. Tiene dos partes: la primera la rellena el analista contable (colocando OK u observaciones) y la segunda la rellena el responsable de la cuenta."
+          }
+        ]
+      }
+    ];
+
+    
+
+    class BalanceApp {
+      constructor() {
+        this.participants = [];
+        this.progress = {}; // id -> { status: 'ok' | 'warning', note: string }
+        this.pin = '1997';
+        this.selectedParticipantId = null;
+        this.adminSelectedId = 1;
+        this.hasCelebrated = false;
+
+        // Timer
+        this.defaultTime = 120;
+        this.timeLeft = 120;
+        this.timerInterval = null;
+        this.isTimerRunning = false;
+
+        this.init();
+      }
+
+      init() {
+        const savedPin = localStorage.getItem('soex_balanza_pin_v1');
+        if (savedPin) this.pin = savedPin;
+
+        const savedData = localStorage.getItem('soex_balanza_participants_v1');
+        if (savedData) {
+          try {
+            this.participants = JSON.parse(savedData);
+          } catch (e) {
+            this.participants = JSON.parse(JSON.stringify(FACTORY_PARTICIPANTS));
+          }
+        } else {
+          this.participants = JSON.parse(JSON.stringify(FACTORY_PARTICIPANTS));
+          this.saveParticipants();
+        }
+
+        const savedProg = localStorage.getItem('soex_balanza_progress_v1');
+        if (savedProg) {
+          try {
+            this.progress = JSON.parse(savedProg);
+          } catch (e) {
+            this.progress = {};
+          }
+        }
+
+        // Mantener tarjeta cerrada al iniciar hasta que el usuario haga clic en un número
+        this.selectedParticipantId = null;
+
+        this.renderOrbitNodes();
+        this.renderActiveCard();
+        this.updateBalancePhysics(false);
+      }
+
+      saveParticipants() {
+        localStorage.setItem('soex_balanza_participants_v1', JSON.stringify(this.participants));
+      }
+
+      saveProgress() {
+        localStorage.setItem('soex_balanza_progress_v1', JSON.stringify(this.progress));
+      }
+
+      showToast(msg) {
+        const toast = document.getElementById('toastNotification');
+        document.getElementById('toastMessage').textContent = msg;
+        toast.classList.remove('translate-y-20', 'opacity-0');
+        setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 2600);
+      }
+
+      // ==================== FÍSICA DE LA BALANZA E INDICADORES ====================
+      updateBalancePhysics(triggerConfettiOnComplete = true) {
+        const totalParticipants = this.participants.length;
+        let totalQuestions = 0;
+        let totalOkQuestions = 0;
+        let totalWarnQuestions = 0;
+
+        let okParticipantsCount = 0;
+        let warnParticipantsCount = 0;
+        let checkedParticipantsCount = 0;
+
+        const weightBlocks = []; // Lista ordenada de bloques individuales ('ok' verde o 'warning' amarillo)
+
+        this.participants.forEach(p => {
+          const qLen = p.questions.length;
+          totalQuestions += qLen;
+
+          const prog = this.progress[p.id];
+          if (prog) {
+            if (prog.status) checkedParticipantsCount++;
+            if (prog.status === 'ok') okParticipantsCount++;
+            else if (prog.status === 'warning') warnParticipantsCount++;
+
+            const qSt = prog.qStatus || {};
+            p.questions.forEach((_, qIdx) => {
+              if (qSt[qIdx] === 'ok') {
+                totalOkQuestions++;
+                weightBlocks.push('ok');
+              } else if (qSt[qIdx] === 'warning') {
+                totalWarnQuestions++;
+                weightBlocks.push('warning');
+              }
+            });
+          }
+        });
+
+        // Cada pregunta evaluada (verde OK o amarilla con incidencia) aporta peso hacia el 100% del cuadre final
+        const totalEvaluatedQuestions = totalOkQuestions + totalWarnQuestions;
+        const ratio = totalQuestions > 0 ? Math.min(totalEvaluatedQuestions / totalQuestions, 1) : 0;
+        const percent = Math.round(ratio * 100);
+
+        document.getElementById('kpiPercentText').textContent = `${percent}%`;
+        document.getElementById('kpiOkCount').textContent = totalOkQuestions;
+        document.getElementById('kpiWarnCount').textContent = totalWarnQuestions;
+        const auditedOrCheckedCount = Object.keys(this.progress).filter(id => this.participants.some(p => p.id == id) && this.progress[id] && (this.progress[id].status || this.progress[id].audited || Object.keys(this.progress[id].qStatus || {}).length > 0)).length;
+        document.getElementById('headerCompletedBadge').textContent = `${auditedOrCheckedCount} / ${totalParticipants}`;
+        const califEl = document.getElementById('headerCalifCount');
+        if (califEl) califEl.textContent = auditedOrCheckedCount;
+        document.getElementById('balanceProgressBar').style.width = `${percent}%`;
+
+        // Ángulo de inclinación: -12° al inicio (0%) hasta 0° al evaluar todas las preguntas (incluso si hay amarillas)
+        const initialAngle = -12;
+        const currentAngle = totalQuestions > 0 ? +(initialAngle * (1 - ratio)).toFixed(1) : 0;
+
+        const beam = document.getElementById('scaleBeamGroup');
+        const leftPan = document.getElementById('leftPanGroup');
+        const rightPan = document.getElementById('rightPanGroup');
+
+        beam.setAttribute('transform', `rotate(${currentAngle})`);
+        leftPan.setAttribute('transform', `rotate(${-currentAngle}, 160, 135)`);
+        rightPan.setAttribute('transform', `rotate(${-currentAngle}, 540, 135)`);
+
+        this.renderScaleWeights(weightBlocks);
+
+        const angleBadge = document.getElementById('tiltAngleBadge');
+        const celebrationBanner = document.getElementById('celebrationBanner');
+
+        if (totalQuestions > 0 && totalEvaluatedQuestions === totalQuestions) {
+          angleBadge.textContent = totalWarnQuestions > 0
+            ? `✓ ¡Balance Cuadrado al 100%! (${totalOkQuestions} OK • ${totalWarnQuestions} ⚠)`
+            : "✓ ¡Balance Cuadrado al 100%! (0.0°)";
+          angleBadge.className = "inline-block font-sans text-xs sm:text-sm font-black px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 shadow-xs";
+          celebrationBanner.classList.remove('hidden');
+
+          if (triggerConfettiOnComplete && !this.hasCelebrated) {
+            this.hasCelebrated = true;
+            this.fireCelebration();
+          }
+        } else {
+          this.hasCelebrated = false;
+          celebrationBanner.classList.add('hidden');
+          if (totalEvaluatedQuestions === 0) {
+            angleBadge.textContent = `Desviación: ${currentAngle}° (Descuadrado)`;
+            angleBadge.className = "inline-block font-mono text-xs font-black px-4 py-1.5 rounded-full bg-white text-[#0F2942] border border-slate-200 shadow-xs";
+          } else {
+            angleBadge.textContent = `Desviación: ${currentAngle}° (${totalEvaluatedQuestions}/${totalQuestions} evaluadas${totalWarnQuestions > 0 ? ` • ${totalWarnQuestions} ⚠` : ''})`;
+            angleBadge.className = "inline-block font-mono text-xs font-black px-4 py-1.5 rounded-full bg-blue-50 text-[#0055FF] border border-blue-200 shadow-xs";
+          }
+        }
+      }
+
+      renderScaleWeights(weightBlocks) {
+        const leftContainer = document.getElementById('leftWeightsContainer');
+        const rightContainer = document.getElementById('rightWeightsContainer');
+        leftContainer.innerHTML = '';
+        rightContainer.innerHTML = '';
+
+        // Pesas base oficiales (Proceso A3 en #0055FF + Criterio Contable en #FF5500)
+        const baseLeft = `
+          <rect x="96" y="226" width="62" height="32" rx="5" fill="#0055FF" stroke="#0F172A" stroke-width="2"/>
+          <text x="127" y="240" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.5" font-weight="800" fill="#FFFFFF">PROCESO</text>
+          <text x="127" y="250" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="900" fill="#FFFFFF">A3</text>
+          
+          <rect x="162" y="226" width="62" height="32" rx="5" fill="#FF5500" stroke="#0F172A" stroke-width="2"/>
+          <text x="193" y="240" text-anchor="middle" font-family="Inter, sans-serif" font-size="7" font-weight="800" fill="#FFFFFF">CRITERIO</text>
+          <text x="193" y="250" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.5" font-weight="900" fill="#FFFFFF">CONTABLE</text>
+        `;
+        const baseRight = `
+          <rect x="476" y="226" width="62" height="32" rx="5" fill="#0055FF" stroke="#0F172A" stroke-width="2"/>
+          <text x="507" y="240" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.5" font-weight="800" fill="#FFFFFF">PROCESO</text>
+          <text x="507" y="250" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="900" fill="#FFFFFF">A3</text>
+          
+          <rect x="542" y="226" width="62" height="32" rx="5" fill="#FF5500" stroke="#0F172A" stroke-width="2"/>
+          <text x="573" y="240" text-anchor="middle" font-family="Inter, sans-serif" font-size="7" font-weight="800" fill="#FFFFFF">CRITERIO</text>
+          <text x="573" y="250" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.5" font-weight="900" fill="#FFFFFF">CONTABLE</text>
+        `;
+
+        leftContainer.insertAdjacentHTML('beforeend', baseLeft);
+        rightContainer.insertAdjacentHTML('beforeend', baseRight);
+
+        // Apilar un bloque verde (#10B981) o amarillo (#FBBF24) por cada pregunta evaluada
+        const cols = 10;
+        const w = 11.5;
+        const h = 7.5;
+        const gapX = 1.5;
+        const gapY = 1.5;
+
+        weightBlocks.forEach((st, idx) => {
+          const col = idx % cols;
+          const row = Math.floor(idx / cols);
+          if (row >= 8) return;
+
+          const totalW = cols * w + (cols - 1) * gapX;
+          const startXL = 160 - totalW / 2;
+          const xL = startXL + col * (w + gapX);
+          const yL = 222 - (row + 1) * (h + gapY);
+
+          const startXR = 540 - totalW / 2;
+          const xR = startXR + col * (w + gapX);
+
+          const color = st === 'ok' ? '#4EC28E' : '#FBBF24';
+
+          leftContainer.insertAdjacentHTML('beforeend', `<rect x="${xL.toFixed(1)}" y="${yL.toFixed(1)}" width="${w}" height="${h}" rx="2" fill="${color}" stroke="#0F2942" stroke-width="0.9" class="weight-block"/>`);
+          rightContainer.insertAdjacentHTML('beforeend', `<rect x="${xR.toFixed(1)}" y="${yL.toFixed(1)}" width="${w}" height="${h}" rx="2" fill="${color}" stroke="#0F2942" stroke-width="0.9" class="weight-block"/>`);
+        });
+      }
+
+      fireCelebration() {
+        playTone(660, 'sine', 0.15);
+        setTimeout(() => playTone(880, 'sine', 0.3), 150);
+        if (typeof confetti === 'function') {
+          confetti({
+            particleCount: 110,
+            spread: 80,
+            origin: { y: 0.6 },
+            colors: ['#0055FF', '#FF5500', '#4EC28E', '#FBBF24']
+          });
+        }
+      }
+
+      // ==================== RENDER DE CÍRCULOS EN ÓRBITA ALREDEDOR DE LA BALANZA ====================
+      renderOrbitNodes() {
+        const container = document.getElementById('orbitNodesContainer');
+        container.innerHTML = '';
+
+        const total = this.participants.length;
+        if (total === 0) return;
+
+        // Distribución orbital elíptica alrededor de la balanza (desde arriba izquierda, rodeando los lados y base)
+        // Empezamos cerca de las 11 en punto (-105°) y damos la vuelta completa en sentido antihorario o horario
+        const startAngleDeg = -112;
+        const sweepDeg = 325;
+
+        this.participants.forEach((p, idx) => {
+          const prog = this.progress[p.id];
+          const isSelected = p.id === this.selectedParticipantId;
+
+          // Ángulo en radianes
+          const step = total > 1 ? sweepDeg / (total - 1) : 0;
+          const angleDeg = startAngleDeg - idx * step;
+          const rad = (angleDeg * Math.PI) / 180;
+
+          // Radio amplio en porcentaje respecto al contenedor cuadrado (centro en 50%, 50%)
+          const rx = 45.5;
+          const ry = 44.5;
+          const leftPct = 50 + rx * Math.cos(rad);
+          const topPct = 50 + ry * Math.sin(rad);
+
+          // Colores según estado:
+          // - Si está chequeado OK -> Verde esmeralda (#4EC28E) con check
+          // - Si tiene Incidencia -> Amarillo (#FDD835)
+          // - Si está pendiente -> Alterna Azul (#0055FF) y Coral/Naranja (#FF5500) como en la imagen 1
+          let bgClass = idx < Math.ceil(total / 2)
+            ? 'bg-[#0055FF] text-white border-white'
+            : 'bg-[#FF5500] text-white border-white';
+          let badgeIcon = '';
+
+          if (prog) {
+            if (prog.status === 'ok') {
+              bgClass = 'bg-[#4EC28E] text-white border-white';
+              badgeIcon = `<span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-700 text-white text-[9px] font-black flex items-center justify-center border border-white shadow-2xs">✓</span>`;
+            } else if (prog.status === 'warning') {
+              bgClass = 'bg-[#FDD835] text-slate-900 border-white';
+              badgeIcon = `<span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-amber-600 text-white text-[9px] font-black flex items-center justify-center border border-white shadow-2xs">${prog.audited ? '✓' : '!'}</span>`;
+            } else if (prog.audited) {
+              bgClass = 'bg-slate-700 text-white border-white';
+              badgeIcon = `<span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-slate-900 text-white text-[9px] font-black flex items-center justify-center border border-white shadow-2xs">✓</span>`;
+            }
+          }
+
+          if (isSelected && !prog) {
+            bgClass = 'bg-[#0055FF] text-white border-white';
+          }
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.title = `${p.name} (Clic para ver sus preguntas)`;
+          btn.style.left = `${leftPct.toFixed(2)}%`;
+          btn.style.top = `${topPct.toFixed(2)}%`;
+          btn.style.transform = 'translate(-50%, -50%)';
+          btn.className = `node-circle absolute w-10 h-10 sm:w-11 sm:h-11 rounded-full border-2 font-sans font-black text-sm sm:text-base flex items-center justify-center shadow-md cursor-pointer ${bgClass} ${isSelected ? 'node-selected' : ''}`;
+          btn.onclick = () => this.selectParticipant(p.id);
+
+          btn.innerHTML = `
+            <span>${idx + 1}</span>
+            ${badgeIcon}
+          `;
+
+          container.appendChild(btn);
+        });
+      }
+
+      selectParticipant(participantId) {
+        this.selectedParticipantId = participantId;
+        this.renderOrbitNodes();
+        this.renderActiveCard();
+        this.resetTimer();
+        playTone(540, 'sine', 0.08);
+      }
+
+      // ==================== OCULTAR FICHA ACTIVA ====================
+      hideActiveCard() {
+        this.pauseTimer();
+        this.selectedParticipantId = null;
+        this.renderOrbitNodes();
+        this.renderActiveCard();
+      }
+
+      // ==================== RENDER DE LA FICHA LATERAL DERECHA (ESTILO IMAGEN 2) ====================
+      renderActiveCard() {
+        const placeholder = document.getElementById('emptyCardPlaceholder');
+        const activeCard = document.getElementById('activeParticipantCard');
+
+        if (!this.selectedParticipantId) {
+          placeholder.classList.remove('hidden');
+          activeCard.classList.add('hidden');
+          return;
+        }
+
+        const idx = this.participants.findIndex(p => p.id === this.selectedParticipantId);
+        const participant = this.participants[idx];
+        if (!participant) {
+          placeholder.classList.remove('hidden');
+          activeCard.classList.add('hidden');
+          return;
+        }
+
+        placeholder.classList.add('hidden');
+        activeCard.classList.remove('hidden');
+
+        document.getElementById('cardParticipantBadge').textContent = idx + 1;
+        document.getElementById('cardParticipantTitle').textContent = `${participant.name.toUpperCase()} - Preguntas`;
+
+        const prog = this.progress[participant.id] || { status: null, note: '', qStatus: {} };
+        const qStatus = prog.qStatus || {};
+        const statusBadge = document.getElementById('cardStatusBadge');
+        const clearBtn = document.getElementById('clearStampBtn');
+        const noteInput = document.getElementById('cardIncidentNote');
+
+        const totalQ = participant.questions.length;
+        const okQCount = Object.values(qStatus).filter(v => v === 'ok').length;
+        const warnQCount = Object.values(qStatus).filter(v => v === 'warning').length;
+        const evaluatedQCount = okQCount + warnQCount;
+
+        if (prog.status || prog.audited || evaluatedQCount > 0) {
+          clearBtn.classList.remove('hidden');
+        } else {
+          clearBtn.classList.add('hidden');
+        }
+        noteInput.value = prog.note || '';
+
+        if (prog.audited) {
+          const tag = '✓ Revisado';
+          statusBadge.textContent = `${tag} (${okQCount}✓ / ${warnQCount}✕)`;
+          statusBadge.className = 'font-extrabold px-2 py-0.5 rounded bg-slate-800 text-white uppercase';
+        } else if (prog.status === 'ok') {
+          statusBadge.textContent = `✓ Chequeado OK (${okQCount}/${totalQ})`;
+          statusBadge.className = 'font-extrabold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 uppercase';
+        } else if (prog.status === 'warning') {
+          statusBadge.textContent = `⚠ Con Incidencia (${okQCount}✓ / ${warnQCount}✕)`;
+          statusBadge.className = 'font-extrabold px-2 py-0.5 rounded bg-amber-100 text-amber-900 uppercase';
+        } else if (evaluatedQCount > 0) {
+          statusBadge.textContent = `En curso: ${evaluatedQCount}/${totalQ} (${okQCount}✓ ${warnQCount}✕)`;
+          statusBadge.className = 'font-extrabold px-2 py-0.5 rounded bg-blue-100 text-[#0055FF] uppercase';
+        } else {
+          statusBadge.textContent = 'Pendiente';
+          statusBadge.className = 'font-extrabold px-2 py-0.5 rounded bg-slate-200 text-slate-700 uppercase';
+        }
+
+        const qContainer = document.getElementById('cardQuestionsContainer');
+        qContainer.innerHTML = '';
+
+        participant.questions.forEach((item, qIdx) => {
+          const isA3 = item.category.toLowerCase().includes('a3') || item.category.toLowerCase().includes('proceso');
+          const catColor = isA3 ? 'text-[#0055FF]' : 'text-[#FF5500]';
+          const qState = qStatus[qIdx] || null;
+
+          let boxHighlight = 'border-slate-100';
+          if (qState === 'ok') boxHighlight = 'border-emerald-200 bg-emerald-50/35 rounded-xl px-3 py-2.5';
+          else if (qState === 'warning') boxHighlight = 'border-amber-300 bg-amber-50/45 rounded-xl px-3 py-2.5';
+          else boxHighlight = 'pb-3.5 border-b border-slate-100 last:border-b-0 last:pb-0';
+
+          const okBtnClass = qState === 'ok'
+            ? 'bg-emerald-600 text-white border-emerald-600 shadow-2xs'
+            : 'bg-white hover:bg-emerald-50 text-slate-500 hover:text-emerald-700 border-slate-200';
+
+          const warnBtnClass = qState === 'warning'
+            ? 'bg-amber-400 text-slate-950 border-amber-500 shadow-2xs'
+            : 'bg-white hover:bg-amber-50 text-slate-500 hover:text-amber-700 border-slate-200';
+
+          const qDiv = document.createElement('div');
+          qDiv.className = `transition-all space-y-2 ${boxHighlight}`;
+          qDiv.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <p class="text-xs sm:text-[13px] text-slate-800 leading-relaxed font-medium">
+                <strong class="font-black text-slate-900">${qIdx + 1})</strong>
+                <strong class="font-black uppercase ${catColor}">${item.category}:</strong>
+                <span>${item.q}</span>
+              </p>
+              <div class="shrink-0 flex items-center gap-1">
+                <button type="button" onclick="app.setQuestionStatus(${qIdx}, 'ok')" title="Marcar pregunta como Correcta" class="w-7 h-7 rounded-md border font-black text-xs flex items-center justify-center transition-all cursor-pointer ${okBtnClass}">
+                  ✓
+                </button>
+                <button type="button" onclick="app.setQuestionStatus(${qIdx}, 'warning')" title="Marcar pregunta con Incidencia / Incorrecta" class="w-7 h-7 rounded-md border font-black text-xs flex items-center justify-center transition-all cursor-pointer ${warnBtnClass}">
+                  ✕
+                </button>
+                <button type="button" onclick="app.toggleSingleAnswer(${qIdx})" id="ansBtn_${qIdx}" title="Ver / Ocultar respuesta" class="w-7 h-7 text-[11px] font-bold text-slate-500 hover:text-[#0055FF] bg-slate-100 hover:bg-blue-50 rounded-md flex items-center justify-center transition-all cursor-pointer">
+                  👁
+                </button>
+              </div>
+            </div>
+            <div id="ansBox_${qIdx}" class="hidden p-3 rounded-xl bg-emerald-50/90 border border-emerald-200 text-xs text-emerald-950 font-semibold leading-relaxed">
+              <span class="text-[10px] font-black text-emerald-700 uppercase block mb-0.5">Respuesta Homologada:</span>
+              ${item.a}
+            </div>
+          `;
+          qContainer.appendChild(qDiv);
+        });
+      }
+
+      toggleSingleAnswer(qIdx) {
+        const box = document.getElementById(`ansBox_${qIdx}`);
+        const btn = document.getElementById(`ansBtn_${qIdx}`);
+        if (box.classList.contains('hidden')) {
+          box.classList.remove('hidden');
+          btn.textContent = '🙈';
+          btn.classList.add('bg-blue-50', 'text-[#0055FF]');
+          playTone(620, 'sine', 0.1);
+        } else {
+          box.classList.add('hidden');
+          btn.textContent = '👁';
+          btn.classList.remove('bg-blue-50', 'text-[#0055FF]');
+        }
+      }
+
+      revealAllCardAnswers() {
+        const participant = this.participants.find(p => p.id === this.selectedParticipantId);
+        if (!participant) return;
+        participant.questions.forEach((_, qIdx) => {
+          const box = document.getElementById(`ansBox_${qIdx}`);
+          const btn = document.getElementById(`ansBtn_${qIdx}`);
+          if (box) box.classList.remove('hidden');
+          if (btn) btn.textContent = '🙈';
+        });
+        playTone(680, 'sine', 0.15);
+      }
+
+      setQuestionStatus(qIdx, qState) {
+        const pId = this.selectedParticipantId;
+        const participant = this.participants.find(p => p.id === pId);
+        if (!participant) return;
+
+        // Preservar respuestas que el docente tenga desplegadas actualmente
+        const openAnswers = [];
+        participant.questions.forEach((_, idx) => {
+          const box = document.getElementById(`ansBox_${idx}`);
+          if (box && !box.classList.contains('hidden')) openAnswers.push(idx);
+        });
+
+        const note = document.getElementById('cardIncidentNote').value.trim();
+        if (!this.progress[pId]) {
+          this.progress[pId] = { status: null, note: note, qStatus: {} };
+        }
+        if (!this.progress[pId].qStatus) {
+          this.progress[pId].qStatus = {};
+        }
+        this.progress[pId].note = note;
+
+        // Toggle si se vuelve a pulsar el mismo botón
+        if (this.progress[pId].qStatus[qIdx] === qState) {
+          delete this.progress[pId].qStatus[qIdx];
+        } else {
+          this.progress[pId].qStatus[qIdx] = qState;
+          playTone(qState === 'ok' ? 720 : 440, 'sine', 0.1);
+        }
+
+        const totalQ = participant.questions.length;
+        const vals = Object.values(this.progress[pId].qStatus);
+        const okCount = vals.filter(v => v === 'ok').length;
+        const warnCount = vals.filter(v => v === 'warning').length;
+
+        // Recalcular estado global de la ficha automáticamente según las preguntas marcadas
+        if (vals.length === 0 && !this.progress[pId].audited && !note) {
+          delete this.progress[pId];
+        } else if (okCount === totalQ) {
+          this.progress[pId].status = 'ok';
+        } else if (warnCount > 0) {
+          this.progress[pId].status = 'warning';
+        } else {
+          this.progress[pId].status = null;
+        }
+
+        this.saveProgress();
+        this.renderOrbitNodes();
+        this.renderActiveCard();
+        this.updateBalancePhysics(true);
+
+        // Restaurar respuestas que estaban abiertas
+        openAnswers.forEach(idx => {
+          const box = document.getElementById(`ansBox_${idx}`);
+          const btn = document.getElementById(`ansBtn_${idx}`);
+          if (box) box.classList.remove('hidden');
+          if (btn) {
+            btn.textContent = '🙈';
+            btn.classList.add('bg-blue-50', 'text-[#0055FF]');
+          }
+        });
+      }
+
+      closeTurnAsReviewed() {
+        const pId = this.selectedParticipantId;
+        const note = document.getElementById('cardIncidentNote').value.trim();
+
+        if (!this.progress[pId]) {
+          this.progress[pId] = { status: null, note: note, qStatus: {} };
+        }
+        // Conservamos intacto `qStatus` y `status` para que la balanza NO cambie sus bloques verdes/amarillos
+        this.progress[pId].note = note;
+        this.progress[pId].audited = true;
+
+        this.saveProgress();
+        this.renderOrbitNodes();
+        this.renderActiveCard();
+        this.updateBalancePhysics(false);
+
+        playTone(640, 'sine', 0.14);
+        this.showToast(note ? "✓ Ficha marcada como REVISADO con nota guardada" : "✓ Ficha marcada como REVISADO");
+
+        // Ocultar la ficha tras cerrar el turno
+        setTimeout(() => {
+          this.hideActiveCard();
+        }, 350);
+      }
+
+      clearParticipantStatus() {
+        delete this.progress[this.selectedParticipantId];
+        this.saveProgress();
+        this.renderOrbitNodes();
+        this.renderActiveCard();
+        this.updateBalancePhysics(false);
+        this.showToast("Sello retirado — Ficha devuelta a Pendiente");
+      }
+
+      // ==================== CRONÓMETRO ====================
+      startTimer() {
+        if (this.isTimerRunning) return;
+        this.isTimerRunning = true;
+        document.getElementById('cardPlayBtn').classList.add('hidden');
+        document.getElementById('cardPauseBtn').classList.remove('hidden');
+        this.timerInterval = setInterval(() => {
+          this.timeLeft--;
+          if (this.timeLeft <= 0) {
+            this.timeLeft = 0;
+            this.pauseTimer();
+            playTone(320, 'sawtooth', 0.4);
+          }
+          this.updateTimerUI();
+        }, 1000);
+      }
+
+      pauseTimer() {
+        this.isTimerRunning = false;
+        clearInterval(this.timerInterval);
+        document.getElementById('cardPlayBtn').classList.remove('hidden');
+        document.getElementById('cardPauseBtn').classList.add('hidden');
+      }
+
+      resetTimer() {
+        this.pauseTimer();
+        this.timeLeft = this.defaultTime;
+        this.updateTimerUI();
+      }
+
+      updateTimerUI() {
+        const m = Math.floor(this.timeLeft / 60);
+        const s = this.timeLeft % 60;
+        const el = document.getElementById('cardTimerDisplay');
+        el.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        el.className = this.timeLeft <= 15
+          ? "font-mono font-black text-rose-600 animate-pulse"
+          : "font-mono font-black text-slate-800";
+      }
+
+      // ==================== RESTAURAR BALANCE ====================
+      openRestoreModal() {
+        document.getElementById('restoreModal').classList.remove('hidden');
+      }
+
+      closeRestoreModal() {
+        document.getElementById('restoreModal').classList.add('hidden');
+      }
+
+      executeRestoreBalance() {
+        this.progress = {};
+        this.hasCelebrated = false;
+        this.selectedParticipantId = null;
+        this.saveProgress();
+        this.closeRestoreModal();
+        this.renderOrbitNodes();
+        this.renderActiveCard();
+        this.updateBalancePhysics(false);
+        playTone(440, 'triangle', 0.2);
+        this.showToast("⚖️ Balance restaurado a 0% — Listo para nueva sesión");
+      }
+
+      // ==================== REPORTE CONTROL CIERRE ====================
+      openReportModal() {
+        const tbody = document.getElementById('reportTableBody');
+        tbody.innerHTML = '';
+
+        this.participants.forEach((p, idx) => {
+          const prog = this.progress[p.id];
+          const qStatus = (prog && prog.qStatus) ? prog.qStatus : {};
+          let badge = `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-500 font-bold text-[10px] uppercase">Pendiente</span>`;
+          if (prog && prog.audited) {
+            const label = '✓ Revisado';
+            const colorCls = prog.status === 'ok' ? 'bg-emerald-100 text-emerald-800' : (prog.status === 'warning' ? 'bg-amber-100 text-amber-900' : 'bg-slate-800 text-white');
+            badge = `<span class="px-2 py-0.5 rounded ${colorCls} font-black text-[10px] uppercase">${label}</span>`;
+          } else if (prog && prog.status) {
+            badge = prog.status === 'ok'
+              ? `<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-black text-[10px] uppercase">✓ OK</span>`
+              : `<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-black text-[10px] uppercase">📌 Amarillo</span>`;
+          } else if (Object.keys(qStatus).length > 0) {
+            badge = `<span class="px-2 py-0.5 rounded bg-blue-100 text-[#0055FF] font-black text-[10px] uppercase">En curso</span>`;
+          }
+
+          const qPills = p.questions.map((_, qIdx) => {
+            const st = qStatus[qIdx];
+            if (st === 'ok') return `<span class="inline-block px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-800 font-mono font-bold text-[10px]">P${qIdx + 1}:✓</span>`;
+            if (st === 'warning') return `<span class="inline-block px-1.5 py-0.2 rounded bg-amber-100 text-amber-900 font-mono font-bold text-[10px]">P${qIdx + 1}:✕</span>`;
+            return `<span class="inline-block px-1.5 py-0.2 rounded bg-slate-100 text-slate-400 font-mono text-[10px]">P${qIdx + 1}:-</span>`;
+          }).join(' ');
+
+          const tr = document.createElement('tr');
+          tr.className = "hover:bg-slate-50";
+          tr.innerHTML = `
+            <td class="p-3 font-mono font-bold text-slate-700">#${String(idx + 1).padStart(2, '0')}</td>
+            <td class="p-3">
+              <div class="font-bold text-slate-900">${p.name}</div>
+              <div class="mt-1 flex flex-wrap gap-1">${qPills}</div>
+            </td>
+            <td class="p-3 text-center">${badge}</td>
+            <td class="p-3 text-slate-600">${prog && prog.note ? prog.note : '<span class="text-slate-400 italic">Sin observaciones</span>'}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        document.getElementById('reportModal').classList.remove('hidden');
+      }
+
+      closeReportModal() {
+        document.getElementById('reportModal').classList.add('hidden');
+      }
+
+      // ==================== PANEL PRIVADO DOCENTE (PIN & CRUD) ====================
+      openPinModal() {
+        document.getElementById('pinInput').value = '';
+        document.getElementById('pinErrorMsg').classList.add('hidden');
+        document.getElementById('pinModal').classList.remove('hidden');
+        setTimeout(() => document.getElementById('pinInput').focus(), 50);
+      }
+
+      closePinModal() {
+        document.getElementById('pinModal').classList.add('hidden');
+      }
+
+      verifyPin() {
+        const val = document.getElementById('pinInput').value.trim();
+        if (val === this.pin) {
+          this.closePinModal();
+          this.openTeacherAdminModal();
+        } else {
+          document.getElementById('pinErrorMsg').classList.remove('hidden');
+          playTone(250, 'sawtooth', 0.25);
+        }
+      }
+
+      changeTeacherPin() {
+        const newPin = prompt("Introduce el nuevo PIN para el Panel Docente:", this.pin);
+        if (newPin && newPin.trim().length >= 3) {
+          this.pin = newPin.trim();
+          localStorage.setItem('soex_balanza_pin_v1', this.pin);
+          this.showToast("🔑 PIN actualizado correctamente");
+        }
+      }
+
+      openTeacherAdminModal() {
+        if (this.participants.length > 0 && !this.participants.some(p => p.id === this.adminSelectedId)) {
+          this.adminSelectedId = this.participants[0].id;
+        }
+        this.renderAdminPanel();
+        document.getElementById('teacherAdminModal').classList.remove('hidden');
+      }
+
+      closeTeacherAdminModal() {
+        document.getElementById('teacherAdminModal').classList.add('hidden');
+        this.renderOrbitNodes();
+        this.renderActiveCard();
+        this.updateBalancePhysics(false);
+      }
+
+      renderAdminPanel() {
+        document.getElementById('adminTotalParticipants').textContent = this.participants.length;
+        const list = document.getElementById('adminParticipantsList');
+        list.innerHTML = '';
+
+        this.participants.forEach((p, idx) => {
+          const isSelected = p.id === this.adminSelectedId;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `w-full text-left px-3 py-2 rounded-lg text-xs font-bold flex items-center justify-between transition-all ${
+            isSelected
+              ? 'bg-brand-blue text-white shadow-xs'
+              : 'bg-white hover:bg-blue-50 text-slate-700 border border-slate-200'
+          }`;
+          btn.onclick = () => {
+            this.adminSelectedId = p.id;
+            this.renderAdminPanel();
+          };
+          btn.innerHTML = `
+            <span class="truncate">#${String(idx + 1).padStart(2, '0')} • ${p.name}</span>
+            <span class="text-[10px] font-mono opacity-80">${p.questions.length}P</span>
+          `;
+          list.appendChild(btn);
+        });
+
+        const selected = this.participants.find(p => p.id === this.adminSelectedId);
+        const editorList = document.getElementById('adminQuestionsEditorList');
+        editorList.innerHTML = '';
+
+        if (!selected) {
+          document.getElementById('adminEditParticipantName').value = '';
+          editorList.innerHTML = '<p class="text-xs text-slate-400 text-center py-8">Selecciona o agrega un participante.</p>';
+          return;
+        }
+
+        document.getElementById('adminEditParticipantName').value = selected.name;
+
+        selected.questions.forEach((qItem, qIdx) => {
+          const block = document.createElement('div');
+          block.className = "p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5";
+          block.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-xs font-black text-slate-800">P${qIdx + 1}</span>
+                <select data-q-idx="${qIdx}" data-field="category" onchange="app.updateQuestionField(${qIdx}, 'category', this.value)" class="admin-q-field bg-white border border-slate-300 rounded-md px-2 py-0.5 text-[11px] font-bold text-slate-700">
+                  <option value="Proceso A3" ${qItem.category === 'Proceso A3' ? 'selected' : ''}>Proceso A3</option>
+                  <option value="Criterio Contable" ${qItem.category === 'Criterio Contable' ? 'selected' : ''}>Criterio Contable</option>
+                  <option value="Criterio Fiscal" ${qItem.category === 'Criterio Fiscal' ? 'selected' : ''}>Criterio Fiscal</option>
+                </select>
+              </div>
+              <button type="button" onclick="app.deleteQuestion(${qIdx})" class="text-[11px] font-bold text-rose-600 hover:underline">Eliminar</button>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-400 uppercase mb-0.5">Enunciado de la Pregunta:</label>
+              <textarea rows="2" data-q-idx="${qIdx}" data-field="q" onchange="app.updateQuestionField(${qIdx}, 'q', this.value)" class="admin-q-field w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-800">${qItem.q}</textarea>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-emerald-700 uppercase mb-0.5">Respuesta Homologada:</label>
+              <textarea rows="2" data-q-idx="${qIdx}" data-field="a" onchange="app.updateQuestionField(${qIdx}, 'a', this.value)" class="admin-q-field w-full bg-white border border-emerald-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-700">${qItem.a}</textarea>
+            </div>
+          `;
+          editorList.appendChild(block);
+        });
+      }
+
+      addParticipant() {
+        const nextNum = this.participants.length + 1;
+        const newId = this.participants.length > 0 ? Math.max(...this.participants.map(p => p.id)) + 1 : 1;
+        const newPart = {
+          id: newId,
+          name: `Participante ${nextNum}`,
+          questions: [
+            { category: "Proceso A3", q: "Nueva pregunta de Proceso A3...", a: "Respuesta homologada." },
+            { category: "Criterio Contable", q: "Nueva pregunta de Criterio Contable...", a: "Respuesta homologada." }
+          ]
+        };
+        this.participants.push(newPart);
+        this.adminSelectedId = newId;
+        this.saveParticipants();
+        this.renderAdminPanel();
+        this.renderOrbitNodes();
+        this.updateBalancePhysics(false);
+        this.showToast(`+ Participante ${nextNum} agregado`);
+      }
+
+      deleteSelectedParticipant() {
+        if (this.participants.length <= 1) {
+          alert("Debe existir al menos 1 participante.");
+          return;
+        }
+        if (confirm("¿Eliminar esta ficha? La órbita y balanza recalcularán automáticamente.")) {
+          delete this.progress[this.adminSelectedId];
+          this.participants = this.participants.filter(p => p.id !== this.adminSelectedId);
+          this.adminSelectedId = this.participants[0].id;
+          if (this.selectedParticipantId === this.adminSelectedId || !this.participants.some(p => p.id === this.selectedParticipantId)) {
+            this.selectedParticipantId = this.participants[0].id;
+          }
+          this.saveParticipants();
+          this.saveProgress();
+          this.renderAdminPanel();
+          this.renderOrbitNodes();
+          this.renderActiveCard();
+          this.updateBalancePhysics(false);
+          this.showToast("Ficha eliminada");
+        }
+      }
+
+      updateParticipantName(newName) {
+        const p = this.participants.find(x => x.id === this.adminSelectedId);
+        if (p && newName.trim()) {
+          p.name = newName.trim();
+          this.saveParticipants();
+          this.renderAdminPanel();
+        }
+      }
+
+      addQuestionToSelected() {
+        const p = this.participants.find(x => x.id === this.adminSelectedId);
+        if (!p) return;
+        p.questions.push({
+          category: "Criterio Contable",
+          q: "Escribe el enunciado de la nueva pregunta...",
+          a: "Escribe la respuesta esperada..."
+        });
+        this.saveParticipants();
+        this.renderAdminPanel();
+        this.showToast("Pregunta añadida");
+      }
+
+      deleteQuestion(qIdx) {
+        const p = this.participants.find(x => x.id === this.adminSelectedId);
+        if (!p || p.questions.length <= 1) {
+          alert("Cada participante debe tener al menos 1 pregunta.");
+          return;
+        }
+        p.questions.splice(qIdx, 1);
+        this.saveParticipants();
+        this.renderAdminPanel();
+      }
+
+      updateQuestionField(qIdx, field, value) {
+        const p = this.participants.find(x => x.id === this.adminSelectedId);
+        if (!p || !p.questions[qIdx]) return;
+        p.questions[qIdx][field] = value;
+        this.saveParticipants();
+      }
+
+      saveAdminChanges() {
+        const p = this.participants.find(x => x.id === this.adminSelectedId);
+        if (p) {
+          const nameInput = document.getElementById('adminEditParticipantName');
+          if (nameInput && nameInput.value.trim()) {
+            p.name = nameInput.value.trim();
+          }
+          document.querySelectorAll('#adminQuestionsEditorList .admin-q-field').forEach(el => {
+            const idx = parseInt(el.getAttribute('data-q-idx'));
+            const field = el.getAttribute('data-field');
+            if (!isNaN(idx) && field && p.questions[idx]) {
+              p.questions[idx][field] = el.value;
+            }
+          });
+        }
+        this.saveParticipants();
+        this.renderAdminPanel();
+        this.renderOrbitNodes();
+        this.renderActiveCard();
+        this.updateBalancePhysics(false);
+        playTone(720, 'sine', 0.14);
+        this.showToast("✓ Cambios guardados y actualizados en el tablero");
+      }
+
+      exportBankJSON() {
+        const blob = new Blob([JSON.stringify(this.participants, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Banco_Balanza_Cierre_SOEX_${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        this.showToast("Respaldo JSON descargado");
+      }
+
+      importBankJSON(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            const parsed = JSON.parse(e.target.result);
+            if (Array.isArray(parsed) && parsed.length > 0 && parsed[0].questions) {
+              this.participants = parsed;
+              this.adminSelectedId = parsed[0].id;
+              this.selectedParticipantId = parsed[0].id;
+              this.progress = {};
+              this.saveParticipants();
+              this.saveProgress();
+              this.renderAdminPanel();
+              this.renderOrbitNodes();
+              this.renderActiveCard();
+              this.updateBalancePhysics(false);
+              this.showToast("✓ Banco JSON importado con éxito");
+            } else {
+              alert("Formato de archivo JSON inválido.");
+            }
+          } catch (err) {
+            alert("Error al leer el archivo JSON.");
+          }
+        };
+        reader.readAsText(file);
+        event.target.value = '';
+      }
+
+      restoreFactoryDefaults() {
+        if (confirm("¿Restaurar el banco original de fábrica con los 15 participantes y las 60 preguntas?")) {
+          this.participants = JSON.parse(JSON.stringify(FACTORY_PARTICIPANTS));
+          this.progress = {};
+          this.adminSelectedId = 1;
+          this.selectedParticipantId = null;
+          this.saveParticipants();
+          this.saveProgress();
+          this.renderAdminPanel();
+          this.renderOrbitNodes();
+          this.renderActiveCard();
+          this.updateBalancePhysics(false);
+          this.showToast("🔄 Banco original de 60 preguntas restaurado");
+        }
+      }
+    }
+
+    let app;
+    window.addEventListener('DOMContentLoaded', () => {
+      app = new BalanceApp();
+    });
+  </script>
+</body>
+</html>
