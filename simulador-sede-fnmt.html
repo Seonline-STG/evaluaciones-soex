@@ -339,6 +339,12 @@ footer.footer { background: #073764; color: #fff; }
 #guide .g-step.now .g-dot { border-color: #f59e0b; color: #b45309; font-weight: 700; }
 #guide .g-step.done .g-txt { color: #4b5563; }
 #guide .g-go { color: #0b57d0; font-size: 12px; text-decoration: underline; cursor: pointer; }
+#guide .g-auto { margin-left: 4px; display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 10px; background: #1b1b1b; color: #ffd23f; font: 700 11.5px/18px Arial, sans-serif; cursor: pointer; vertical-align: 1px; }
+#guide .g-auto:hover { background: #000; color: #fff; }
+/* Aviso informativo de la Oficina de Acreditación (paso que realiza el personal de Hacienda) */
+.ofi-aviso { flex: none; display: flex; gap: 12px; align-items: flex-start; margin: 12px 14px 0; padding: 12px 14px; border: 2px solid #d97706; border-left-width: 8px; border-radius: 8px; background: #fff4d6; color: #3b1d00; font: 14px/1.45 Arial, Helvetica, sans-serif; box-shadow: 0 3px 10px rgba(217,119,6,.28); animation: ofiAviso 1.2s ease-out 2; }
+.ofi-aviso-t { color: #9a3412; text-transform: uppercase; letter-spacing: .3px; }
+@keyframes ofiAviso { 0% { box-shadow: 0 0 0 0 rgba(217,119,6,.55); } 100% { box-shadow: 0 0 0 12px rgba(217,119,6,0); } }
 #guide .g-tab { padding: 7px 10px; font-size: 12.5px; font-weight: 600; border-bottom: 3px solid transparent; color: #555; }
 #guide .g-tab.on { border-color: #f59e0b; color: #111; }
 #guide .g-card { background: #fffbea; border: 1px solid #f3df9c; border-radius: 8px; padding: 10px 12px; font-size: 12.5px; line-height: 1.45; }
@@ -931,7 +937,7 @@ textarea.ax-in { height: 92px; resize: vertical; }
         <div class="mt-[28px] p-[14px] rounded-[6px] border-2 border-dashed border-[#e0b100] bg-[#fffbea] text-[14px]">
           <span class="sim-chip">Simulador</span>
           <span class="ml-1">Procedimiento de la gestoría: <b>paso 5</b>, llamar al cliente y pedirle cita previa en la Agencia Tributaria (buscador → Sede de la AEAT → Asistencia y Cita); <b>paso 6</b>, el cliente acude a la cita en persona.</span>
-          <div class="mt-2 flex flex-wrap gap-2"><button class="sim-btn" data-tool="buscador">Paso 5 · Pedir la cita (abrir el buscador)</button><button class="sim-btn" data-goto="tool:ficha">Ficha del cliente</button><button class="sim-btn" data-tool="office">Paso 6 · Ir a la oficina</button></div>
+          <div class="mt-2 flex flex-wrap gap-2"><button class="sim-btn" data-tool="buscador">Paso 5 · Pedir la cita (abrir el buscador)</button><button class="sim-btn" data-goto="tool:ficha">Ficha del cliente</button><button class="sim-btn" data-tool="office">Paso 6 · Ir a la oficina</button><button class="sim-btn" data-goto="tool:auto6">Paso 6 · Completar automáticamente</button></div>
         </div>
       </div>
       <div class="w-full md:w-1/4 px-[15px]" data-related="pf"></div>
@@ -1533,16 +1539,20 @@ const PRACTICA = {
   pfEjemplo: { nombre: 'LAURA', ap1: 'MARTÍN', ap2: 'SOTO', nif: '11111111H', email: 'alumno.practicas@correo-simulado.test' },
   personas: {
     '12345678Z': { nombre: 'JUAN', ap1: 'PÉREZ', ap2: 'LÓPEZ' },
-    '87654321X': { nombre: 'MARÍA', ap1: 'GARCÍA', ap2: 'RUIZ' }
+    '87654321X': { nombre: 'MARÍA', ap1: 'GARCÍA', ap2: 'RUIZ' },
+    '23456781R': { nombre: 'ANA', ap1: 'RODRÍGUEZ', ap2: 'FERNÁNDEZ' },
+    '34567812P': { nombre: 'PABLO', ap1: 'SÁNCHEZ', ap2: 'MORENO' },
+    '45678123P': { nombre: 'LUCÍA', ap1: 'NAVARRO', ap2: 'GIL' },
+    '56781234F': { nombre: 'DAVID', ap1: 'ROMERO', ap2: 'TORRES' }
   },
   /* Registro Mercantil simulado */
   registro: {
     B86420312: { razon: 'EMPRESA EJEMPLO, S.L.', cargos: { '12345678Z': 'ADMINISTRADOR ÚNICO' }, dom: { dir: 'CALLE MAYOR 10', cp: '28013', ciudad: 'MADRID', prov: 'MADRID' } },
     A75319020: { razon: 'INNOVACIONES DEL SUR, S.A.', cargos: { '12345678Z': 'ADMINISTRADOR SOLIDARIO', '87654321X': 'ADMINISTRADOR SOLIDARIO' }, dom: { dir: 'AVENIDA DE LA CONSTITUCIÓN 25', cp: '41001', ciudad: 'SEVILLA', prov: 'SEVILLA' } },
-    B24680134: { razon: 'TALLERES DEL NORTE, S.L.', cargos: { '12345678Z': 'ADMINISTRADOR MANCOMUNADO' }, dom: { dir: 'POLÍGONO INDUSTRIAL NORTE, NAVE 4', cp: '48001', ciudad: 'BILBAO', prov: 'BIZKAIA' } },
-    B90817263: { razon: 'COMERCIAL LEVANTE, S.L.', cargos: {}, pendiente: true, dom: { dir: 'PLAZA DEL AYUNTAMIENTO 3', cp: '46002', ciudad: 'VALENCIA', prov: 'VALENCIA' } }
-  },
-  noInscritas: { G13579248: 'ASOCIACIÓN CULTURAL EL OLIVO' }
+    B45135795: { razon: 'CONSTRUCCIONES RÍO TAJO, S.L.', cargos: { '23456781R': 'ADMINISTRADOR ÚNICO' }, dom: { dir: 'CALLE DEL COMERCIO 15', cp: '45001', ciudad: 'TOLEDO', prov: 'TOLEDO' } },
+    A15293848: { razon: 'DISTRIBUCIONES ATLÁNTICO, S.A.', cargos: { '34567812P': 'ADMINISTRADOR SOLIDARIO', '45678123P': 'ADMINISTRADOR SOLIDARIO' }, dom: { dir: 'AVENIDA DE LA MARINA 22', cp: '15001', ciudad: 'A CORUÑA', prov: 'A CORUÑA' } },
+    B31752462: { razon: 'SERVICIOS DIGITALES NORTE, S.L.', cargos: { '56781234F': 'ADMINISTRADOR ÚNICO' }, dom: { dir: 'CALLE ESTAFETA 8', cp: '31001', ciudad: 'PAMPLONA', prov: 'NAVARRA' } }
+  }
 };
 
 function seedStore() {
@@ -1550,7 +1560,10 @@ function seedStore() {
   const juanDesde = addDays(hoy, -400), mariaDesde = addDays(hoy, -700);
   S.store['PC-GESTORIA-01'] = [
     mkCert({ tipo: 'PF', nif: '12345678Z', nombre: 'JUAN', ap1: 'PEREZ', ap2: 'LOPEZ', desde: juanDesde, hasta: addYears(juanDesde, 4), ident: juanDesde, origen: 'Acreditación presencial' }),
-    mkCert({ tipo: 'PF', nif: '87654321X', nombre: 'MARIA', ap1: 'GARCIA', ap2: 'RUIZ', desde: mariaDesde, hasta: addYears(mariaDesde, 4), ident: addDays(hoy, -2400), origen: 'Renovación (identificación presencial de hace más de 5 años)', renovado: true })
+    mkCert({ tipo: 'PF', nif: '87654321X', nombre: 'MARIA', ap1: 'GARCIA', ap2: 'RUIZ', desde: mariaDesde, hasta: addYears(mariaDesde, 4), ident: addDays(hoy, -2400), origen: 'Renovación (identificación presencial de hace más de 5 años)', renovado: true }),
+    /* Administradores de las otras sociedades de práctica (certificados personales vigentes) */
+    ...[['23456781R', 'ANA', 'RODRIGUEZ', 'FERNANDEZ', 210], ['34567812P', 'PABLO', 'SANCHEZ', 'MORENO', 520], ['45678123P', 'LUCIA', 'NAVARRO', 'GIL', 930], ['56781234F', 'DAVID', 'ROMERO', 'TORRES', 75]]
+      .map(([nif, nombre, ap1, ap2, dias]) => { const d = addDays(hoy, -dias); return mkCert({ tipo: 'PF', nif, nombre, ap1, ap2, desde: d, hasta: addYears(d, 4), ident: d, origen: 'Acreditación presencial' }); })
   ];
   S.store['PORTATIL-RECEPCION'] = [];
 }
@@ -2249,6 +2262,9 @@ const FS = {
       'Z:\\Clientes\\PEREZ LOPEZ JUAN\\Firma Digital',
       'Z:\\Clientes\\EMPRESA EJEMPLO SL\\Firma Digital',
       'Z:\\Clientes\\INNOVACIONES DEL SUR SA\\Firma Digital',
+      'Z:\\Clientes\\CONSTRUCCIONES RIO TAJO SL\\Firma Digital',
+      'Z:\\Clientes\\DISTRIBUCIONES ATLANTICO SA\\Firma Digital',
+      'Z:\\Clientes\\SERVICIOS DIGITALES NORTE SL\\Firma Digital',
       'Z:\\Clientes\\EMPRESA EJEMPLO SL\\Contabilidad'].forEach(FS.mkdir);
   },
   mkdir(p) { const parts = p.split('\\'); for (let i = 2; i <= parts.length; i++) FS.dirs.add(parts.slice(0, i).join('\\')); },
@@ -2915,6 +2931,7 @@ document.addEventListener('click', (e) => {
   const p = g.dataset.goto;
   if (p === 'tool:office') return Office.open();
   if (p === 'tool:ficha') return AxFicha.open();
+  if (p === 'tool:auto6') return AxOficina.autocompletar();
   Router.go(p);
 });
 
@@ -2927,7 +2944,12 @@ const Office = {
     ['correos', 'Oficina de Correos', '']
   ],
   open() {
-    const t = Tools.window({ key: 'office', title: 'Oficina de Acreditación de Identidad (simulada)', w: 780, h: 600, html: '<div class="flex-1 overflow-auto p-[20px] text-[14px] text-[#222]" data-b></div>' });
+    const t = Tools.window({ key: 'office', title: 'Oficina de Acreditación de Identidad (simulada)', w: 800, h: 660, html: `
+      <div class="ofi-aviso" role="note" aria-label="Aviso informativo">
+        <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" class="flex-none mt-[1px]"><path d="M12 2.5 1.5 21h21z" fill="#f59e0b" stroke="#9a3412" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 9v5.5" stroke="#3b1d00" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.3" fill="#3b1d00"/></svg>
+        <div><b class="ofi-aviso-t">Aviso informativo:</b> Este paso corresponde exclusivamente al personal de Hacienda durante la renovación del certificado del cliente. Se incluye únicamente para que conozcan el flujo completo del proceso, por lo que no debe ser ejecutado por los estudiantes en formación.</div>
+      </div>
+      <div class="flex-1 overflow-auto p-[20px] text-[14px] text-[#222]" data-b></div>` });
     Office.step1(t);
   },
   step1(t) {
@@ -3240,7 +3262,7 @@ const GUIDE_STEPS = {
     ['password', 'Autorizar el Configurador y crear la contraseña de la solicitud (no se puede recuperar).', P_PFS + '/solicitar-certificado'],
     ['codigo', 'Recibir el correo con el Código de Solicitud y conservarlo.', 'tool:mail'],
     ['cita', 'Llamar al cliente y pedirle cita previa en la Agencia Tributaria. Buscador → Sede de la AEAT → Asistencia y Cita → Identificación electrónica → Certificado electrónico FNMT para personas físicas → provincia, oficina, día y hora (con el cliente al teléfono) → su teléfono y su correo.', '/ext/buscador'],
-    ['acreditacion', 'Acudir a la cita en la oficina. Va el titular en persona con el código de solicitud y el DNI/NIE original en vigor (Oficina → Ir a la cita).', 'tool:office'],
+    ['acreditacion', 'Acudir a la cita en la oficina. Va el titular en persona con el código de solicitud y el DNI/NIE original en vigor (Oficina → Ir a la cita). Lo realiza el personal de Hacienda: puedes completarlo automáticamente.', 'tool:office', 'auto'],
     ['descarga', 'Descargar el certificado desde el MISMO equipo y navegador: NIF/NIE, primer apellido, código y condiciones.', P_PFS + '/descargar-certificado'],
     ['export', 'Exportar la copia .PFX marcando «Sí, exportar la clave privada» (Configuración → Privacidad y seguridad → Seguridad → Gestionar certificados).', 'tool:chrome'],
     ['custodia', 'Guardar la copia en la carpeta «Firma Digital» del cliente con el nombre y el NIF del titular.', 'tool:files']
@@ -3309,11 +3331,12 @@ const Guide = {
     const titles = { pf: ['MÓDULO 01', 'Certificado de Persona Física (Ciudadano) · acreditación presencial', 'Gratuito · 4 años de validez'], raus: ['MÓDULO 02', 'Certificado de Representante · Administrador Único o Solidario', '24 € + impuestos · 2 años · 100 % en línea'] }[tab];
     body.innerHTML = `<div class="mb-3"><div class="text-[11px] font-bold tracking-[1px] text-[#b45309]">${titles[0]}</div><div class="text-[15px] font-semibold leading-tight">${titles[1]}</div><div class="text-[12px] text-[#555]">${titles[2]}</div>
       <div class="h-[6px] rounded-full bg-[#eee] mt-2 overflow-hidden"><div class="h-full bg-[#16a34a]" style="width:${Math.round((done.size ? steps.filter((s) => done.has(s[0])).length : 0) / steps.length * 100)}%"></div></div></div>
-      ${steps.map((s, i) => `<div class="g-step ${done.has(s[0]) ? 'done' : (i === nextIdx ? 'now' : '')}"><div class="g-dot">${done.has(s[0]) ? '✓' : i + 1}</div><div class="g-txt">${esc(s[1])} <span class="g-go" data-ggo="${esc(s[2])}">Ir</span></div></div>`).join('')}
+      ${steps.map((s, i) => `<div class="g-step ${done.has(s[0]) ? 'done' : (i === nextIdx ? 'now' : '')}"><div class="g-dot">${done.has(s[0]) ? '✓' : i + 1}</div><div class="g-txt">${esc(s[1])} <span class="g-go" data-ggo="${esc(s[2])}">Ir</span>${s[3] === 'auto' && !done.has(s[0]) ? ` <button type="button" class="g-auto" data-gauto="${esc(s[0])}" title="Rellena y entrega los datos en la oficina automáticamente">Completar</button>` : ''}</div></div>`).join('')}
       ${S.notes[tab].length ? `<div class="mt-4"><div class="font-semibold text-[13px] mb-1">Avisos de la práctica</div>${S.notes[tab].map((n) => `<div class="text-[12.5px] bg-[#fff4f2] border border-[#fbd0c7] rounded-[6px] p-[7px] mb-[6px]"><b>${fmtTime(n.t)}</b> · ${esc(n.text)}</div>`).join('')}</div>` : ''}
       <div class="g-card mt-4">${tab === 'pf'
         ? '<b>Errores frecuentes del manual:</b> cambiar de ordenador/navegador entre solicitud y descarga; no recibir el correo (revisa spam); no tener el Configurador; olvidar la contraseña de la solicitud; exportar sin la clave privada.'
         : '<b>Recuerda:</b> los administradores mancomunados, apoderados o consejeros NO pueden usar esta vía. El certificado personal debe tener menos de 5 años desde la identificación presencial. La contraseña estándar interna de exportación no se incluye en el simulador: usa la que te indique tu responsable.'}</div>`;
+    $$('#guideBody [data-gauto]').forEach((g) => { g.onclick = () => AxOficina.autocompletar(); });
     $$('#guideBody [data-ggo]').forEach((g) => { g.onclick = () => { const p = g.dataset.ggo; if (p.startsWith('tool:')) ({ mail: Mail.open, office: Office.open, chrome: Browser.open, files: Files.open, ficha: () => AxFicha.open() })[p.slice(5)](); else Router.go(p); }; });
   },
   datosHTML() {
@@ -3321,7 +3344,7 @@ const Guide = {
     const reg = Object.entries(PRACTICA.registro).map(([nif, r]) => {
       const cargos = Object.entries(r.cargos).map(([n, c]) => `${PRACTICA.personas[n].nombre} ${PRACTICA.personas[n].ap1} (${c.toLowerCase()})`).join('; ') || 'nombramiento pendiente de inscripción';
       return `<tr><td class="font-mono pr-2 align-top">${nif}</td><td class="align-top"><b>${esc(r.razon)}</b><br><span class="text-[11.5px] text-[#555]">${esc(cargos)}<br>${esc(r.dom.dir)}, ${r.dom.cp} ${esc(r.dom.ciudad)} (${esc(r.dom.prov)})</span></td></tr>`;
-    }).join('') + Object.entries(PRACTICA.noInscritas).map(([nif, n]) => `<tr><td class="font-mono pr-2 align-top">${nif}</td><td><b>${esc(n)}</b><br><span class="text-[11.5px] text-[#555]">asociación (no inscrita en el Registro Mercantil)</span></td></tr>`).join('');
+    }).join('');
     const certs = storeNow().map((c) => `<li class="mb-1"><b>${esc(c.cn)}</b><br><span class="text-[11.5px] text-[#555]">${esc(c.emisor)} · válido hasta ${fmtDate(c.hasta)}${c.ident ? ` · identificación ${fmtDate(c.ident)}` : ''}${c.renovado ? ' · obtenido por renovación' : ''}</span></li>`).join('') || '<li>Ninguno</li>';
     const reqs = [...S.aeat.citas.map((c) => `Cita AEAT · ${c.titular.nif} · ${axCorta(new Date(c.start))} ${axFranja(c.start).split(' a ')[0]} · ${c.of.nombre} · ${c.estado}`), ...S.pf.map((r) => `Ciudadano · ${r.nif} · código ${r.codigo} · ${r.estado} · equipo ${r.machine}`), ...S.raus.map((r) => `Representante · ${r.entidad.nif} · código ${r.codigo} · ${r.estado}${r.pagado ? ' · pagado' : ''} · equipo ${r.machine}`)];
     return `<div class="g-card mb-3"><b>Usa siempre datos ficticios.</b> Nada de lo que escribas sale de tu navegador.</div>
@@ -3331,7 +3354,7 @@ const Guide = {
       <p class="text-[12px] text-[#555] mb-3" data-gennif></p>
       <h4 class="font-semibold mb-1">Módulo 2 · Registro Mercantil simulado</h4>
       <table class="text-[12.5px] mb-2"><tbody>${reg}</tbody></table>
-      <p class="text-[12px] text-[#555] mb-3">Certificado del administrador para identificarse: <b>PEREZ LOPEZ JUAN - 12345678Z</b>. El de <b>GARCIA RUIZ MARIA</b> procede de una renovación (más de 5 años desde la identificación presencial): úsalo para ver el error.</p>
+      <p class="text-[12px] text-[#555] mb-3">Los certificados personales de todos los administradores están instalados en el equipo de la gestoría: en la ventana del navegador elige el del administrador de la sociedad con la que practiques. El de <b>GARCIA RUIZ MARIA</b> procede de una renovación (más de 5 años desde su identificación presencial): con él la FNMT no deja usar esta vía.</p>
       <h4 class="font-semibold mb-1">Certificados instalados en ${esc(S.machine)}</h4><ul class="text-[12.5px] mb-3 list-disc pl-5">${certs}</ul>
       <h4 class="font-semibold mb-1">Solicitudes realizadas</h4><ul class="text-[12.5px] mb-3 list-disc pl-5">${reqs.map((x) => `<li>${esc(x)}</li>`).join('') || '<li>Ninguna todavía</li>'}</ul>
       <h4 class="font-semibold mb-1">Ajustes de la práctica</h4>
@@ -4222,7 +4245,7 @@ const AX_HINTS = {
   paso2: ['Para qué', '<b>Identificación electrónica → Certificado electrónico FNMT para personas físicas</b>. El botón (?) explica cada servicio.', ['ficha']],
   paso3: ['Selección cita · con el cliente al teléfono', 'Escribe la provincia o el código postal del cliente y, <b>mientras habláis</b>, elegid la oficina, el día y la hora que mejor le vengan (la flecha junto a la fecha muestra más días). Pulsa «Seleccionar» y «Confirmar cita».', ['ficha']],
   paso4: ['Confirmación', 'Pon el <b>teléfono y el correo del cliente</b>: le llegarán la confirmación y los avisos, y podrá anular o cambiar la cita.', ['ficha']],
-  confirmada: ['Cita confirmada', 'Antes de colgar, repite al cliente el <b>día, la hora y la oficina</b> y recuérdale que lleve su <b>documento de identidad original en vigor</b> y el <b>código de solicitud</b> de la FNMT. El día de la cita: barra superior → <b>Oficina</b> → «Ir a la cita».', ['ir', 'fnmt']]
+  confirmada: ['Cita confirmada', 'Antes de colgar, repite al cliente el <b>día, la hora y la oficina</b> y recuérdale que lleve su <b>documento de identidad original en vigor</b> y el <b>código de solicitud</b> de la FNMT. El paso 6 (la acreditación en la oficina) lo hace el personal de Hacienda: puedes verlo o completarlo automáticamente.', ['ir', 'auto', 'fnmt']]
 };
 const ExtHint = {
   key: null,
@@ -4231,12 +4254,13 @@ const ExtHint = {
     if (!h) { box.hidden = true; return; }
     box.hidden = false;
     if (S.aeat.hintMin) { box.innerHTML = `<button type="button" class="pill" data-hmax><span class="sim-chip">Simulador</span> Ayuda del paso 5</button>`; box.querySelector('[data-hmax]').onclick = () => { S.aeat.hintMin = false; ExtHint.show(key); }; return; }
-    const btn = { ficha: '<button type="button" class="sim-btn" data-hficha>Ficha del cliente</button>', ir: '<button type="button" class="sim-btn" data-hir>Ir a la cita (oficina)</button>', fnmt: '<button type="button" class="sim-btn" data-hfnmt>Volver a la Sede FNMT</button>' };
+    const btn = { ficha: '<button type="button" class="sim-btn" data-hficha>Ficha del cliente</button>', ir: '<button type="button" class="sim-btn" data-hir>Ir a la cita (oficina)</button>', auto: '<button type="button" class="sim-btn" data-hauto>Completar el paso 6</button>', fnmt: '<button type="button" class="sim-btn" data-hfnmt>Volver a la Sede FNMT</button>' };
     box.innerHTML = `<div class="card"><div class="flex items-start justify-between gap-2 mb-1"><b><span class="sim-chip mr-1">Simulador</span>${h[0]}</b><button type="button" class="text-[18px] leading-none px-1" data-hmin aria-label="Minimizar la ayuda">–</button></div>
       <div>${h[1]}</div>${h[2].length ? `<div class="flex flex-wrap gap-2 mt-2">${h[2].map((b) => btn[b]).join('')}</div>` : ''}</div>`;
     box.querySelector('[data-hmin]').onclick = () => { S.aeat.hintMin = true; ExtHint.show(key); };
     box.querySelector('[data-hficha]')?.addEventListener('click', () => AxFicha.open());
     box.querySelector('[data-hir]')?.addEventListener('click', () => { Office.open(); AxOficina.entrar(Tools.open.office); });
+    box.querySelector('[data-hauto]')?.addEventListener('click', () => AxOficina.autocompletar());
     box.querySelector('[data-hfnmt]')?.addEventListener('click', () => Router.go('/certificados/persona-fisica/obtener-certificado-software/acreditar-identidad'));
   }
 };
@@ -4310,11 +4334,13 @@ const AxOficina = {
       <div class="border border-[#cfe0f3] bg-[#eef4fb] rounded-[8px] p-3 mb-3 text-[14px] leading-[1.5]"><b>${esc(c.of.nombre)}</b><br>${esc(a.l1)} · ${esc(a.l2)}<br>${axLarga(f)} a las <b>${axFranja(c.start).split(' a ')[0]}</b> · ${esc(c.servicio.nombre)}<br>Titular: ${esc(c.titular.nombre.toUpperCase())}${c.titular.nif ? ' (' + esc(c.titular.nif) + ')' : ''}</div>
       ${estado === 'futura' ? `<p class="mb-3">Ahora es ${axLarga(Clock.now())}, ${fmtTime(Clock.now())}. El cliente debe ir el día y a la hora de la cita.</p><button class="sim-btn" data-ir>Ir a la cita (avanzar el reloj simulado hasta ese momento)</button>` : ''}
       ${estado === 'ahora' ? '<button class="sim-btn" data-ir>Entrar en la oficina</button>' : ''}
+      ${estado !== 'pasada' ? '<button class="sim-btn ml-2" data-auto title="El simulador rellena y entrega los datos por ti">Completar automáticamente</button>' : ''}
       ${estado === 'pasada' ? '<div class="bg-[#fde8e8] border border-[#f5b5b5] rounded-[8px] p-3 mb-3">La hora de la cita ya ha pasado: se ha perdido la cita. Hay que pedir una nueva.</div><button class="sim-btn" data-pedir>Pedir otra cita</button>' : ''}
       <button class="ml-2 px-3 py-1 border rounded" data-back>Volver</button>`;
     if (estado === 'pasada') { c.estado = 'perdida'; Guide.note('pf', 'La cita se perdió: el reloj simulado pasó de la hora de la cita sin acudir.'); }
     body.querySelector('[data-back]').onclick = () => Office.step1(t);
     body.querySelector('[data-pedir]')?.addEventListener('click', () => { t.close(); Router.go('/ext/aeat/cita/identificacion'); });
+    body.querySelector('[data-auto]')?.addEventListener('click', () => AxOficina.autocompletar());
     body.querySelector('[data-ir]')?.addEventListener('click', () => {
       if (estado === 'futura') { Clock.setTo(new Date(c.start - 10 * 60000)); toast(`<b>Reloj simulado:</b> es ${axLarga(Clock.now())}, ${fmtTime(Clock.now())}. Llegáis a la oficina 10 minutos antes de la cita.`, 5200); }
       AxOficina.ventanilla(t, c);
@@ -4327,6 +4353,51 @@ const AxOficina = {
     t.q('[data-b]').insertAdjacentHTML('afterbegin', `<div class="flex items-center gap-3 mb-3 text-[13px]"><span class="font-mono font-bold text-[18px] bg-[#1b1b1b] text-[#ffd23f] rounded px-2 py-1">${turno}</span><span>Turno de su cita de las ${axFranja(c.start).split(' a ')[0]} · ${esc(c.of.nombre)}</span></div>`);
   }
 };
+/* Paso 6 automático: este paso lo hace el personal de Hacienda, así que el simulador puede
+   completarlo solo (acude a la cita, rellena la documentación del titular y la entrega). */
+AxOficina.titular = (req, c) => {
+  const P = req.nif === PRACTICA.pfEjemplo.nif ? PRACTICA.pfEjemplo : PRACTICA.personas[req.nif];
+  if (P) return { nombre: P.nombre, ap1: P.ap1, ap2: P.ap2 };
+  const w = String(c?.titular?.nombre || '').trim().split(/\s+/).filter(Boolean), k = w.findIndex((x) => norm(x) === norm(req.ap1));
+  if (k > 0) return { nombre: w.slice(0, k).join(' '), ap1: w[k], ap2: w.slice(k + 1).join(' ') };
+  if (k === 0) return { nombre: w.slice(2).join(' ') || 'TITULAR', ap1: w[0], ap2: w[1] || '' };
+  return { nombre: w[0] || 'TITULAR', ap1: req.ap1, ap2: '' };
+};
+AxOficina.autocompletar = async () => {
+  if (AxOficina.enCurso) return;
+  const req = [...S.pf].reverse().find((r) => r.estado === 'solicitada');
+  if (!req) {
+    toast(S.pf.length ? 'La identidad ya está acreditada: sigue con la descarga del certificado (paso 7).' : 'Para completar el paso 6 primero hay que hacer la solicitud en la Sede de la FNMT (pasos 1 a 4) y tener el código de solicitud.', 6000);
+    return;
+  }
+  const c = [...S.aeat.citas].reverse().find((x) => x.estado === 'confirmada' && x.servicio.id === 'fnmt' && (!x.titular.nif || x.titular.nif === req.nif));
+  if (!c) {
+    toast('Falta la cita previa del paso 5 (la pide el alumno llamando al cliente). <span class="underline cursor-pointer" data-goto="/ext/buscador">Ir al paso 5</span>', 7000);
+    return;
+  }
+  AxOficina.enCurso = true;
+  try {
+    Office.open(); const t = Tools.open.office;
+    const now = Clock.now().getTime();
+    if (now > c.start + 20 * 60000) { c.estado = 'perdida'; AxOficina.entrar(t); toast('La hora de esa cita ya pasó: pide una cita nueva (paso 5).', 6000); return; }
+    if (now < c.start - 15 * 60000) { Clock.setTo(new Date(c.start - 10 * 60000)); toast(`<b>Reloj simulado:</b> es ${axLarga(Clock.now())}, ${fmtTime(Clock.now())}. El titular llega a la oficina 10 minutos antes de la cita.`, 5200); }
+    AxOficina.ventanilla(t, c);
+    t.q('[data-b]').insertAdjacentHTML('afterbegin', '<div class="mb-3 text-[13px] border-2 border-dashed border-[#e0b100] bg-[#fffbea] rounded-[6px] px-3 py-2"><span class="sim-chip">Simulador</span> Paso completado automáticamente: el titular entrega su documentación y el personal de Hacienda la comprueba.</div>');
+    const tit = AxOficina.titular(req, c);
+    const escribe = async (sel, val) => { const i = t.q(sel); if (!i) return; i.focus(); for (let k = 1; k <= val.length; k++) { i.value = val.slice(0, k); await sleep(14); } };
+    await sleep(250);
+    await escribe('#of_cod', req.codigo);
+    t.q('#of_doc').value = /^[XYZ]/.test(req.nif) ? 'Tarjeta de identidad de extranjero (NIE) + pasaporte en vigor' : 'DNI original en vigor';
+    await sleep(150);
+    await escribe('#of_num', req.nif);
+    await escribe('#of_nom', tit.nombre);
+    await escribe('#of_ap1', tit.ap1);
+    await escribe('#of_ap2', tit.ap2 || '');
+    await sleep(350);
+    t.q('[data-ent]').click();
+  } finally { AxOficina.enCurso = false; }
+};
+
 /* Integración con la «Oficina de Acreditación» de la barra del simulador */
 Office.step2orig = Office.step2;
 Office.step2 = (t, k) => {
