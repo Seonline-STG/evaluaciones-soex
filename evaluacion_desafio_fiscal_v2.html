@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EVALUACIÓN: DESAFÍO FISCAL • somostugestoría</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              blue: '#0055FF',
+              darkblue: '#0040CC',
+              orange: '#FF5500',
+              orangeDark: '#E04B00',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Animaciones suaves */
+    #scaleBeamGroup {
+      transform-origin: 350px 135px;
+      transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    #leftPanGroup, #rightPanGroup {
+      transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes dropWeight {
+      0% { transform: translateY(-28px) scale(0.75); opacity: 0; }
+      75% { transform: translateY(2px) scale(1.04); opacity: 1; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    .weight-block {
+      animation: dropWeight 0.4s ease-out forwards;
+    }
+    .node-circle {
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .node-circle:hover {
+      transform: translate(-50%, -50%) scale(1.16) !important;
+      z-index: 25;
+    }
+    .node-selected {
+      box-shadow: 0 0 0 6px rgba(0, 85, 255, 0.22), 0 10px 20px -4px rgba(0, 85, 255, 0.4);
+      transform: translate(-50%, -50%) scale(1.18) !important;
+      z-index: 25;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f8fafc; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="bg-slate-100/80 text-slate-800 font-sans min-h-screen flex flex-col antialiased selection:bg-brand-blue selection:text-white">
+
+  <!-- ==================== HEADER CORPORATIVO OFICIAL ==================== -->
+  <header class="bg-white border-b border-slate-200/80 sticky top-0 z-30 shadow-2xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+      
+      <!-- Logo Oficial -->
+      <div class="flex items-center gap-4 select-none">
+        <div class="flex flex-col items-center">
+          <div class="text-2xl sm:text-[28px] font-black tracking-tight leading-none">
+            <span class="text-[#0055FF]">somos</span><span class="text-[#FF5500]">tu</span><span class="text-[#0055FF]">gestoría</span>
+          </div>
+          <div class="text-[11px] font-black text-[#FF5500] tracking-wide self-end mt-0.5">
+            desde 1997
+          </div>
+        </div>
+
+        <div class="h-8 w-px bg-slate-200"></div>
+
+        <div class="bg-[#0055FF] text-white text-xs font-extrabold px-4 py-2 rounded-full uppercase tracking-wider shadow-xs">
+          SOEX VENEZUELA
+        </div>
+      </div>
+
+      <!-- Controles en Cápsulas -->
+      <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+        
+        <div class="flex items-center gap-2 bg-slate-50/80 border border-slate-200/90 rounded-full px-4 py-2 text-xs">
+          <span class="font-bold text-slate-400 uppercase tracking-wider text-[11px]">SUPERADAS:</span>
+          <span id="headerCompletedBadge" class="font-mono font-black text-[#0055FF] text-sm tracking-tight">0 / 15</span>
+        </div>
+
+        <button onclick="app.openPinModal()" title="Administrar Banco de Preguntas y Participantes" class="flex items-center gap-2 bg-white hover:bg-slate-50 text-slate-800 border border-slate-200/90 font-bold px-4 py-2 rounded-full text-xs transition-all shadow-2xs cursor-pointer">
+          <svg class="w-4 h-4 text-[#0055FF]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+          </svg>
+          <span>Banco de Preguntas</span>
+        </button>
+
+        <button onclick="app.openReportModal()" title="Ver resumen de estado e incidencias" class="flex items-center gap-2 bg-[#090D16] hover:bg-slate-800 text-white font-bold px-4 py-2 rounded-full text-xs transition-all shadow-xs cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-[#FF5500]" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M5 5a3 3 0 015-2.236A3 3 0 0114.83 6H16a2 2 0 110 4h-5V9a1 1 0 10-2 0v1H4a2 2 0 110-4h1.17C5.06 5.687 5 5.35 5 5zm4 1V5a1 1 0 10-1 1h1zm3 0a1 1 0 10-1-1v1h1z" clip-rule="evenodd"></path>
+            <path d="M9 11H3v5a2 2 0 002 2h4v-7zM11 18h4a2 2 0 002-2v-5h-6v7z"></path>
+          </svg>
+          <span>Calificaciones (<span id="headerCalifCount">0</span>)</span>
+        </button>
+
+        <button onclick="app.openRestoreModal()" title="Reiniciar el progreso a 0% sin borrar el banco de preguntas" class="p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-all cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+          </svg>
+        </button>
+
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ==================== ESCENARIO PRINCIPAL (ORGANIZACIÓN TIPO ÓRBITA + TARJETA LATERAL) ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 flex flex-col justify-center">
+    
+    <!-- Lienzo Central Estilo Infografía Limpia -->
+    <div class="bg-gradient-to-b from-white via-blue-50/30 to-orange-50/20 rounded-3xl border-2 border-white shadow-xl p-5 sm:p-8 relative overflow-hidden">
+      
+      <!-- Decoración sutil de documentos contables en las esquinas (como en la imagen 1) -->
+      <svg class="hidden lg:block absolute top-5 left-5 w-24 h-24 text-[#0055FF]/10 pointer-events-none" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="10" y="10" width="80" height="80" rx="6"/>
+        <line x1="10" y1="30" x2="90" y2="30"/>
+        <line x1="10" y1="50" x2="90" y2="50"/>
+        <line x1="10" y1="70" x2="90" y2="70"/>
+        <line x1="36" y1="30" x2="36" y2="90"/>
+        <line x1="64" y1="30" x2="64" y2="90"/>
+      </svg>
+      <svg class="hidden lg:block absolute top-5 right-5 w-24 h-24 text-[#0055FF]/10 pointer-events-none" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="15" y="8" width="70" height="84" rx="6"/>
+        <text x="50" y="30" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor" stroke="none">TAX</text>
+        <line x1="25" y1="44" x2="75" y2="44"/>
+        <line x1="25" y1="58" x2="75" y2="58"/>
+        <line x1="25" y1="72" x2="60" y2="72"/>
+      </svg>
+
+      <!-- Encabezado del Escenario + Barra de Progreso Compacta -->
+      <div class="text-center max-w-2xl mx-auto mb-4 relative z-10">
+        <h1 class="text-2xl sm:text-4xl font-black text-[#0F2942] tracking-tight uppercase">
+          EVALUACIÓN: DESAFÍO FISCAL
+        </h1>
+        
+        <!-- Barra de progreso integrada -->
+        <div class="mt-3 flex items-center justify-center gap-3">
+          <div class="flex-1 max-w-md bg-white/90 h-3 rounded-full overflow-hidden p-0.5 border border-blue-200/80 shadow-inner">
+            <div id="balanceProgressBar" class="h-full rounded-full bg-gradient-to-r from-[#FF5500] via-[#0055FF] to-emerald-500 transition-all duration-700" style="width: 0%"></div>
+          </div>
+          <span id="kpiPercentText" class="font-mono text-xs font-black text-[#0055FF] bg-white px-2.5 py-0.5 rounded-full border border-slate-200 shadow-2xs">0%</span>
+        </div>
+
+        <!-- Leyenda rápida de estados -->
+        <div class="mt-2.5 flex flex-wrap items-center justify-center gap-4 text-[11px] font-bold text-slate-600">
+          <span class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#0055FF]"></span> Pendiente (1-8)
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#FF5500]"></span> Pendiente (9-15)
+          </span>
+          <span class="flex items-center gap-1.5 text-emerald-700">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#4EC28E]"></span> Correctas (<span id="kpiOkCount">0</span>)
+          </span>
+          <span class="flex items-center gap-1.5 text-amber-700">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#FBBF24]"></span> Incidencias (<span id="kpiWarnCount">0</span>)
+          </span>
+        </div>
+      </div>
+
+      <!-- Cartel Flotante de Celebración al 100% -->
+      <div id="celebrationBanner" class="hidden max-w-xl mx-auto mb-3 p-3 rounded-2xl bg-emerald-600 text-white text-center shadow-lg border-2 border-emerald-300 relative z-20">
+        <div class="text-base sm:text-xl font-black tracking-wider uppercase flex items-center justify-center gap-2">
+          <span>🎉</span>
+          <span>¡DESAFÍO FISCAL COMPLETADO AL 100%!</span>
+          <span>🏆</span>
+        </div>
+      </div>
+
+      <!-- CONTENEDOR DIVIDIDO: IZQUIERDA (LOGO AEAT + ÓRBITA DE PARTICIPANTES) / DERECHA (FICHA DE PREGUNTAS) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center relative z-10">
+        
+        <!-- COLUMNA IZQUIERDA: LOGO AEAT + CÍRCULOS ORBITALES DE PARTICIPANTES -->
+        <div id="orbitColumn" class="lg:col-span-7 flex flex-col items-center justify-center">
+          
+          <!-- Etiqueta de Estado de Desviación fuera de la órbita (sin chocar con los números) -->
+          <div class="mb-2 text-center">
+            <span id="tiltAngleBadge" class="inline-block font-mono text-xs font-black px-4 py-1.5 rounded-full bg-white text-[#0F2942] border border-slate-200 shadow-xs">
+              Pendiente: 0 / 45 preguntas
+            </span>
+          </div>
+
+          <!-- Arena de Órbita (Aspecto cuadrado responsivo con mayor separación) -->
+          <div id="orbitStage" class="relative w-full max-w-[560px] aspect-square mx-auto flex items-center justify-center select-none">
+
+            <!-- Réplica SVG del Logo Oficial de la Agencia Tributaria (AEAT) -->
+            <div class="w-[74%] flex flex-col items-center justify-center pointer-events-none select-none z-10">
+              <div class="bg-white rounded-3xl border-2 border-slate-200/90 shadow-xl px-6 py-7 flex flex-col items-center gap-4 w-full max-w-[330px]">
+                <svg viewBox="0 0 420 120" class="w-full h-auto rounded-lg border border-slate-200 shadow-2xs" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Fondo blanco institucional -->
+                  <rect width="420" height="120" fill="#FFFFFF"/>
+                  <!-- Franja vertical amarilla izquierda -->
+                  <rect x="0" y="0" width="22" height="110" fill="#F2C800"/>
+                  <!-- Franja horizontal azul inferior -->
+                  <rect x="0" y="110" width="420" height="10" fill="#005BAA"/>
+
+                  <!-- Emblema AEAT: Banda diagonal azul oscuro + arcos rojo y amarillo -->
+                  <g transform="translate(36, 16)">
+                    <!-- Arco rojo trasero -->
+                    <path d="M 10 66 Q 4 42, 24 24 Q 18 46, 23 64 Z" fill="#B91C1C"/>
+                    <!-- Banda diagonal azul marino -->
+                    <polygon points="10,0 38,0 78,78 48,78" fill="#1E3A8A"/>
+                    <!-- Arco amarillo frontal (swoosh) -->
+                    <path d="M 14 66 Q 52 64, 78 26 L 83 34 Q 55 76, 18 75 Z" fill="#F5B400"/>
+                  </g>
+
+                  <!-- Tipografía Agencia Tributaria (Serif institucional gris pizarra) -->
+                  <text x="130" y="60" font-family="Georgia, 'Times New Roman', serif" font-size="33" font-weight="normal" fill="#4B5563" letter-spacing="-0.3">Agencia Tributaria</text>
+
+                  <!-- Subtítulo Sede electrónica en azul -->
+                  <text x="236" y="88" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="600" fill="#005BAA" letter-spacing="0.2">Sede electrónica</text>
+                </svg>
+
+                <!-- Barra de estado interna del logo -->
+                <div class="w-full space-y-1.5 pt-2 border-t border-slate-100">
+                  <div class="flex items-center justify-between text-[10px] font-black uppercase tracking-wider text-slate-500">
+                    <span>Progreso Sede AEAT</span>
+                    <span id="aeatMiniCounter" class="font-mono text-[#0055FF]">0 / 45</span>
+                  </div>
+                  <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden border border-slate-200">
+                    <div id="aeatMiniBar" class="h-full bg-gradient-to-r from-[#0055FF] via-[#FACC15] to-[#10B981] transition-all duration-700" style="width: 0%"></div>
+                  </div>
+                  <div class="flex items-center justify-center gap-2 pt-1 text-[10px] font-bold">
+                    <span class="px-2 py-0.5 rounded bg-blue-50 text-[#0055FF] border border-blue-100">Tema 8</span>
+                    <span class="px-2 py-0.5 rounded bg-orange-50 text-[#FF5500] border border-orange-100">Tema 10</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">Tema 11</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Capa de Círculos Numerados de Participantes en Órbita -->
+            <div id="orbitNodesContainer" class="absolute inset-0">
+              <!-- Inyección dinámica de los nodos circulares -->
+            </div>
+
+          </div>
+        </div>
+
+        <!-- COLUMNA DERECHA: TARJETA DE FICHA ABIERTA (OCULTA HASTA CLIC EN UN NÚMERO) -->
+        <div id="activeCardColumn" class="lg:col-span-5">
+          
+          <!-- Estado Inicial en Espera (Sin preguntas visibles) -->
+          <div id="emptyCardPlaceholder" class="bg-white/90 backdrop-blur-xs rounded-2xl border-2 border-dashed border-slate-300 p-8 text-center shadow-sm flex flex-col items-center justify-center min-h-[380px] space-y-3">
+            <div class="w-14 h-14 rounded-2xl bg-blue-50 text-[#0055FF] flex items-center justify-center text-2xl font-black border border-blue-100 shadow-2xs">
+              👆
+            </div>
+            <h3 class="text-base sm:text-lg font-black text-slate-800">Selecciona un Participante</h3>
+            <p class="text-xs sm:text-sm text-slate-500 max-w-xs leading-relaxed">
+              Haz clic en cualquiera de los números alrededor del logo de la AEAT para revelar sus preguntas y evaluar su intervención.
+            </p>
+            <div class="pt-2 flex flex-wrap justify-center gap-2 text-[11px] font-bold text-slate-500">
+              <span class="bg-blue-50 text-[#0055FF] px-2.5 py-1 rounded-md border border-blue-100">1 Tema 8</span>
+              <span class="bg-orange-50 text-[#FF5500] px-2.5 py-1 rounded-md border border-orange-100">1 Tema 10</span>
+              <span class="bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md border border-slate-200">1 Tema 11</span>
+            </div>
+          </div>
+
+          <!-- Tarjeta Activa del Participante (Se muestra solo al hacer clic en un número) -->
+          <div id="activeParticipantCard" class="hidden bg-white rounded-2xl border border-slate-200/90 shadow-xl overflow-hidden flex flex-col">
+            
+            <!-- Encabezado Azul Suave estilo Imagen 2 ("ESTUDIANTE X - Preguntas") -->
+            <div class="bg-[#DCE8FC] px-5 py-3.5 border-b border-blue-200/80 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span id="cardParticipantBadge" class="w-7 h-7 rounded-full bg-[#0055FF] text-white font-mono font-black text-xs flex items-center justify-center shadow-2xs">
+                  1
+                </span>
+                <h2 id="cardParticipantTitle" class="text-sm sm:text-base font-black text-[#0F2942] uppercase tracking-tight">
+                  PARTICIPANTE 1 - Preguntas
+                </h2>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <!-- Mini Cronómetro integrado -->
+                <div class="flex items-center gap-1.5 bg-white/90 px-2.5 py-1 rounded-full border border-blue-200 text-xs">
+                  <span id="cardTimerDisplay" class="font-mono font-black text-slate-800">02:00</span>
+                  <button id="cardPlayBtn" onclick="app.startTimer()" title="Iniciar" class="text-emerald-600 hover:text-emerald-700 font-bold px-1">▶</button>
+                  <button id="cardPauseBtn" onclick="app.pauseTimer()" title="Pausar" class="hidden text-amber-600 hover:text-amber-700 font-bold px-1">⏸</button>
+                  <button onclick="app.resetTimer()" title="Reiniciar" class="text-slate-400 hover:text-slate-700 font-bold">↺</button>
+                </div>
+
+                <!-- Botón Cerrar / Ocultar Ficha -->
+                <button type="button" onclick="app.hideActiveCard()" title="Ocultar preguntas" class="w-7 h-7 rounded-full bg-white/80 hover:bg-white text-slate-600 hover:text-slate-900 font-bold text-xs flex items-center justify-center border border-blue-200 transition-all cursor-pointer">
+                  ✕
+                </button>
+              </div>
+            </div>
+
+            <!-- Estado actual y botón Mostrar Todas -->
+            <div class="px-5 py-2 bg-slate-50 border-b border-slate-100 flex items-center justify-between text-[11px]">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-slate-400 uppercase">Estado:</span>
+                <span id="cardStatusBadge" class="font-extrabold px-2 py-0.5 rounded bg-slate-200 text-slate-700 uppercase">Pendiente</span>
+              </div>
+              <button type="button" onclick="app.revealAllCardAnswers()" class="font-bold text-[#0055FF] hover:underline cursor-pointer">
+                👁 Ver todas las respuestas
+              </button>
+            </div>
+
+            <!-- Lista de las 4 Preguntas Numeradas (1), 2), 3), 4) como en la Imagen 2) -->
+            <div id="cardQuestionsContainer" class="p-5 space-y-4 max-h-[430px] overflow-y-auto">
+              <!-- Inyección dinámica -->
+            </div>
+
+            <!-- Campo de Nota al Responsable / Rescate -->
+            <div class="px-5 py-2.5 bg-amber-50/70 border-t border-amber-200/70 flex items-center gap-2">
+              <span class="text-xs font-bold text-amber-800 shrink-0">📌 Nota:</span>
+              <input type="text" id="cardIncidentNote" placeholder="Observación al responsable o rescate..." class="flex-1 bg-white border border-amber-300 rounded-lg px-2.5 py-1 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400">
+            </div>
+
+            <!-- Botón Único de Cierre de Ficha: REVISADO (Conserva intactas las respuestas verdes y amarillas) -->
+            <div class="p-4 bg-slate-50 border-t border-slate-200/80 flex items-center justify-between gap-2.5">
+              <button type="button" onclick="app.closeTurnAsReviewed()" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-black text-xs py-3 px-4 rounded-xl shadow-sm transition-all flex items-center justify-center gap-1.5 uppercase tracking-wide cursor-pointer" title="Guarda la nota si existe y cierra la ficha como REVISADO sin alterar las respuestas evaluadas">
+                <span>✓ REVISADO</span>
+              </button>
+
+              <button id="clearStampBtn" type="button" onclick="app.clearParticipantStatus()" title="Reiniciar marcas de este participante" class="hidden p-3 rounded-xl bg-white hover:bg-rose-50 text-rose-600 border border-slate-200 font-bold text-xs transition-all cursor-pointer">
+                ✕
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ==================== MODAL: ACCESO PIN PANEL DOCENTE ==================== -->
+  <div id="pinModal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl border border-slate-200 p-6 space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-slate-900 text-brand-orange flex items-center justify-center font-bold shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+        </div>
+        <div>
+          <h3 class="text-base font-black text-slate-900">Banco de Preguntas (Docente)</h3>
+          <p class="text-xs text-slate-500 font-medium">Ingresa el PIN de acceso (Por defecto: <code class="font-mono font-bold text-brand-blue">1997</code>)</p>
+        </div>
+      </div>
+
+      <div>
+        <input type="password" id="pinInput" maxlength="10" placeholder="••••" onkeydown="if(event.key==='Enter') app.verifyPin()" class="w-full text-center font-mono text-2xl tracking-widest font-black bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-blue">
+        <p id="pinErrorMsg" class="hidden text-xs text-rose-600 font-bold mt-1.5 text-center">PIN incorrecto. Intenta nuevamente.</p>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-1 text-xs">
+        <button onclick="app.closePinModal()" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-bold">Cancelar</button>
+        <button onclick="app.verifyPin()" class="px-5 py-2 rounded-xl bg-brand-blue hover:bg-brand-darkblue text-white font-extrabold">Ingresar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PANEL PRIVADO DOCENTE (CRUD COMPLETO) ==================== -->
+  <div id="teacherAdminModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-xs z-50 hidden flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white w-full max-w-5xl max-h-[92vh] rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden">
+      
+      <div class="p-4 sm:p-5 border-b border-slate-200 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-brand-orange text-white flex items-center justify-center font-black">⚙</div>
+          <div>
+            <h3 class="text-sm sm:text-base font-black uppercase tracking-wider">Administración del Banco de Preguntas</h3>
+            <p class="text-[11px] text-slate-400 font-medium">Escalabilidad dinámica de participantes, edición de preguntas y respaldo JSON</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="app.addParticipant()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition-all">
+            <span>+ Agregar Participante</span>
+          </button>
+          <button onclick="app.closeTeacherAdminModal()" class="p-2 text-slate-400 hover:text-white rounded-lg">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="app.exportBankJSON()" class="px-3 py-1.5 bg-white hover:bg-blue-50 text-brand-blue border border-blue-200 font-bold rounded-lg flex items-center gap-1.5 transition-all">
+            <span>⬇ Exportar JSON</span>
+          </button>
+          <label class="px-3 py-1.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold rounded-lg flex items-center gap-1.5 cursor-pointer transition-all">
+            <span>⬆ Importar JSON</span>
+            <input type="file" accept=".json" onchange="app.importBankJSON(event)" class="hidden">
+          </label>
+          <button onclick="app.changeTeacherPin()" class="px-3 py-1.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold rounded-lg flex items-center gap-1.5 transition-all">
+            <span>🔑 Cambiar PIN</span>
+          </button>
+        </div>
+
+        <button onclick="app.restoreFactoryDefaults()" class="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold rounded-lg transition-all">
+          🔄 Restaurar Valores de Fábrica (45 Preguntas)
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+        
+        <div class="lg:col-span-4 border border-slate-200 rounded-xl bg-slate-50/70 p-3 flex flex-col max-h-[60vh]">
+          <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-200">
+            <span class="text-xs font-black text-slate-700 uppercase">Participantes (<span id="adminTotalParticipants">15</span>)</span>
+          </div>
+          <div id="adminParticipantsList" class="flex-1 overflow-y-auto space-y-1.5 pr-1"></div>
+        </div>
+
+        <div class="lg:col-span-8 border border-slate-200 rounded-xl bg-white p-4 space-y-4 max-h-[60vh] overflow-y-auto">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div class="flex-1 min-w-[200px]">
+              <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Nombre / Etiqueta del Participante:</label>
+              <input type="text" id="adminEditParticipantName" onchange="app.updateParticipantName(this.value)" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-1.5 text-sm font-black text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-blue">
+            </div>
+
+            <div class="flex items-center gap-2 pt-4">
+              <button onclick="app.addQuestionToSelected()" class="px-3 py-1.5 bg-brand-blue hover:bg-brand-darkblue text-white font-bold text-xs rounded-lg transition-all">
+                + Añadir Pregunta
+              </button>
+              <button onclick="app.deleteSelectedParticipant()" class="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 font-bold text-xs rounded-lg transition-all">
+                Eliminar Ficha
+              </button>
+            </div>
+          </div>
+
+          <div id="adminQuestionsEditorList" class="space-y-4"></div>
+        </div>
+
+      </div>
+
+      <div class="p-4 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <span class="text-slate-500 font-medium">Edita los enunciados o respuestas y pulsa <strong>Guardar Cambios</strong> para confirmar y actualizar el tablero.</span>
+        <div class="flex items-center gap-2.5">
+          <button type="button" onclick="app.saveAdminChanges()" class="bg-[#0055FF] hover:bg-[#0040CC] text-white font-extrabold px-5 py-2.5 rounded-xl shadow-sm shadow-blue-500/20 transition-all flex items-center gap-1.5 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+            <span>Guardar / Actualizar</span>
+          </button>
+          <button type="button" onclick="app.closeTeacherAdminModal()" class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-5 py-2.5 rounded-xl transition-all cursor-pointer">
+            Cerrar Panel
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: REPORTE CALIFICACIONES / CONTROL CIERRE ==================== -->
+  <div id="reportModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-3xl max-h-[88vh] rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden">
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div>
+          <h3 class="text-base font-black text-slate-900 uppercase tracking-tight">Control de Cierre • Estado por Participante</h3>
+          <p class="text-xs text-slate-500 font-medium">Resumen de fichas chequeadas OK e incidencias reportadas</p>
+        </div>
+        <button onclick="app.closeReportModal()" class="p-2 text-slate-400 hover:text-slate-700 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-5">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="border-b border-slate-200 bg-slate-50 text-slate-500 font-bold uppercase tracking-wider text-[10px]">
+              <th class="p-3">#</th>
+              <th class="p-3">Participante</th>
+              <th class="p-3 text-center">Estado</th>
+              <th class="p-3">Observación / Nota al Responsable</th>
+            </tr>
+          </thead>
+          <tbody id="reportTableBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+
+      <div class="p-4 border-t border-slate-200 bg-slate-50 flex items-center justify-end gap-2 text-xs">
+        <button onclick="app.closeReportModal()" class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-4 py-2 rounded-xl">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CONFIRMACIÓN REINICIAR DESAFÍO FISCAL ==================== -->
+  <div id="restoreModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 p-6 space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center font-bold shrink-0">
+          🔄
+        </div>
+        <div>
+          <h3 class="text-base font-black text-slate-900">¿Reiniciar Desafío Fiscal a 0%?</h3>
+          <p class="text-xs text-slate-500 font-medium">Se borrará el progreso actual y todos los círculos volverán a su color inicial sin eliminar tus preguntas.</p>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-2 text-xs">
+        <button onclick="app.closeRestoreModal()" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-bold">Cancelar</button>
+        <button onclick="app.executeRestoreBalance()" class="px-4 py-2 rounded-xl bg-brand-orange hover:bg-orange-600 text-white font-extrabold">Sí, Reiniciar Desafío</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-xs font-bold border border-slate-800">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toastMessage">Acción completada</span>
+  </div>
+
+  <script>
+    function playTone(freq = 520, type = 'sine', duration = 0.15) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.1, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    const FACTORY_PARTICIPANTS = [
+  {
+    "id": 1,
+    "name": "Participante 1",
+    "questions": [
+      {
+        "category": "Tema 8",
+        "q": "Cuando llegan los cierres de abril, julio y octubre, ¿cuántos días antes del vencimiento legal se cierra la opción de domiciliar los impuestos y por qué insistimos tanto en explicarle el resultado al cliente antes del día 14?",
+        "a": "Las domiciliaciones bancarias cierran siempre 5 días naturales antes del vencimiento general: el día 15 para los modelos trimestrales y el 202 (que vencen el 20), y el día 20 de julio para el Modelo 200 (que vence el 25). Hay que explicar los resultados antes del día 14 (o del 19 de julio para el Impuesto sobre Sociedades) para conseguir la conformidad del cliente a tiempo y evitar tener que gestionar pagos manuales urgentes con NRC."
+      },
+      {
+        "category": "Tema 10",
+        "q": "Si vas a presentar un impuesto trimestral de una empresa en la gestoría, ¿cuáles son las fases básicas desde que revisas los datos hasta que cierras el trámite? Y dime: ¿puedes presentar un impuesto sin haberlo consultado antes?",
+        "a": "Las 6 fases son: 1) Revisar y validar el resultado (ventas, compras, alquileres, nóminas y tendencia), 2) Enviar el borrador al cliente y explicar variaciones, 3) Esperar el OK expreso y confirmar la forma de pago (domiciliación, NRC o aplazamiento), 4) Comprobar el estado en A3eco (que no esté ya en EI) y que el certificado digital esté vigente, 5) Presentar telemáticamente, y 6) Renombrar el PDF, archivarlo, marcarlo como presentado en Worky y enviar el correo de confirmación al cliente. Nunca se presenta un impuesto sin la autorización expresa (y por escrito) del cliente o del responsable."
+      },
+      {
+        "category": "Tema 11",
+        "q": "Cuando descubres un error en una declaración que ya se presentó a Hacienda, ¿cuál es la única pregunta clave que debes hacerte antes de decidir si presentas una complementaria, una rectificativa o una sustitutiva?",
+        "a": "«¿El cliente paga más o paga menos?» (si el error perjudica a Hacienda porque el cliente debe ingresar más o devolverle menos, o si perjudica al cliente porque pagó de más)."
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Participante 2",
+    "questions": [
+      {
+        "category": "Tema 8",
+        "q": "Al cerrar un trimestre, ¿cómo debemos enviarle los borradores de impuestos a cada empresa y cuál es el único modelo que puede quedarse pendiente sin domiciliar hasta el último día?",
+        "a": "Se deben enviar todos los borradores de la empresa juntos (303, 111, 115, 123, 130/131, 349 y 202 si aplica). El Modelo 303 es el único que puede quedarse pendiente de pago sin domiciliar hasta el último día del plazo (pagándolo mediante NRC o en entidad bancaria); el resto de modelos con cuota a ingresar deben quedar domiciliados dentro de su ventana."
+      },
+      {
+        "category": "Tema 10",
+        "q": "Presentación desde A3eco fuera de plazo de domiciliación (Fichero e IBAN)\nImagina que ya pasó el día 15 y tienes que presentar un Modelo 303 a ingresar con NRC usando A3eco y la Sede de la AEAT. ¿Cómo pasas los datos del impuesto de A3eco a la web de Hacienda sin teclearlos a mano, qué debes comprobar sí o sí antes de aceptar el cargo en cuenta para el NRC y por qué al final no debes darle a «Presentar» en la web de Hacienda?",
+        "a": "• Desde la pantalla de presentación de A3eco se descarga el fichero (o se pega directamente la ruta guardada en el portapapeles con Ctrl + V) y se pulsa Importar en la Sede de la AEAT para cargar los datos exactos y evitar errores de tecleo.\n• Antes de aceptar el pago para generar el NRC, hay que comprobar que los últimos 4 dígitos del IBAN que recuerda la AEAT corresponden a una cuenta activa confirmada por el cliente.\n• Una vez obtenido el NRC, no se presenta en la web de la AEAT (se cierra sin guardar), sino que se pega el código NRC en A3eco y se presenta desde allí para que el programa actualice el estado del modelo a EI (Entregada Telemáticamente) y genere el justificante en la gestión documental."
+      },
+      {
+        "category": "Tema 11",
+        "q": "Explica de forma sencilla para qué tipo de error se usa cada una de estas tres vías (Complementaria, Rectificativa y Sustitutiva) e indica un ejemplo de modelo en el que se aplica cada una.",
+        "a": "• Complementaria: Se usa cuando el error perjudica a Hacienda (el cliente pagó de menos o le devolvieron de más) en modelos que no tienen autoliquidación rectificativa unificada, como por ejemplo el 111, el 115, el 123 o el 130/131.\n• Rectificativa: Se usa cuando el error perjudica al cliente (pagó de más o le devolvieron de menos). Además, en el caso concreto del Modelo 303 (desde el 3T de 2024) y de la Renta (Modelo 100), la autoliquidación rectificativa se usa para cualquier corrección (tanto si sale a pagar más como si sale a favor del cliente).\n• Sustitutiva: Se usa exclusivamente para declaraciones informativas y resúmenes anuales (como el 347, 190, 180, 193, 390 o 349)."
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Participante 3",
+    "questions": [
+      {
+        "category": "Tema 8",
+        "q": "Si una empresa empieza a tener trabajadores o a pagar alquileres y debemos presentar el Modelo 111 o el 115, ¿qué trámite obligatorio tenemos que hacer antes en Hacienda, qué pasa si lo omitimos y de cuánto es la multa estándar?",
+        "a": "Antes de presentar cualquier autoliquidación periódica (111, 115, 303...), hay que dar de alta esa obligación mediante el Modelo 036 (declaración censal oficial; marcando en el 111 la opción 136 en la página 1 y las casillas 700/701 en la página 7). Si lo omitimos, se genera una irregularidad formal que dispara una alerta automática en los sistemas de la AEAT y un expediente sancionador. La multa estándar sin requerimiento previo es de 200 €."
+      },
+      {
+        "category": "Tema 10",
+        "q": "Si al revisar el Modelo 303 (IVA) de un cliente estable que siempre paga, este trimestre te sale a compensar (o te sale a pagar el triple de lo normal), ¿qué es lo primero que debes sospechar y revisar?",
+        "a": "Hay que revisar de inmediato los mayores contables (cuentas 430 y 400) y comparar con el trimestre anterior (cualquier variación superior al 25–30% alerta):\n• Si sale a compensar, revisar si hubo una inversión extraordinaria (maquinaria, vehículo, reforma) o si se duplicó una factura de proveedor.\n• Si sale a ingresar el triple, comprobar si hubo una venta atípica o si el cliente olvidó enviar facturas recurrentes (alquiler, mercancía, suministros)."
+      },
+      {
+        "category": "Tema 11",
+        "q": "Al cerrar un trimestre pasado te llegan dos facturas olvidadas con fecha de ese periodo ya presentado: una de venta (emitida por el cliente) y otra de compra (de un proveedor). Como asesor, ¿tienes que corregir el Modelo 303 del trimestre anterior en los dos casos, o qué haces con cada una?",
+        "a": "• Factura de venta olvidada: Sí hay que corregir el Modelo 303 de ese mismo periodo (porque el cliente cobró un IVA repercutido que no declaró y perjudica a Hacienda). Desde el 3T de 2024 se corrige mediante autoliquidación rectificativa.\n• Factura de compra olvidada: No hace falta tocar el 303 anterior; el IVA soportado se puede deducir directamente en un 303 posterior (hay hasta 4 años de plazo)."
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Participante 4",
+    "questions": [
+      {
+        "category": "Tema 8",
+        "q": "Si un autónomo te pregunta cuál es la diferencia principal entre estar en Estimación Directa Normal y estar en Estimación Directa Simplificada. Cómo le explicas el límite de facturación que las separa y qué tipo de contabilidad o libros exige cada una.",
+        "a": "El límite es 600.000 € de facturación al año. En Simplificada (600.000 € o menos) solo se exigen libros registro básicos (ingresos/ventas, gastos/compras y bienes de inversión) y tiene gastos de difícil justificación. En Normal (más de 600.000 €) se exige contabilidad completa (Libro Diario, Inventarios y Cuentas Anuales, como una S.L.)."
+      },
+      {
+        "category": "Tema 10",
+        "q": "Al llegar a la pantalla de «Formalizar ingreso/devolución» del Modelo 303 en la AEAT, tienes que presentar dos clientes distintos: uno el día 12 y otro el día 18. ¿Qué opción debes elegir en cada caso?",
+        "a": "• Cliente del día 12: elegir «Domiciliación bancaria» (introduciendo el IBAN para que Hacienda pase el cargo automáticamente el día 20).\n• Cliente del día 18: elegir «A ingresar» (y pegar el código NRC de 22 caracteres generado previamente en la Sede de la AEAT)."
+      },
+      {
+        "category": "Tema 11",
+        "q": "Es 18 de octubre El cliente te llama y te dice que el mes pasado alquiló un segundo local en otra calle (sin darte todavía la factura del alquiler). Como asesor, ¿qué tienes que resolver de inmediato y en qué orden?",
+        "a": "1. Actualizar el censo: Presentar un Modelo 036 de modificación para dar de alta el nuevo local afecto a la actividad.\n2. Auditar el Modelo 115: Pedir de inmediato el contrato y la factura del nuevo alquiler para incluir la retención del 19% en el Modelo 115"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Participante 5",
+    "questions": [
+      {
+        "category": "Tema 8",
+        "q": "¿Qué es el SII, a quiénes obliga principalmente y en cuántos días hay que enviar las facturas?",
+        "a": "Es el sistema de envío continuo a Hacienda de las facturas emitidas y recibidas. Obliga a empresas con volumen superior a 6.010.121,04 €. El plazo es de 4 días (sin sábados, domingos ni festivos nacionales) y siempre antes del día 16 del mes siguiente."
+      },
+      {
+        "category": "Tema 10",
+        "q": "Si una empresa alquila un local todo el trimestre por 1.000 € de base mensual, ¿cuántos recibos o facturas debes encontrar exactamente en el trimestre, cúal es el % de retención y con qué resumen anual debe cuadrar en enero?",
+        "a": "Aplicando la regla del 3×1, deben aparecer exactamente 3 recibos o facturas (si salen 2 o 4, falta uno o hay un duplicado). Al tipo fijo del 19% sobre la base imponible (1.000 € × 3 meses × 0,19), el resultado trimestral debe ser 570 € (190 € por mes). La suma de los cuatro trimestres debe cuadrar al céntimo en enero con el Modelo 180."
+      },
+      {
+        "category": "Tema 11",
+        "q": "Un cliente se muda a una oficina nueva y te dice que ya le avisó al banco y a los clientes, así que cree que no hace falta hacer nada más. ¿Qué trámite debes hacer tú de forma proactiva?",
+        "a": "Presentar un Modelo 036 de modificación para comunicar el nuevo domicilio fiscal (y el nuevo local afecto a la actividad) ante la AEAT, evitando que le lleguen notificaciones a la dirección antigua."
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Participante 6",
+    "questions": [
+      {
+        "category": "Tema 8",
+        "q": "Muchos clientes confunden el IAE y el CNAE al darse de alta. ¿Para qué sirve cada uno?",
+        "a": "El IAE es un impuesto con fines fiscales gestionado por la AEAT que determina las obligaciones tributarias de la actividad (dividido en secciones: empresarial, profesional y artística). El CNAE es un código de 4 dígitos con fines puramente estadísticos y sin implicaciones fiscales directas. Están exentos de pagar el IAE los autónomos (personas físicas) y las empresas durante sus dos primeros años de actividad o con ingresos menores a 1 millón de euros; sin embargo, aunque estén exentos de pagarlo, todos están obligados a darse de alta en el IAE mediante el Modelo 036."
+      },
+      {
+        "category": "Tema 10",
+        "q": "Al preparar el Modelo 111 de una empresa, te llegan dos facturas de servicios: una de un abogado autónomo (persona física) y otra de una consultoría S.L. Además, el cliente te dice que este trimestre va justo de dinero y quiere aplazar el 111. ¿Cuál de las dos facturas debes incluir, y qué le respondes sobre aplazar el impuesto?",
+        "a": "• Solo debes incluir la factura del abogado autónomo (persona física), aplicando la retención del 15% (o del 7% si está en su año de inicio y los dos siguientes). La factura de la consultoría S.L. nunca lleva retención ni entra en el Modelo 111.\n• Sobre el aplazamiento, debes decirle que no es posible: el Modelo 111 no se puede aplazar por ley (igual que el 115, el 123 y el 202), por lo que debe ingresarse íntegro dentro del plazo y cuadrar a final de año con el Modelo 190."
+      },
+      {
+        "category": "Tema 11",
+        "q": "Un cliente mayor y poco digitalizado te llama el día 10 diciendo: «No se usar el correo, imprímeme el borrador del Modelo 303, lo firmo y lo llevo yo en mano a la ventanilla de Hacienda». ¿Cómo lo gestionas con empatía l?",
+        "a": "Le explicas con cercanía que las sociedades mercantiles están obligadas por ley a presentar sus impuestos de forma telemática (no se admiten en papel en ventanilla). Le tranquilizas confirmándole que, una vez nos dé su OK, la gestoría lo presenta con su certificado digital y le entrega al instante el justificante oficial con CSV de 16 caracteres que demuestra la validez legal ante Hacienda."
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Participante 7",
+    "questions": [
+      {
+        "category": "Tema 8",
+        "q": "Enero es el mes de cierre del cuarto trimestre y del año. ¿Qué modelos trimestrales vencen el 20 de enero, cuáles el 30 de enero (y cuándo cierra la domiciliación de cada grupo) y qué resúmenes anuales se presentan hasta el 31 de enero?",
+        "a": "• Hasta el 20 de enero (domiciliación cierra el 15 de enero): Modelos 111, 115, 123 y 130/131.\n• Hasta el 30 de enero: Modelo 303 del 4T (domiciliación cierra el 25 de enero) y Modelo 349.\n• Hasta el 31 de enero: Resúmenes anuales (390, 190, 180, 193 y 184)."
+      },
+      {
+        "category": "Tema 10",
+        "q": "Una empresa le paga intereses a un socio por un préstamo que le hizo a la sociedad. ¿Qué modelo trimestral hay que presentar para ingresar la retención, qué porcentaje fijo se aplica sobre esos intereses, si se puede aplazar en caso de falta de dinero y con qué resumen anual de enero debe cuadrar al céntimo?",
+        "a": "Hay que presentar el Modelo 123, aplicando una retención fija del 19% sobre el importe íntegro de los intereses. No se puede aplazar por ley (al igual que el 111, el 115 y el 202), por lo que debe ingresarse completo en plazo. La suma de los cuatro trimestres debe cuadrar al céntimo en enero con el Modelo 193."
+      },
+      {
+        "category": "Tema 11",
+        "q": "Un cliente te escribe el 10 de diciembre: «Quiero dar de baja la empresa hoy, por facor dame de baja en Hacienda y ya nos olvidamos de todo hasta el año que viene». Como asesor proactivo, ¿qué advertencia clave le das sobre los impuestos pendientes?",
+        "a": "Le explicas que, aunque se tramite el Modelo 036 de baja, la obligación de declarar no desaparece el mismo día: en enero habrá que presentar igualmente los modelos trimestrales del 4T (303, 111, 115, etc.) y todos los resúmenes anuales (390, 190, 180, 193) y el 347 en febrero para evitar sanciones de la AEAT."
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Participante 8",
+    "questions": [
+      {
+        "category": "Tema 8",
+        "q": "Para llegar bien al cierre de enero, ¿qué tareas clave de preparación debemos hacer entre los días 4 y 13 de enero (documentación, nóminas, conciliación bancaria y envío de borradores)?",
+        "a": "• Días 4–5: Traspaso de nóminas desde A3NOM (solo Marca Blanca).\n• Días 7–8 (corte día 8): Cierre de recepción de documentación y reclamo telefónico a clientes rezagados.\n• Días 11–12: Contabilización masiva, punteo y conciliación bancaria hasta el 31 de diciembre, simulación de borradores y control de calidad.\n• Día 13: Envío masivo de todos los borradores juntos a los clientes (recordando que solo el 303 puede quedar sin domiciliar hasta el día 30)."
+      },
+      {
+        "category": "Tema 10",
+        "q": "Mucha gente confunde el CSV con el NRC. Explícalo de forma sencilla y quién lo emite",
+        "a": "• NRC (Número de Referencia Completo): Lo emite el banco, tiene 22 caracteres y aparece ANTES de presentar (acredita que ya se ha pagado fuera de ventana de domiciliación).\n• CSV (Código Seguro de Verificación): Lo emite la AEAT (Hacienda), tiene 16 caracteres y aparece DESPUÉS de presentar (funciona como huella digital que garantiza la validez legal del justificante oficial)."
+      },
+      {
+        "category": "Tema 11",
+        "q": "Un cliente te manda 15 tickets de gasolina y restaurantes (facturas simplificadas donde no aparece el NIF de su empresa) y te exige que metas todo ese IVA en el Modelo 303. ¿Cómo le orientas?",
+        "a": "Le explicas que, para poder deducir el IVA en el Modelo 303, necesita factura completa donde figuren los datos fiscales (nombre y NIF) de la empresa. Si solo tiene tickets, le recomiendas pedir la factura completa al proveedor antes del cierre (o recordar que si llega después tendrá hasta 4 años para deducirla)."
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Participante 9",
+    "questions": [
+      {
+        "category": "Tema 8",
+        "q": "Abril es uno de los meses más fuertes. ¿Qué modelos se presentan hasta el 20 de abril (con domiciliación el día 15), qué trámite en el Registro Mercantil vence el 30 de abril y qué campaña anual arranca el 1 de abril?",
+        "a": "• Hasta el 20 de abril (domiciliación el 15): Modelos trimestrales del 1T (303, 111, 115, 123, 130/131, 349) y primer pago a cuenta de Sociedades (Modelo 202-1P).\n• Hasta el 30 de abril: Legalización telemática de Libros Oficiales (Libro Diario, Inventarios y Cuentas Anuales) en el Registro Mercantil.\n• 1 de abril: Arranque de la Campaña de Renta (envío del boletín informativo y descarga de datos fiscales)."
+      },
+      {
+        "category": "Tema 10",
+        "q": "Si un cliente se pasó del día 15 y hay que pagar el impuesto con NRC, ¿le pedimos al cliente que lo saque él en su banco o lo gestionamos nosotros? ¿Y por qué debemos revisar días antes que el certificado digital del cliente siga vigente?",
+        "a": "Nunca le pedimos al cliente que saque el NRC para evitar errores; siempre lo gestiona la gestoría en la Sede de la AEAT usando el certificado digital (confirmando siempre antes los últimos 4 dígitos del IBAN). El certificado digital debe comprobarse días antes porque el cliente puede haberlo revocado o renovado sin avisarnos, y sin certificado válido no podemos acceder a la AEAT ni tramitar el pago."
+      },
+      {
+        "category": "Tema 11",
+        "q": "Un cliente nuevo te comenta muy tranquilo: «A mi casero le pago el alquiler en mano cada mes porque somos amigos y así no liamos al banco. Supongo que con eso no hace falta presentar nada, ¿no?». ¿Cómo le orientas con cercanía pero dejándole clara la obligación?",
+        "a": "Le explicas con empatía que, aunque haya confianza con el propietario, al ser un alquiler de un local afecto a la actividad sigue existiendo la obligación de practicar la retención del 19% e ingresarla cada trimestre en el Modelo 115 (y cuadrarla en enero con el Modelo 180). Además, le recomiendas pedir siempre factura mensual con desglose (base, IVA y retención) y pagar por transferencia para tener justificante ante Hacienda."
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Participante 10",
+    "questions": [
+      {
+        "category": "Tema 8",
+        "q": "Julio es el pico más fuerte del año. Indica exactamente qué vence en estas tres fechas: el 15/20 de julio, el 25 de julio (y su domiciliación) y el 30 de julio.",
+        "a": "• 15 de julio (domiciliación) / 20 de julio (vencimiento/NRC): Modelos trimestrales del 2T (303, 111, 115, 123, 130/131 y 349).\n• 25 de julio (domiciliación el 20 de julio): Modelo 200 (Impuesto sobre Sociedades).\n• 30 de julio: Depósito de Cuentas Anuales (CCAA) en el Registro Mercantil (paquete D2)."
+      },
+      {
+        "category": "Tema 10",
+        "q": "Es día 17 de abril y el cliente te llama agobiado diciendo: «No te preocupes, dame la carta de pago que voy yo mañana al banco a pagarlo y tú ya presentas el Modelo 303 el día 20». Como asesor en la gestoría, ¿qué error hay en lo que te propone el cliente, por qué no debes dejar que vaya él al banco y cómo resuelves el pago y la presentación paso a paso?",
+        "a": "• El error es que, entre el día 16 y el 20, el modelo no se presenta con una carta de pago suelta del cliente: se necesita un NRC (Número de Referencia Completo) de 22 caracteres obtenido antes de presentar.\n• Nunca se le pide al cliente que gestione el NRC por su cuenta en el banco para evitar errores de concepto, importe o NIF.\n• Cómo se resuelve: La propia gestoría genera el NRC en la Sede de la AEAT usando el certificado digital del cliente (confirmando antes los últimos 4 dígitos del IBAN de su cuenta activa), pega ese NRC en A3eco y realiza la presentación telemática desde allí para que quede registrada en estado EI y con su justificante descargado."
+      },
+      {
+        "category": "Tema 11",
+        "q": "Un cliente hace limpieza en su despacho y te manda una factura de compra de un ordenador de hace dos años que nunca te había entregado, preguntándote apurado: «¿La tiro a la basura o todavía la puedo meter para recuperar el IVA?». ¿Qué respuesta clara y tranquilizadora le das?",
+        "a": "Le tranquilizas explicándole que no hace falta tirarla ni tocar el Modelo 303 de hace dos años. La ley permite deducir el IVA soportado de las facturas de compra durante un plazo de 4 años, por lo que puedes contabilizarla e incluirla directamente en el próximo Modelo 303 sin ningún recargo."
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Participante 11",
+    "questions": [
+      {
+        "category": "Tema 8",
+        "q": "Además de los impuestos, ¿cuándo debemos enviar todos los meses el recordatorio pidiendo facturas y extractos a los clientes, qué día se hace el corte de extractos bancarios y qué día revisamos el vencimiento de los certificados digitales?",
+        "a": "• Días 1 al 3: Envío del recordatorio mensual solicitando facturas y extractos bancarios.\n• Corte de extractos bancarios: Día 10 en meses ordinarios\n• Día 15: Revisión de vencimientos de certificados digitales (alertas tempranas a 60 y 30 días antes de su caducidad)"
+      },
+      {
+        "category": "Tema 10",
+        "q": "Dentro de las 12 opciones de «Formalizar ingreso/devolución» del Modelo 303 en la AEAT, indica en qué situación exacta se usa cada una de estas tres: Opción 1 («A ingresar»), Opción 3 («Reconocimiento de deuda con solicitud de aplazamiento») y Opción 4 («Reconocimiento de deuda con solicitud de compensación»).",
+        "a": "• Opción 1 («A ingresar»): cuando el cliente paga el 100% en plazo, ya sea por domiciliación bancaria (hasta el día 15) o mediante código NRC (días 16 al 20).\n• Opción 3 («...con solicitud de aplazamiento»): cuando no puede asumir el pago de golpe y pide pagarlo a plazos (hasta 50.000 € sin aval).\n• Opción 4 («...con solicitud de compensación»): cuando el cliente tiene una devolución pendiente y ya reconocida a su favor por Hacienda (ej. Renta, Sociedades o IVA de otro periodo) y pide cruzarla con esta deuda."
+      },
+      {
+        "category": "Tema 11",
+        "q": "Es 19 de abril por la tarde y un cliente te escribe con prisa: «No me da tiempo a pasarte las ventas de marzo hoy. Presenta el Modelo 303 en cero para cumplir con el plazo y la semana que viene ya lo arreglamos». ¿Por qué frenas esta idea como asesor responsable y qué solución le planteas?",
+        "a": "Le explicas quee presentar un impuesto en cero a sabiendas de que sí hubo ventas no es una buena práctica: además de declarar datos falsos, obligaría a presentar después una autoliquidación rectificativa del 303 fuera de plazo Le pides que priorice enviarte hoy mismo las facturas emitidas (o el listado) para presentar el dato real dentro del plazo voluntario pagando con NRC."
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Participante 12",
+    "questions": [
+      {
+        "category": "Tema 8",
+        "q": "¿Para qué sirven en la práctica los certificados de estar al corriente de pagos tanto el de la AEAT como el de la Seguridad Social?",
+        "a": "Sirven para demostrar ante grandes empresas o Administraciones Públicas (como ayuntamientos) que no se tienen deudas con Hacienda ni con la Seguridad Social"
+      },
+      {
+        "category": "Tema 10",
+        "q": "Al revisar los borradores del Modelo 303 antes de presentarlos en A3eco, tienes dos empresas que no tienen que pagar dinero este trimestre: una tuvo más gastos que ingresos y le sale a compensar, y la otra no ha tenido ninguna factura ni de compra ni de venta en todo el trimestre. ¿Qué diferencia hay a la hora de formalizar y enviar cada uno en la AEAT?",
+        "a": "• Si sale a compensar: el saldo negativo se guarda para restarlo en los trimestres siguientes (y en el 4T se decide si se sigue compensando o se pide devolución). En el correo de confirmación al cliente se le indica expresamente el importe que queda a su favor para compensar.\n• Si no hubo ninguna operación: no basta con dejarlo en blanco ni dejar de presentarlo mientras la empresa esté de alta en el Modelo 036; hay que presentarlo marcando la casilla de «Sin actividad» (y en la plantilla del correo de confirmación al cliente se indica «Resultado cero»)."
+      },
+      {
+        "category": "Tema 11",
+        "q": "El cliente que te pregunta por qué tiene que presentar el Modelo 115 si el alquiler lo paga un local pequeño\nUn cliente abre su primera tienda pequeña y te dice: «El alquiler es solo de 400 € al mes, así que no creo que haga falta presentar el Modelo 115 porque es muy poco dinero, ¿verdad?». ¿Cómo le sacas del error con empatía?",
+        "a": "Le explicas con naturalidad que en el Modelo 115 no existe un importe mínimo exento por ser un local pequeño. Siempre que haya un alquiler de inmueble afecto a la actividad sujeto a retención, hay que aplicar el 19% fijo (en este caso, 76 € al mes / 228 € al trimestre), ingresarlo trimestralmente en el 115 y cuadrarlo en enero con el Modelo 180."
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Participante 13",
+    "questions": [
+      {
+        "category": "Tema 8",
+        "q": "Menciona lo tres requisitos simultáneos debe cumplir una compra para considerarse un bien de inversión",
+        "a": "1) Uso continuado (más de 1 año), 2) Uso empresarial o profesional y 3) Precio mínimo de 3.005,06 € sin IVA."
+      },
+      {
+        "category": "Tema 10",
+        "q": "Ya le diste a presentar un impuesto desde A3eco y tienes el justificante oficial en PDF. ¿Cuales son los tres pasos finales que tienes que hacer para dar el trámite por 100% cerrado en la gestoría?",
+        "a": "1. Renombrar y archivar el PDF en la carpeta del año del cliente usando la nomenclatura estandarizada: AAAA_NUM_TRIMESTRE_empresa.pdf (por ejemplo: 2026_303_3T_AP_FORO_Y_FORMACION.pdf).\n2. Actualizar Worki (en el centro de impuestos del cliente): adjuntar el PDF y marcar el modelo como presentado (o indicar «no presenta» en los que no apliquen, como un 349 sin operaciones).\n3. Enviar el correo de confirmación al cliente con el justificante oficial adjunto, recordando la fecha de cobro, los últimos 4 dígitos del IBAN y el aviso de saldo suficiente."
+      },
+      {
+        "category": "Tema 11",
+        "q": "Un cliente te llama nervioso porque el banco o un organismo le pide el justificante del Modelo 111 del año pasado y él ha borrado los correos antiguos. ¿Cómo le tranquilizas y qué demuestra eso sobre la importancia de tu trabajo en la gestoría?",
+        "a": "Le tranquilizas al instante diciéndole que en la gestoría guardamos todo archivado y ordenado en la carpeta de su empresa con la nomenclatura estándar (Año Modelo Periodo Empresa) y en Worki, por lo que puedes reenviarle el PDF oficial con su CSV de 16 caracteres en un minuto. Además, le recuerdas que también puede consultarlo siempre que lo necesite en la Sede Electrónica de la AEAT con su certificado digital."
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Participante 14",
+    "questions": [
+      {
+        "category": "Tema 8",
+        "q": "Además del alta inicial, ¿en qué tres situaciones habituales de una empresa ya creada debemos presentar un Modelo 036 de modificación o baja?",
+        "a": "Cuando hay cambios en los datos censales (domicilio, administradores, locales o actividad), cuando la empresa empieza a tener nuevas obligaciones fiscales (por ejemplo, empezar a retener en el 111 o 115) y en el momento de la baja o disolución."
+      },
+      {
+        "category": "Tema 10",
+        "q": "Cuando envías la plantilla oficial de borrador de impuestos a una empresa antes del día 15, menciona al menos 4 datos obligatorios que debe incluir ese correo.",
+        "a": "Debe incluir: 1) Asunto estandarizado («Borrador de impuestos del [trimestre] - [Empresa]»), 2) Importes preliminares de cada modelo (303, 111, 115, 123), 3) El último número de factura emitida del trimestre, 4) Fecha límite para dar su conformidad y autorizar la domiciliación, y 5) La opción de aplazar el 303 pidiendo el número de cuotas (máx. 12 meses para sociedades) y el día de cobro preferido (5 o 20)."
+      },
+      {
+        "category": "Tema 11",
+        "q": "El día 14, tras recibir el borrador del Modelo 303, un cliente te escribe: «Oye, me sale mucho a pagar este trimestre. ¿Qué tal si quitamos la última factura que emití el día 30 y la metemos en el próximo trimestre para ir más desahogado?». ¿Cómo le respondes con cercanía pero con firmeza legal, y qué alternativa real le ofreces?",
+        "a": "Le explicas que no se puede mover una factura de venta de un trimestre a otro a conveniencia: el IVA se devenga en la fecha de la operación/emisión, y omitirla a propósito perjudica a Hacienda y obligaría luego a presentar una autoliquidación rectificativa con recargo del art. 27 LGT (o incluso sanción si lo detecta la AEAT). Para ayudarle con su tesorería, le propones mantener el dato real y solicitar un aplazamiento del Modelo 303 (hasta 50.000 € sin aval), fraccionando el pago en cuotas cómodas el día 5 o 20 de cada mes."
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Participante 15",
+    "questions": [
+      {
+        "category": "Tema 8",
+        "q": "Además de los cierres de enero, abril y julio, ¿qué modelos se presentan en octubre (y hasta qué día) y qué pago a cuenta de Sociedades vence en diciembre?",
+        "a": "En octubre (del 1 al 20, domiciliación hasta el día 15) se presentan los modelos trimestrales del 3T (303, 111, 115, 123, 130/131, 349) y el segundo pago fraccionado de Sociedades (Modelo 202-2P). En diciembre (del 1 al 20, domiciliación hasta el día 15) vence el tercer y último pago fraccionado de Sociedades (Modelo 202-3P), que tampoco se puede aplazar."
+      },
+      {
+        "category": "Tema 10",
+        "q": "Un cliente nos confirmó por correo que domiciliáramos su Modelo 303 el día 14, así que quedó domiciliado correctamente. El día 18 te llama preocupado porque cree que no le va a llegar el dinero al banco para el cargo del día 20. ¿Qué riesgo corre si el banco devuelve la domiciliación y qué aviso preventivo debemos darle siempre?",
+        "a": "Si el banco devuelve la domiciliación el día 20, el impuesto queda como deuda impagada en periodo ejecutivo y se disparan los recargos, además de perder la ventaja de haber presentado en plazo. Por eso siempre avisamos al cliente con antelación de la fecha exacta de cargo (día 20) y los últimos 4 dígitos del IBAN para que asegure saldo suficiente antes del vencimiento."
+      },
+      {
+        "category": "Tema 11",
+        "q": "Un cliente te manda el día 13 la factura de un proveedor por la compra de un ordenador para la empresa (1.000 € + 210 € de IVA) y te escribe: «Te la paso para que la metas en el 303, pero como tenía prisa no le di el NIF de la sociedad y la puso solo a mi nombre y apellido». ¿Cómo le orientas con cercanía para que no pierda ese IVA?",
+        "a": "Le explicas con amabilidad que, para poder deducir ese IVA en el Modelo 303 de la sociedad, la factura debe ser una factura completa con los datos fiscales (nombre y NIF) de la empresa, no a título personal. Como solución proactiva, le indicas que pida al proveedor una factura rectificativa o canje corrigiendo el destinatario; si se la envía antes del cierre la metes ya en este trimestre, y si tarda un poco más, no pasa nada porque tiene hasta 4 años para deducirla en un 303 posterior sin recargo alguno."
+      }
+    ]
+  }
+];
+
+    class BalanceApp {
+      constructor() {
+        this.participants = [];
+        this.progress = {}; // id -> { status: 'ok' | 'warning', note: string }
+        this.pin = '1997';
+        this.selectedParticipantId = null;
+        this.adminSelectedId = 1;
+        this.hasCelebrated = false;
+
+        // Timer
+        this.defaultTime = 120;
+        this.timeLeft = 120;
+        this.timerInterval = null;
+        this.isTimerRunning = false;
+
+        this.init();
+      }
+
+      init() {
+        const savedPin = localStorage.getItem('soex_aeat_pin_v1');
+        if (savedPin) this.pin = savedPin;
+
+        const savedData = localStorage.getItem('soex_aeat_participants_v2');
+        if (savedData) {
+          try {
+            this.participants = JSON.parse(savedData);
+          } catch (e) {
+            this.participants = JSON.parse(JSON.stringify(FACTORY_PARTICIPANTS));
+          }
+        } else {
+          this.participants = JSON.parse(JSON.stringify(FACTORY_PARTICIPANTS));
+          this.saveParticipants();
+        }
+
+        const savedProg = localStorage.getItem('soex_aeat_progress_v2');
+        if (savedProg) {
+          try {
+            this.progress = JSON.parse(savedProg);
+          } catch (e) {
+            this.progress = {};
+          }
+        }
+
+        // Mantener tarjeta cerrada al iniciar hasta que el usuario haga clic en un número
+        this.selectedParticipantId = null;
+
+        this.renderOrbitNodes();
+        this.renderActiveCard();
+        this.updateBalancePhysics(false);
+      }
+
+      saveParticipants() {
+        localStorage.setItem('soex_aeat_participants_v2', JSON.stringify(this.participants));
+      }
+
+      saveProgress() {
+        localStorage.setItem('soex_aeat_progress_v2', JSON.stringify(this.progress));
+      }
+
+      showToast(msg) {
+        const toast = document.getElementById('toastNotification');
+        document.getElementById('toastMessage').textContent = msg;
+        toast.classList.remove('translate-y-20', 'opacity-0');
+        setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 2600);
+      }
+
+      // ==================== PROGRESO DEL DESAFÍO FISCAL E INDICADORES ====================
+      updateBalancePhysics(triggerConfettiOnComplete = true) {
+        const totalParticipants = this.participants.length;
+        let totalQuestions = 0;
+        let totalOkQuestions = 0;
+        let totalWarnQuestions = 0;
+
+        let okParticipantsCount = 0;
+        let warnParticipantsCount = 0;
+        let checkedParticipantsCount = 0;
+
+        const weightBlocks = []; // Lista ordenada de bloques individuales ('ok' verde o 'warning' amarillo)
+
+        this.participants.forEach(p => {
+          const qLen = p.questions.length;
+          totalQuestions += qLen;
+
+          const prog = this.progress[p.id];
+          if (prog) {
+            if (prog.status) checkedParticipantsCount++;
+            if (prog.status === 'ok') okParticipantsCount++;
+            else if (prog.status === 'warning') warnParticipantsCount++;
+
+            const qSt = prog.qStatus || {};
+            p.questions.forEach((_, qIdx) => {
+              if (qSt[qIdx] === 'ok') {
+                totalOkQuestions++;
+                weightBlocks.push('ok');
+              } else if (qSt[qIdx] === 'warning') {
+                totalWarnQuestions++;
+                weightBlocks.push('warning');
+              }
+            });
+          }
+        });
+
+        // Cada pregunta evaluada (verde OK o amarilla con incidencia) aporta peso hacia el 100% del cuadre final
+        const totalEvaluatedQuestions = totalOkQuestions + totalWarnQuestions;
+        const ratio = totalQuestions > 0 ? Math.min(totalEvaluatedQuestions / totalQuestions, 1) : 0;
+        const percent = Math.round(ratio * 100);
+
+        document.getElementById('kpiPercentText').textContent = `${percent}%`;
+        document.getElementById('kpiOkCount').textContent = totalOkQuestions;
+        document.getElementById('kpiWarnCount').textContent = totalWarnQuestions;
+        const auditedOrCheckedCount = Object.keys(this.progress).filter(id => this.participants.some(p => p.id == id) && this.progress[id] && (this.progress[id].status || this.progress[id].audited || Object.keys(this.progress[id].qStatus || {}).length > 0)).length;
+        document.getElementById('headerCompletedBadge').textContent = `${auditedOrCheckedCount} / ${totalParticipants}`;
+        const califEl = document.getElementById('headerCalifCount');
+        if (califEl) califEl.textContent = auditedOrCheckedCount;
+        document.getElementById('balanceProgressBar').style.width = `${percent}%`;
+
+        // Ángulo de inclinación: -12° al inicio (0%) hasta 0° al evaluar todas las preguntas (incluso si hay amarillas)
+        const initialAngle = -12;
+        const currentAngle = totalQuestions > 0 ? +(initialAngle * (1 - ratio)).toFixed(1) : 0;
+
+        const miniCounter = document.getElementById('aeatMiniCounter');
+        const miniBar = document.getElementById('aeatMiniBar');
+        if (miniCounter) miniCounter.textContent = `${totalEvaluatedQuestions} / ${totalQuestions}`;
+        if (miniBar) miniBar.style.width = `${percent}%`;
+
+        const angleBadge = document.getElementById('tiltAngleBadge');
+        const celebrationBanner = document.getElementById('celebrationBanner');
+
+        if (totalQuestions > 0 && totalEvaluatedQuestions === totalQuestions) {
+          angleBadge.textContent = totalWarnQuestions > 0
+            ? `✓ ¡Desafío Fiscal Completado al 100%! (${totalOkQuestions} OK • ${totalWarnQuestions} ⚠)`
+            : "✓ ¡Desafío Fiscal Completado al 100%!";
+          angleBadge.className = "inline-block font-sans text-xs sm:text-sm font-black px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 shadow-xs";
+          celebrationBanner.classList.remove('hidden');
+
+          if (triggerConfettiOnComplete && !this.hasCelebrated) {
+            this.hasCelebrated = true;
+            this.fireCelebration();
+          }
+        } else {
+          this.hasCelebrated = false;
+          celebrationBanner.classList.add('hidden');
+          if (totalEvaluatedQuestions === 0) {
+            angleBadge.textContent = `Pendiente: 0 / ${totalQuestions} preguntas`;
+            angleBadge.className = "inline-block font-mono text-xs font-black px-4 py-1.5 rounded-full bg-white text-[#0F2942] border border-slate-200 shadow-xs";
+          } else {
+            angleBadge.textContent = `En curso: ${totalEvaluatedQuestions}/${totalQuestions} evaluadas (${totalOkQuestions}✓${totalWarnQuestions > 0 ? ` • ${totalWarnQuestions} ⚠` : ''})`;
+            angleBadge.className = "inline-block font-mono text-xs font-black px-4 py-1.5 rounded-full bg-blue-50 text-[#0055FF] border border-blue-200 shadow-xs";
+          }
+        }
+      }
+
+      renderScaleWeights(weightBlocks) {
+        const leftContainer = document.getElementById('leftWeightsContainer');
+        const rightContainer = document.getElementById('rightWeightsContainer');
+        leftContainer.innerHTML = '';
+        rightContainer.innerHTML = '';
+
+        // Pesas base oficiales (Proceso A3 en #0055FF + Criterio Contable en #FF5500)
+        const baseLeft = `
+          <rect x="96" y="226" width="62" height="32" rx="5" fill="#0055FF" stroke="#0F172A" stroke-width="2"/>
+          <text x="127" y="240" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.5" font-weight="800" fill="#FFFFFF">PROCESO</text>
+          <text x="127" y="250" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="900" fill="#FFFFFF">A3</text>
+          
+          <rect x="162" y="226" width="62" height="32" rx="5" fill="#FF5500" stroke="#0F172A" stroke-width="2"/>
+          <text x="193" y="240" text-anchor="middle" font-family="Inter, sans-serif" font-size="7" font-weight="800" fill="#FFFFFF">CRITERIO</text>
+          <text x="193" y="250" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.5" font-weight="900" fill="#FFFFFF">CONTABLE</text>
+        `;
+        const baseRight = `
+          <rect x="476" y="226" width="62" height="32" rx="5" fill="#0055FF" stroke="#0F172A" stroke-width="2"/>
+          <text x="507" y="240" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.5" font-weight="800" fill="#FFFFFF">PROCESO</text>
+          <text x="507" y="250" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="900" fill="#FFFFFF">A3</text>
+          
+          <rect x="542" y="226" width="62" height="32" rx="5" fill="#FF5500" stroke="#0F172A" stroke-width="2"/>
+          <text x="573" y="240" text-anchor="middle" font-family="Inter, sans-serif" font-size="7" font-weight="800" fill="#FFFFFF">CRITERIO</text>
+          <text x="573" y="250" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.5" font-weight="900" fill="#FFFFFF">CONTABLE</text>
+        `;
+
+        leftContainer.insertAdjacentHTML('beforeend', baseLeft);
+        rightContainer.insertAdjacentHTML('beforeend', baseRight);
+
+        // Apilar un bloque verde (#10B981) o amarillo (#FBBF24) por cada pregunta evaluada
+        const cols = 10;
+        const w = 11.5;
+        const h = 7.5;
+        const gapX = 1.5;
+        const gapY = 1.5;
+
+        weightBlocks.forEach((st, idx) => {
+          const col = idx % cols;
+          const row = Math.floor(idx / cols);
+          if (row >= 8) return;
+
+          const totalW = cols * w + (cols - 1) * gapX;
+          const startXL = 160 - totalW / 2;
+          const xL = startXL + col * (w + gapX);
+          const yL = 222 - (row + 1) * (h + gapY);
+
+          const startXR = 540 - totalW / 2;
+          const xR = startXR + col * (w + gapX);
+
+          const color = st === 'ok' ? '#4EC28E' : '#FBBF24';
+
+          leftContainer.insertAdjacentHTML('beforeend', `<rect x="${xL.toFixed(1)}" y="${yL.toFixed(1)}" width="${w}" height="${h}" rx="2" fill="${color}" stroke="#0F2942" stroke-width="0.9" class="weight-block"/>`);
+          rightContainer.insertAdjacentHTML('beforeend', `<rect x="${xR.toFixed(1)}" y="${yL.toFixed(1)}" width="${w}" height="${h}" rx="2" fill="${color}" stroke="#0F2942" stroke-width="0.9" class="weight-block"/>`);
+        });
+      }
+
+      fireCelebration() {
+        playTone(660, 'sine', 0.15);
+        setTimeout(() => playTone(880, 'sine', 0.3), 150);
+        if (typeof confetti === 'function') {
+          confetti({
+            particleCount: 110,
+            spread: 80,
+            origin: { y: 0.6 },
+            colors: ['#0055FF', '#FF5500', '#4EC28E', '#FBBF24']
+          });
+        }
+      }
+
+      // ==================== RENDER DE CÍRCULOS EN ÓRBITA ALREDEDOR DEL LOGO AEAT ====================
+      renderOrbitNodes() {
+        const container = document.getElementById('orbitNodesContainer');
+        container.innerHTML = '';
+
+        const total = this.participants.length;
+        if (total === 0) return;
+
+        // Distribución orbital elíptica alrededor del logo AEAT (desde arriba izquierda, rodeando los lados y base)
+        // Empezamos cerca de las 11 en punto (-105°) y damos la vuelta completa en sentido antihorario o horario
+        const startAngleDeg = -112;
+        const sweepDeg = 325;
+
+        this.participants.forEach((p, idx) => {
+          const prog = this.progress[p.id];
+          const isSelected = p.id === this.selectedParticipantId;
+
+          // Ángulo en radianes
+          const step = total > 1 ? sweepDeg / (total - 1) : 0;
+          const angleDeg = startAngleDeg - idx * step;
+          const rad = (angleDeg * Math.PI) / 180;
+
+          // Radio amplio en porcentaje respecto al contenedor cuadrado (centro en 50%, 50%)
+          const rx = 45.5;
+          const ry = 44.5;
+          const leftPct = 50 + rx * Math.cos(rad);
+          const topPct = 50 + ry * Math.sin(rad);
+
+          // Colores según estado:
+          // - Si está chequeado OK -> Verde esmeralda (#4EC28E) con check
+          // - Si tiene Incidencia -> Amarillo (#FDD835)
+          // - Si está pendiente -> Alterna Azul (#0055FF) y Coral/Naranja (#FF5500) como en la imagen 1
+          let bgClass = idx < Math.ceil(total / 2)
+            ? 'bg-[#0055FF] text-white border-white'
+            : 'bg-[#FF5500] text-white border-white';
+          let badgeIcon = '';
+
+          if (prog) {
+            if (prog.status === 'ok') {
+              bgClass = 'bg-[#4EC28E] text-white border-white';
+              badgeIcon = `<span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-700 text-white text-[9px] font-black flex items-center justify-center border border-white shadow-2xs">✓</span>`;
+            } else if (prog.status === 'warning') {
+              bgClass = 'bg-[#FDD835] text-slate-900 border-white';
+              badgeIcon = `<span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-amber-600 text-white text-[9px] font-black flex items-center justify-center border border-white shadow-2xs">${prog.audited ? '✓' : '!'}</span>`;
+            } else if (prog.audited) {
+              bgClass = 'bg-slate-700 text-white border-white';
+              badgeIcon = `<span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-slate-900 text-white text-[9px] font-black flex items-center justify-center border border-white shadow-2xs">✓</span>`;
+            }
+          }
+
+          if (isSelected && !prog) {
+            bgClass = 'bg-[#0055FF] text-white border-white';
+          }
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.title = `${p.name} (Clic para ver sus preguntas)`;
+          btn.style.left = `${leftPct.toFixed(2)}%`;
+          btn.style.top = `${topPct.toFixed(2)}%`;
+          btn.style.transform = 'translate(-50%, -50%)';
+          btn.className = `node-circle absolute w-10 h-10 sm:w-11 sm:h-11 rounded-full border-2 font-sans font-black text-sm sm:text-base flex items-center justify-center shadow-md cursor-pointer ${bgClass} ${isSelected ? 'node-selected' : ''}`;
+          btn.onclick = () => this.selectParticipant(p.id);
+
+          btn.innerHTML = `
+            <span>${idx + 1}</span>
+            ${badgeIcon}
+          `;
+
+          container.appendChild(btn);
+        });
+      }
+
+      selectParticipant(participantId) {
+        this.selectedParticipantId = participantId;
+        this.renderOrbitNodes();
+        this.renderActiveCard();
+        this.resetTimer();
+        playTone(540, 'sine', 0.08);
+      }
+
+      // ==================== OCULTAR FICHA ACTIVA ====================
+      hideActiveCard() {
+        this.pauseTimer();
+        this.selectedParticipantId = null;
+        this.renderOrbitNodes();
+        this.renderActiveCard();
+      }
+
+      // ==================== RENDER DE LA FICHA LATERAL DERECHA (ESTILO IMAGEN 2) ====================
+      renderActiveCard() {
+        const placeholder = document.getElementById('emptyCardPlaceholder');
+        const activeCard = document.getElementById('activeParticipantCard');
+
+        if (!this.selectedParticipantId) {
+          placeholder.classList.remove('hidden');
+          activeCard.classList.add('hidden');
+          return;
+        }
+
+        const idx = this.participants.findIndex(p => p.id === this.selectedParticipantId);
+        const participant = this.participants[idx];
+        if (!participant) {
+          placeholder.classList.remove('hidden');
+          activeCard.classList.add('hidden');
+          return;
+        }
+
+        placeholder.classList.add('hidden');
+        activeCard.classList.remove('hidden');
+
+        document.getElementById('cardParticipantBadge').textContent = idx + 1;
+        document.getElementById('cardParticipantTitle').textContent = `${participant.name.toUpperCase()} - Preguntas`;
+
+        const prog = this.progress[participant.id] || { status: null, note: '', qStatus: {} };
+        const qStatus = prog.qStatus || {};
+        const statusBadge = document.getElementById('cardStatusBadge');
+        const clearBtn = document.getElementById('clearStampBtn');
+        const noteInput = document.getElementById('cardIncidentNote');
+
+        const totalQ = participant.questions.length;
+        const okQCount = Object.values(qStatus).filter(v => v === 'ok').length;
+        const warnQCount = Object.values(qStatus).filter(v => v === 'warning').length;
+        const evaluatedQCount = okQCount + warnQCount;
+
+        if (prog.status || prog.audited || evaluatedQCount > 0) {
+          clearBtn.classList.remove('hidden');
+        } else {
+          clearBtn.classList.add('hidden');
+        }
+        noteInput.value = prog.note || '';
+
+        if (prog.audited) {
+          const tag = '✓ Revisado';
+          statusBadge.textContent = `${tag} (${okQCount}✓ / ${warnQCount}✕)`;
+          statusBadge.className = 'font-extrabold px-2 py-0.5 rounded bg-slate-800 text-white uppercase';
+        } else if (prog.status === 'ok') {
+          statusBadge.textContent = `✓ Chequeado OK (${okQCount}/${totalQ})`;
+          statusBadge.className = 'font-extrabold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 uppercase';
+        } else if (prog.status === 'warning') {
+          statusBadge.textContent = `⚠ Con Incidencia (${okQCount}✓ / ${warnQCount}✕)`;
+          statusBadge.className = 'font-extrabold px-2 py-0.5 rounded bg-amber-100 text-amber-900 uppercase';
+        } else if (evaluatedQCount > 0) {
+          statusBadge.textContent = `En curso: ${evaluatedQCount}/${totalQ} (${okQCount}✓ ${warnQCount}✕)`;
+          statusBadge.className = 'font-extrabold px-2 py-0.5 rounded bg-blue-100 text-[#0055FF] uppercase';
+        } else {
+          statusBadge.textContent = 'Pendiente';
+          statusBadge.className = 'font-extrabold px-2 py-0.5 rounded bg-slate-200 text-slate-700 uppercase';
+        }
+
+        const qContainer = document.getElementById('cardQuestionsContainer');
+        qContainer.innerHTML = '';
+
+        participant.questions.forEach((item, qIdx) => {
+          const catLow = item.category.toLowerCase();
+          const catColor = catLow.includes('8') ? 'text-[#0055FF]' : (catLow.includes('10') ? 'text-[#FF5500]' : 'text-slate-700');
+          const qState = qStatus[qIdx] || null;
+
+          let boxHighlight = 'border-slate-100';
+          if (qState === 'ok') boxHighlight = 'border-emerald-200 bg-emerald-50/35 rounded-xl px-3 py-2.5';
+          else if (qState === 'warning') boxHighlight = 'border-amber-300 bg-amber-50/45 rounded-xl px-3 py-2.5';
+          else boxHighlight = 'pb-3.5 border-b border-slate-100 last:border-b-0 last:pb-0';
+
+          const okBtnClass = qState === 'ok'
+            ? 'bg-emerald-600 text-white border-emerald-600 shadow-2xs'
+            : 'bg-white hover:bg-emerald-50 text-slate-500 hover:text-emerald-700 border-slate-200';
+
+          const warnBtnClass = qState === 'warning'
+            ? 'bg-amber-400 text-slate-950 border-amber-500 shadow-2xs'
+            : 'bg-white hover:bg-amber-50 text-slate-500 hover:text-amber-700 border-slate-200';
+
+          const qDiv = document.createElement('div');
+          qDiv.className = `transition-all space-y-2 ${boxHighlight}`;
+          qDiv.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <p class="text-xs sm:text-[13px] text-slate-800 leading-relaxed font-medium">
+                <strong class="font-black text-slate-900">${qIdx + 1})</strong>
+                <strong class="font-black uppercase ${catColor}">${item.category}:</strong>
+                <span class="whitespace-pre-line">${item.q}</span>
+              </p>
+              <div class="shrink-0 flex items-center gap-1">
+                <button type="button" onclick="app.setQuestionStatus(${qIdx}, 'ok')" title="Marcar pregunta como Correcta" class="w-7 h-7 rounded-md border font-black text-xs flex items-center justify-center transition-all cursor-pointer ${okBtnClass}">
+                  ✓
+                </button>
+                <button type="button" onclick="app.setQuestionStatus(${qIdx}, 'warning')" title="Marcar pregunta con Incidencia / Incorrecta" class="w-7 h-7 rounded-md border font-black text-xs flex items-center justify-center transition-all cursor-pointer ${warnBtnClass}">
+                  ✕
+                </button>
+                <button type="button" onclick="app.toggleSingleAnswer(${qIdx})" id="ansBtn_${qIdx}" title="Ver / Ocultar respuesta" class="w-7 h-7 text-[11px] font-bold text-slate-500 hover:text-[#0055FF] bg-slate-100 hover:bg-blue-50 rounded-md flex items-center justify-center transition-all cursor-pointer">
+                  👁
+                </button>
+              </div>
+            </div>
+            <div id="ansBox_${qIdx}" class="hidden p-3 rounded-xl bg-emerald-50/90 border border-emerald-200 text-xs text-emerald-950 font-semibold leading-relaxed">
+              <span class="text-[10px] font-black text-emerald-700 uppercase block mb-0.5">Respuesta Homologada:</span>
+              <div class="whitespace-pre-line">${item.a}</div>
+            </div>
+          `;
+          qContainer.appendChild(qDiv);
+        });
+      }
+
+      toggleSingleAnswer(qIdx) {
+        const box = document.getElementById(`ansBox_${qIdx}`);
+        const btn = document.getElementById(`ansBtn_${qIdx}`);
+        if (box.classList.contains('hidden')) {
+          box.classList.remove('hidden');
+          btn.textContent = '🙈';
+          btn.classList.add('bg-blue-50', 'text-[#0055FF]');
+          playTone(620, 'sine', 0.1);
+        } else {
+          box.classList.add('hidden');
+          btn.textContent = '👁';
+          btn.classList.remove('bg-blue-50', 'text-[#0055FF]');
+        }
+      }
+
+      revealAllCardAnswers() {
+        const participant = this.participants.find(p => p.id === this.selectedParticipantId);
+        if (!participant) return;
+        participant.questions.forEach((_, qIdx) => {
+          const box = document.getElementById(`ansBox_${qIdx}`);
+          const btn = document.getElementById(`ansBtn_${qIdx}`);
+          if (box) box.classList.remove('hidden');
+          if (btn) btn.textContent = '🙈';
+        });
+        playTone(680, 'sine', 0.15);
+      }
+
+      setQuestionStatus(qIdx, qState) {
+        const pId = this.selectedParticipantId;
+        const participant = this.participants.find(p => p.id === pId);
+        if (!participant) return;
+
+        // Preservar respuestas que el docente tenga desplegadas actualmente
+        const openAnswers = [];
+        participant.questions.forEach((_, idx) => {
+          const box = document.getElementById(`ansBox_${idx}`);
+          if (box && !box.classList.contains('hidden')) openAnswers.push(idx);
+        });
+
+        const note = document.getElementById('cardIncidentNote').value.trim();
+        if (!this.progress[pId]) {
+          this.progress[pId] = { status: null, note: note, qStatus: {} };
+        }
+        if (!this.progress[pId].qStatus) {
+          this.progress[pId].qStatus = {};
+        }
+        this.progress[pId].note = note;
+
+        // Toggle si se vuelve a pulsar el mismo botón
+        if (this.progress[pId].qStatus[qIdx] === qState) {
+          delete this.progress[pId].qStatus[qIdx];
+        } else {
+          this.progress[pId].qStatus[qIdx] = qState;
+          playTone(qState === 'ok' ? 720 : 440, 'sine', 0.1);
+        }
+
+        const totalQ = participant.questions.length;
+        const vals = Object.values(this.progress[pId].qStatus);
+        const okCount = vals.filter(v => v === 'ok').length;
+        const warnCount = vals.filter(v => v === 'warning').length;
+
+        // Recalcular estado global de la ficha automáticamente según las preguntas marcadas
+        if (vals.length === 0 && !this.progress[pId].audited && !note) {
+          delete this.progress[pId];
+        } else if (okCount === totalQ) {
+          this.progress[pId].status = 'ok';
+        } else if (warnCount > 0) {
+          this.progress[pId].status = 'warning';
+        } else {
+          this.progress[pId].status = null;
+        }
+
+        this.saveProgress();
+        this.renderOrbitNodes();
+        this.renderActiveCard();
+        this.updateBalancePhysics(true);
+
+        // Restaurar respuestas que estaban abiertas
+        openAnswers.forEach(idx => {
+          const box = document.getElementById(`ansBox_${idx}`);
+          const btn = document.getElementById(`ansBtn_${idx}`);
+          if (box) box.classList.remove('hidden');
+          if (btn) {
+            btn.textContent = '🙈';
+            btn.classList.add('bg-blue-50', 'text-[#0055FF]');
+          }
+        });
+      }
+
+      closeTurnAsReviewed() {
+        const pId = this.selectedParticipantId;
+        const note = document.getElementById('cardIncidentNote').value.trim();
+
+        if (!this.progress[pId]) {
+          this.progress[pId] = { status: null, note: note, qStatus: {} };
+        }
+        // Conservamos intacto `qStatus` y `status` para que no se alteren las respuestas ya evaluadas
+        this.progress[pId].note = note;
+        this.progress[pId].audited = true;
+
+        this.saveProgress();
+        this.renderOrbitNodes();
+        this.renderActiveCard();
+        this.updateBalancePhysics(false);
+
+        playTone(640, 'sine', 0.14);
+        this.showToast(note ? "✓ Ficha marcada como REVISADO con nota guardada" : "✓ Ficha marcada como REVISADO");
+
+        // Ocultar la ficha tras cerrar el turno
+        setTimeout(() => {
+          this.hideActiveCard();
+        }, 350);
+      }
+
+      clearParticipantStatus() {
+        delete this.progress[this.selectedParticipantId];
+        this.saveProgress();
+        this.renderOrbitNodes();
+        this.renderActiveCard();
+        this.updateBalancePhysics(false);
+        this.showToast("Sello retirado — Ficha devuelta a Pendiente");
+      }
+
+      // ==================== CRONÓMETRO ====================
+      startTimer() {
+        if (this.isTimerRunning) return;
+        this.isTimerRunning = true;
+        document.getElementById('cardPlayBtn').classList.add('hidden');
+        document.getElementById('cardPauseBtn').classList.remove('hidden');
+        this.timerInterval = setInterval(() => {
+          this.timeLeft--;
+          if (this.timeLeft <= 0) {
+            this.timeLeft = 0;
+            this.pauseTimer();
+            playTone(320, 'sawtooth', 0.4);
+          }
+          this.updateTimerUI();
+        }, 1000);
+      }
+
+      pauseTimer() {
+        this.isTimerRunning = false;
+        clearInterval(this.timerInterval);
+        document.getElementById('cardPlayBtn').classList.remove('hidden');
+        document.getElementById('cardPauseBtn').classList.add('hidden');
+      }
+
+      resetTimer() {
+        this.pauseTimer();
+        this.timeLeft = this.defaultTime;
+        this.updateTimerUI();
+      }
+
+      updateTimerUI() {
+        const m = Math.floor(this.timeLeft / 60);
+        const s = this.timeLeft % 60;
+        const el = document.getElementById('cardTimerDisplay');
+        el.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        el.className = this.timeLeft <= 15
+          ? "font-mono font-black text-rose-600 animate-pulse"
+          : "font-mono font-black text-slate-800";
+      }
+
+      // ==================== REINICIAR DESAFÍO FISCAL ====================
+      openRestoreModal() {
+        document.getElementById('restoreModal').classList.remove('hidden');
+      }
+
+      closeRestoreModal() {
+        document.getElementById('restoreModal').classList.add('hidden');
+      }
+
+      executeRestoreBalance() {
+        this.progress = {};
+        this.hasCelebrated = false;
+        this.selectedParticipantId = null;
+        this.saveProgress();
+        this.closeRestoreModal();
+        this.renderOrbitNodes();
+        this.renderActiveCard();
+        this.updateBalancePhysics(false);
+        playTone(440, 'triangle', 0.2);
+        this.showToast("🔄 Desafío Fiscal reiniciado a 0% — Listo para nueva sesión");
+      }
+
+      // ==================== REPORTE CONTROL CIERRE ====================
+      openReportModal() {
+        const tbody = document.getElementById('reportTableBody');
+        tbody.innerHTML = '';
+
+        this.participants.forEach((p, idx) => {
+          const prog = this.progress[p.id];
+          const qStatus = (prog && prog.qStatus) ? prog.qStatus : {};
+          let badge = `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-500 font-bold text-[10px] uppercase">Pendiente</span>`;
+          if (prog && prog.audited) {
+            const label = '✓ Revisado';
+            const colorCls = prog.status === 'ok' ? 'bg-emerald-100 text-emerald-800' : (prog.status === 'warning' ? 'bg-amber-100 text-amber-900' : 'bg-slate-800 text-white');
+            badge = `<span class="px-2 py-0.5 rounded ${colorCls} font-black text-[10px] uppercase">${label}</span>`;
+          } else if (prog && prog.status) {
+            badge = prog.status === 'ok'
+              ? `<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-black text-[10px] uppercase">✓ OK</span>`
+              : `<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-black text-[10px] uppercase">📌 Amarillo</span>`;
+          } else if (Object.keys(qStatus).length > 0) {
+            badge = `<span class="px-2 py-0.5 rounded bg-blue-100 text-[#0055FF] font-black text-[10px] uppercase">En curso</span>`;
+          }
+
+          const qPills = p.questions.map((_, qIdx) => {
+            const st = qStatus[qIdx];
+            if (st === 'ok') return `<span class="inline-block px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-800 font-mono font-bold text-[10px]">P${qIdx + 1}:✓</span>`;
+            if (st === 'warning') return `<span class="inline-block px-1.5 py-0.2 rounded bg-amber-100 text-amber-900 font-mono font-bold text-[10px]">P${qIdx + 1}:✕</span>`;
+            return `<span class="inline-block px-1.5 py-0.2 rounded bg-slate-100 text-slate-400 font-mono text-[10px]">P${qIdx + 1}:-</span>`;
+          }).join(' ');
+
+          const tr = document.createElement('tr');
+          tr.className = "hover:bg-slate-50";
+          tr.innerHTML = `
+            <td class="p-3 font-mono font-bold text-slate-700">#${String(idx + 1).padStart(2, '0')}</td>
+            <td class="p-3">
+              <div class="font-bold text-slate-900">${p.name}</div>
+              <div class="mt-1 flex flex-wrap gap-1">${qPills}</div>
+            </td>
+            <td class="p-3 text-center">${badge}</td>
+            <td class="p-3 text-slate-600">${prog && prog.note ? prog.note : '<span class="text-slate-400 italic">Sin observaciones</span>'}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        document.getElementById('reportModal').classList.remove('hidden');
+      }
+
+      closeReportModal() {
+        document.getElementById('reportModal').classList.add('hidden');
+      }
+
+      // ==================== PANEL PRIVADO DOCENTE (PIN & CRUD) ====================
+      openPinModal() {
+        document.getElementById('pinInput').value = '';
+        document.getElementById('pinErrorMsg').classList.add('hidden');
+        document.getElementById('pinModal').classList.remove('hidden');
+        setTimeout(() => document.getElementById('pinInput').focus(), 50);
+      }
+
+      closePinModal() {
+        document.getElementById('pinModal').classList.add('hidden');
+      }
+
+      verifyPin() {
+        const val = document.getElementById('pinInput').value.trim();
+        if (val === this.pin) {
+          this.closePinModal();
+          this.openTeacherAdminModal();
+        } else {
+          document.getElementById('pinErrorMsg').classList.remove('hidden');
+          playTone(250, 'sawtooth', 0.25);
+        }
+      }
+
+      changeTeacherPin() {
+        const newPin = prompt("Introduce el nuevo PIN para el Panel Docente:", this.pin);
+        if (newPin && newPin.trim().length >= 3) {
+          this.pin = newPin.trim();
+          localStorage.setItem('soex_aeat_pin_v1', this.pin);
+          this.showToast("🔑 PIN actualizado correctamente");
+        }
+      }
+
+      openTeacherAdminModal() {
+        if (this.participants.length > 0 && !this.participants.some(p => p.id === this.adminSelectedId)) {
+          this.adminSelectedId = this.participants[0].id;
+        }
+        this.renderAdminPanel();
+        document.getElementById('teacherAdminModal').classList.remove('hidden');
+      }
+
+      closeTeacherAdminModal() {
+        document.getElementById('teacherAdminModal').classList.add('hidden');
+        this.renderOrbitNodes();
+        this.renderActiveCard();
+        this.updateBalancePhysics(false);
+      }
+
+      renderAdminPanel() {
+        document.getElementById('adminTotalParticipants').textContent = this.participants.length;
+        const list = document.getElementById('adminParticipantsList');
+        list.innerHTML = '';
+
+        this.participants.forEach((p, idx) => {
+          const isSelected = p.id === this.adminSelectedId;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `w-full text-left px-3 py-2 rounded-lg text-xs font-bold flex items-center justify-between transition-all ${
+            isSelected
+              ? 'bg-brand-blue text-white shadow-xs'
+              : 'bg-white hover:bg-blue-50 text-slate-700 border border-slate-200'
+          }`;
+          btn.onclick = () => {
+            this.adminSelectedId = p.id;
+            this.renderAdminPanel();
+          };
+          btn.innerHTML = `
+            <span class="truncate">#${String(idx + 1).padStart(2, '0')} • ${p.name}</span>
+            <span class="text-[10px] font-mono opacity-80">${p.questions.length}P</span>
+          `;
+          list.appendChild(btn);
+        });
+
+        const selected = this.participants.find(p => p.id === this.adminSelectedId);
+        const editorList = document.getElementById('adminQuestionsEditorList');
+        editorList.innerHTML = '';
+
+        if (!selected) {
+          document.getElementById('adminEditParticipantName').value = '';
+          editorList.innerHTML = '<p class="text-xs text-slate-400 text-center py-8">Selecciona o agrega un participante.</p>';
+          return;
+        }
+
+        document.getElementById('adminEditParticipantName').value = selected.name;
+
+        selected.questions.forEach((qItem, qIdx) => {
+          const block = document.createElement('div');
+          block.className = "p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5";
+          block.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-xs font-black text-slate-800">P${qIdx + 1}</span>
+                <select data-q-idx="${qIdx}" data-field="category" onchange="app.updateQuestionField(${qIdx}, 'category', this.value)" class="admin-q-field bg-white border border-slate-300 rounded-md px-2 py-0.5 text-[11px] font-bold text-slate-700">
+                  <option value="Tema 8" ${qItem.category === 'Tema 8' ? 'selected' : ''}>Tema 8</option>
+                  <option value="Tema 10" ${qItem.category === 'Tema 10' ? 'selected' : ''}>Tema 10</option>
+                  <option value="Tema 11" ${qItem.category === 'Tema 11' ? 'selected' : ''}>Tema 11</option>
+                </select>
+              </div>
+              <button type="button" onclick="app.deleteQuestion(${qIdx})" class="text-[11px] font-bold text-rose-600 hover:underline">Eliminar</button>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-400 uppercase mb-0.5">Enunciado de la Pregunta:</label>
+              <textarea rows="2" data-q-idx="${qIdx}" data-field="q" onchange="app.updateQuestionField(${qIdx}, 'q', this.value)" class="admin-q-field w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-800">${qItem.q}</textarea>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-emerald-700 uppercase mb-0.5">Respuesta Homologada:</label>
+              <textarea rows="2" data-q-idx="${qIdx}" data-field="a" onchange="app.updateQuestionField(${qIdx}, 'a', this.value)" class="admin-q-field w-full bg-white border border-emerald-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-700">${qItem.a}</textarea>
+            </div>
+          `;
+          editorList.appendChild(block);
+        });
+      }
+
+      addParticipant() {
+        const nextNum = this.participants.length + 1;
+        const newId = this.participants.length > 0 ? Math.max(...this.participants.map(p => p.id)) + 1 : 1;
+        const newPart = {
+          id: newId,
+          name: `Participante ${nextNum}`,
+          questions: [
+            { category: "Tema 8", q: "Nueva pregunta de Tema 8...", a: "Respuesta homologada." },
+            { category: "Tema 10", q: "Nueva pregunta de Tema 10...", a: "Respuesta homologada." },
+            { category: "Tema 11", q: "Nueva pregunta de Tema 11...", a: "Respuesta homologada." }
+          ]
+        };
+        this.participants.push(newPart);
+        this.adminSelectedId = newId;
+        this.saveParticipants();
+        this.renderAdminPanel();
+        this.renderOrbitNodes();
+        this.updateBalancePhysics(false);
+        this.showToast(`+ Participante ${nextNum} agregado`);
+      }
+
+      deleteSelectedParticipant() {
+        if (this.participants.length <= 1) {
+          alert("Debe existir al menos 1 participante.");
+          return;
+        }
+        if (confirm("¿Eliminar esta ficha? La órbita y el progreso se recalcularán automáticamente.")) {
+          delete this.progress[this.adminSelectedId];
+          this.participants = this.participants.filter(p => p.id !== this.adminSelectedId);
+          this.adminSelectedId = this.participants[0].id;
+          if (this.selectedParticipantId === this.adminSelectedId || !this.participants.some(p => p.id === this.selectedParticipantId)) {
+            this.selectedParticipantId = this.participants[0].id;
+          }
+          this.saveParticipants();
+          this.saveProgress();
+          this.renderAdminPanel();
+          this.renderOrbitNodes();
+          this.renderActiveCard();
+          this.updateBalancePhysics(false);
+          this.showToast("Ficha eliminada");
+        }
+      }
+
+      updateParticipantName(newName) {
+        const p = this.participants.find(x => x.id === this.adminSelectedId);
+        if (p && newName.trim()) {
+          p.name = newName.trim();
+          this.saveParticipants();
+          this.renderAdminPanel();
+        }
+      }
+
+      addQuestionToSelected() {
+        const p = this.participants.find(x => x.id === this.adminSelectedId);
+        if (!p) return;
+        p.questions.push({
+          category: "Criterio Contable",
+          q: "Escribe el enunciado de la nueva pregunta...",
+          a: "Escribe la respuesta esperada..."
+        });
+        this.saveParticipants();
+        this.renderAdminPanel();
+        this.showToast("Pregunta añadida");
+      }
+
+      deleteQuestion(qIdx) {
+        const p = this.participants.find(x => x.id === this.adminSelectedId);
+        if (!p || p.questions.length <= 1) {
+          alert("Cada participante debe tener al menos 1 pregunta.");
+          return;
+        }
+        p.questions.splice(qIdx, 1);
+        this.saveParticipants();
+        this.renderAdminPanel();
+      }
+
+      updateQuestionField(qIdx, field, value) {
+        const p = this.participants.find(x => x.id === this.adminSelectedId);
+        if (!p || !p.questions[qIdx]) return;
+        p.questions[qIdx][field] = value;
+        this.saveParticipants();
+      }
+
+      saveAdminChanges() {
+        const p = this.participants.find(x => x.id === this.adminSelectedId);
+        if (p) {
+          const nameInput = document.getElementById('adminEditParticipantName');
+          if (nameInput && nameInput.value.trim()) {
+            p.name = nameInput.value.trim();
+          }
+          document.querySelectorAll('#adminQuestionsEditorList .admin-q-field').forEach(el => {
+            const idx = parseInt(el.getAttribute('data-q-idx'));
+            const field = el.getAttribute('data-field');
+            if (!isNaN(idx) && field && p.questions[idx]) {
+              p.questions[idx][field] = el.value;
+            }
+          });
+        }
+        this.saveParticipants();
+        this.renderAdminPanel();
+        this.renderOrbitNodes();
+        this.renderActiveCard();
+        this.updateBalancePhysics(false);
+        playTone(720, 'sine', 0.14);
+        this.showToast("✓ Cambios guardados y actualizados en el tablero");
+      }
+
+      exportBankJSON() {
+        const blob = new Blob([JSON.stringify(this.participants, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Banco_AEAT_Temas_8_10_11_SOEX_${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        this.showToast("Respaldo JSON descargado");
+      }
+
+      importBankJSON(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            const parsed = JSON.parse(e.target.result);
+            if (Array.isArray(parsed) && parsed.length > 0 && parsed[0].questions) {
+              this.participants = parsed;
+              this.adminSelectedId = parsed[0].id;
+              this.selectedParticipantId = parsed[0].id;
+              this.progress = {};
+              this.saveParticipants();
+              this.saveProgress();
+              this.renderAdminPanel();
+              this.renderOrbitNodes();
+              this.renderActiveCard();
+              this.updateBalancePhysics(false);
+              this.showToast("✓ Banco JSON importado con éxito");
+            } else {
+              alert("Formato de archivo JSON inválido.");
+            }
+          } catch (err) {
+            alert("Error al leer el archivo JSON.");
+          }
+        };
+        reader.readAsText(file);
+        event.target.value = '';
+      }
+
+      restoreFactoryDefaults() {
+        if (confirm("¿Restaurar el banco original de fábrica con los 15 participantes y las 45 preguntas?")) {
+          this.participants = JSON.parse(JSON.stringify(FACTORY_PARTICIPANTS));
+          this.progress = {};
+          this.adminSelectedId = 1;
+          this.selectedParticipantId = null;
+          this.saveParticipants();
+          this.saveProgress();
+          this.renderAdminPanel();
+          this.renderOrbitNodes();
+          this.renderActiveCard();
+          this.updateBalancePhysics(false);
+          this.showToast("🔄 Banco original de 45 preguntas restaurado");
+        }
+      }
+    }
+
+    let app;
+    window.addEventListener('DOMContentLoaded', () => {
+      app = new BalanceApp();
+    });
+  </script>
+</body>
+</html>
