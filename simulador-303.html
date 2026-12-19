@@ -925,6 +925,134 @@
 .gm-vis-d{flex:1;min-height:0;overflow:auto;padding:6px 0 24px}
 .gm-vis-d .pv-page{margin:0 auto 16px}
 .gm-novp{margin:120px auto 0;display:flex;flex-direction:column;align-items:center;gap:18px;color:#e8eaed;font-size:16px}
+/* ---- Caso 2: presentación con reconocimiento de deuda y solicitud de aplazamiento (Sede) ---- */
+.z-btn.foco{border:2px solid #222;padding:0 6px}
+.z-btn.gris{color:#8a8a8a}
+.z-avs .wh,.z-dfm .wh{height:22px;background:#c6d5b6;font-size:12px}
+.z-avs .cu{margin:6px;padding:4px 8px 8px;border:1px solid #c9c9c9;background:#fff}
+.z-avs .t{color:#2457a6;font:bold 12px Arial,sans-serif}
+.z-avs .x{margin:6px 0 0 20px;font:bold 12px/16px Arial,sans-serif;color:#222}
+.z-avs .bts{display:flex;justify-content:center;gap:8px;margin-top:6px;padding-left:120px}
+.z-dfm .cu{margin:4px;padding:6px 8px 10px;border:1px solid #c9c9c9;background:#fff}
+.z-dfm .c1{text-align:center;color:#2457a6;font:bold 11.5px/16px Arial,sans-serif;margin-bottom:22px}
+.z-dfm .nm{color:#1f5fae;font:bold 11.5px Arial,sans-serif;margin:0 0 18px 4px}
+.z-dfm .bar{display:flex;align-items:center;gap:10px;margin:8px -8px 12px;padding:7px 50px;background:#eceeef}
+.z-dfm .bar .z-btn:nth-child(2){margin-left:auto}
+.z-chk2{display:flex;align-items:center;gap:4px;font-size:12px;color:#222;cursor:default}
+.z-chk2 i{position:relative;width:12px;height:12px;border:1px solid #555;background:#fff;flex:none}
+.z-chk2 i.on::after{content:"✓";position:absolute;left:1px;top:-3px;font:bold 11px Arial,sans-serif;color:#111}
+.z-dfm .t2{color:#1f5fae;font:bold 11.5px Arial,sans-serif;margin:0 0 2px 4px}
+.z-dfm .dat{height:30px;padding:2px 4px;border:1px solid #aaa;overflow-x:auto;overflow-y:hidden;white-space:pre;font:10px Consolas,"Lucida Console",monospace;color:#222}
+.z-dfm .t3{margin:8px 0 4px 4px;font:bold 11.5px Arial,sans-serif;color:#222}
+.z-dfm .lg{margin:0 4px;font:9.5px/12px Arial,sans-serif;color:#333}
+.pr-lk{color:#1a4f9b;font-weight:bold;text-decoration:underline;cursor:pointer}
+.pr-lk.n{font-weight:normal;color:#1a6dbb}
+.pr-lk:hover{color:#0b3d82}
+.pr{padding:0 0 26px;font:11.5px Arial,Helvetica,sans-serif;color:#222}
+.pr-tit{padding:8px 4px 4px;color:#2457a6;font:bold 11.5px Arial,sans-serif}
+.pr-bar{display:flex;align-items:center;height:30px;padding:0 4px;background:#ededed;border:1px solid #d5d5d5}
+.pr-ok{margin:14px 0 16px;text-align:center;color:#1f5fae;font:bold 11.5px Arial,sans-serif}
+.pr-av{margin:0 18px 14px;padding:4px 10px 8px;border:1px solid #6b94cf;border-radius:3px;background:#eef3fb}
+.pr-av .h{font:bold 11px Arial,sans-serif;color:#222;margin-bottom:4px}
+.pr-av ul{margin:0;padding-left:16px;list-style:disc;line-height:16px}
+.pr-av .r{color:#d10000}
+.pr p{margin:0 6px 12px;line-height:16px}
+.cv{display:flex;flex-direction:column;margin:16px 18px 0;background:#525659;box-shadow:0 0 0 1px #3a3d40}
+.cv.full{position:absolute;inset:0;margin:0}
+.cv-bar{flex:0 0 52px;display:flex;align-items:center;gap:6px;padding:0 10px 0 14px;background:#323639;color:#f1f1f1;font:13px "Segoe UI",Arial,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.4);z-index:1}
+.cv-t{min-width:0;max-width:330px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-left:10px;font-weight:600}
+.cv-mid{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px}
+.cv-bar{position:relative}
+.cv-n{min-width:22px;height:24px;padding:0 6px;display:inline-flex;align-items:center;justify-content:center;background:#191b1c;color:#f1f1f1}
+.cv-n.w{min-width:50px}
+.cv-sep{width:1px;height:20px;margin:0 6px;background:#5f6368}
+.cv-ib{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:#f1f1f1;font:20px Arial,sans-serif}
+.cv-ib:hover{background:#4a4e51}
+.cv-der{margin-left:auto;display:flex;align-items:center;gap:6px}
+.cv-doc{flex:1;min-height:0;overflow:auto;padding:16px 0 6px}
+.dl{padding:0 10px 26px;font:11px Arial,Helvetica,sans-serif;color:#222}
+.dl-t{margin:12px 6px 16px;font:bold 12px Arial,sans-serif;color:#333}
+.dl-menu{display:flex;align-items:center;gap:14px;height:22px;margin:0 0 12px;padding:0 8px;border-top:1px solid #b5b5b5;border-bottom:2px solid #9a9a9a;background:linear-gradient(#f4f4f4,#dcdcdc);font-size:10.5px;color:#333}
+.dl-menu span{cursor:pointer}
+.dl-menu span:hover{text-decoration:underline}
+.dl-av{margin:0 0 12px;padding:8px 14px 4px;border:1px solid #6b94cf;border-radius:3px;background:#e7edf4}
+.dl-av .h{margin-bottom:10px;font:bold 11.5px Arial,sans-serif;color:#333}
+.dl-av p{margin:0 0 9px 8px;line-height:14px}
+.ar-av{width:54%}
+.dl-h{margin:10px 0 4px;font:bold 10.5px Arial,sans-serif;color:#333}
+.dl-b{padding:6px 8px;border:1px solid #e1e1e1;border-radius:2px;background:#fff;line-height:22px}
+.dl-b .k{color:#1f4f9a;font-weight:bold}
+.dl-b .v{white-space:pre-wrap}
+.ap-fila{display:flex;align-items:center}
+.ap-ops{display:flex;flex-direction:column;gap:2px;line-height:14px;padding-top:8px}
+.ap-op{display:flex;align-items:center;gap:4px;cursor:default;align-self:flex-start}
+.ap-op i.rd{width:11px;height:11px;border:1px solid #767676;border-radius:50%;background:#fff;flex:none;position:relative}
+.ap-op i.rd.on{border-color:#1a73e8}
+.ap-op i.rd.on::after{content:"";position:absolute;left:2px;top:2px;width:5px;height:5px;border-radius:50%;background:#1a73e8}
+.ap-op i.ck{position:relative;width:11px;height:11px;border:1px solid #767676;border-radius:2px;background:#fff;flex:none}
+.ap-op i.ck.on{background:#1a73e8;border-color:#1a73e8}
+.ap-op i.ck.on::after{content:"";position:absolute;left:3px;top:0;width:3px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ap-chk{margin:10px 0 2px 2px}
+.ap-cc{display:grid;grid-template-columns:repeat(6,1fr);margin-top:2px}
+.ap-col{display:flex;flex-direction:column;line-height:15px}
+.ap-in{height:21px;padding:0 3px;border:1px solid #767676;border-radius:2px;background:#fff;font:11px Arial,sans-serif;color:#111;outline:none}
+.ap-in:focus{border-color:#1a73e8;box-shadow:0 0 0 1px #1a73e8}
+.ap-in.ro,.ap-in:disabled{background:#f0f0f0;color:#6f6f6f;border-color:#b5b5b5}
+.ap-nota{margin:8px 0 2px;font-size:10.5px;line-height:14px;color:#333}
+.ap-f{display:flex;flex-direction:column;align-items:flex-start;line-height:16px;margin:2px 0 6px}
+.ap-mot{display:block;width:396px;height:220px;padding:3px 5px;border:1px solid #767676;font:11px Arial,sans-serif;resize:none;outline:none;text-transform:uppercase}
+.ap-mot:focus{border-color:#1a73e8;box-shadow:0 0 0 1px #1a73e8}
+.ap-err{margin:12px 0 0;padding:8px 12px;border:1px solid #e3a7a7;background:#fff1f1;color:#a40000;line-height:16px}
+.ap-err ul{margin:4px 0 0;padding-left:18px;list-style:disc}
+.ap-btn{display:inline-flex;align-items:center;height:26px;margin:16px 0 0 6px;padding:0 12px;border:1px solid #8a8a8a;border-radius:3px;background:linear-gradient(#fafafa,#e4e4e4);color:#1a4f9b;font:11px Arial,sans-serif;cursor:default}
+.ap-btn:hover{background:linear-gradient(#fff,#ececec)}
+.ar-tb{width:100%;border-collapse:collapse;font-size:10.5px}
+.ar-tb th{padding:3px 4px;background:#1f5fa9;color:#fff;font-weight:bold;text-decoration:underline;border:1px solid #fff}
+.ar-tb td{padding:2px 6px;text-align:center;border:1px solid #e2e2e2}
+.ar-tb td.n{text-align:right}
+.pop-mask{position:absolute;inset:0;z-index:40;background:rgba(0,0,0,.04)}
+.pop{position:absolute;left:132px;top:6px;z-index:41;width:980px;display:flex;flex-direction:column;background:#fff;border:1px solid #9aa0a6;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.pop-tb{flex:0 0 30px;display:flex;align-items:center;gap:8px;padding-left:10px;background:#dfe3ea;font:12px "Segoe UI",Arial,sans-serif;color:#202124}
+.pop-tb .tt{flex:1}
+.pop-tb .wbtn{height:30px}
+.pop-url{flex:0 0 32px;display:flex;align-items:center;gap:10px;padding:0 12px;background:#fff;border-bottom:1px solid #e3e6ea;font:13px "Segoe UI",Arial,sans-serif;color:#202124}
+.pop-url .u{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pop-b{padding:14px 14px 18px;font:11px Arial,Helvetica,sans-serif;color:#222}
+.df-box{padding:10px 0 14px;border:1px solid #6b94cf;background:#e3e9f1;text-align:center;font:bold 11.5px/26px Arial,sans-serif;color:#222}
+.df-h{margin:12px 0 4px;font:bold 11px Arial,sans-serif}
+.df-l{margin:0 0 10px 4px}
+.df-l .k{color:#1f4f9a;font-weight:bold}
+.df-bar{display:flex;justify-content:center;align-items:center;gap:8px;padding:8px 0;background:#ececec}
+.df-c{display:flex;align-items:center;gap:3px;font:bold 11px Arial,sans-serif;cursor:default}
+.df-c i.ck{position:relative;width:11px;height:11px;border:1px solid #767676;background:#fff}
+.df-c i.ck.on::after{content:"✓";position:absolute;left:1px;top:-3px;font:bold 11px Arial,sans-serif;color:#111}
+.df-btn{display:inline-flex;align-items:center;height:24px;padding:0 10px;border:1px solid #9a9a9a;border-radius:2px;background:#f8f8f8;color:#222;font:11px Arial,sans-serif;cursor:default}
+.df-btn.az{border-color:#1f5fa9;color:#1f4f9a}
+.df-btn.gris{color:#8a8a8a}
+.df-btn:hover{background:#eef3fb}
+.df-datos{margin:8px 0 0;padding:6px 8px;border:1px solid #b9c3cd;background:#fafafa;font:10.5px Consolas,"Lucida Console",monospace;word-break:break-all}
+.df-pd{margin-top:8px;padding:0 4px;line-height:13.5px}
+/* Justificante de la solicitud de aplazamiento */
+.dap{font:12px/16px Arial,Helvetica,sans-serif;color:#111}
+.dap-h{display:flex;align-items:center;justify-content:space-between;padding:6px 0 8px;border-bottom:1px solid #444}
+.dap-h .lg{display:flex;align-items:flex-end;gap:8px}
+.dap-h .ph{width:44px;height:38px}
+.dap-h .n{font:21px Georgia,"Times New Roman",serif;color:#333;line-height:22px}
+.dap-h .d{font:bold 9px Arial,sans-serif;color:#555;text-decoration:underline}
+.dap-h .pg{font-size:12px}
+.dap-pie{margin-top:8px;padding-top:5px;border-top:1px solid #ccc;font-size:9px;color:#555}
+.dap-t{margin:30px 0 28px}
+.dap-t span{padding:2px 2px;background:#d9d9d9;font-size:15px;letter-spacing:.2px}
+.dap-ol{margin:0;padding:8px 0 4px 44px;border-top:1px solid #333;border-bottom:1px solid #333;list-style:decimal;text-align:justify}
+.dap-ol li{margin-bottom:5px;padding-left:4px}
+.dap-s{margin:16px 0 0;padding-bottom:3px;border-bottom:1px solid #333}
+.dap-l{padding:3px 0;border-bottom:1px solid #333}
+.dap-d{border-bottom:1px solid #333;text-align:justify}
+.dap-d div{margin:4px 0}
+.dap-r{margin:22px 0 10px}
+.dap-tb{width:100%;border-collapse:collapse;font-size:11.5px}
+.dap-tb th{padding:3px 4px;border:1.5px solid #111;text-align:left;vertical-align:top}
+.dap-tb td{padding:4px;border:1.5px solid #111}
 </style>
 </head>
 <body class="h-screen overflow-hidden bg-slate-900 antialiased">
@@ -952,7 +1080,7 @@
    conecta con la Agencia Tributaria ni con a3.
    Índice:
      1. Utilidades
-     2. Configuración y datos ficticios
+     2. Casos (1: pago con NRC · 2: aplazamiento), configuración y datos ficticios
      3. Motor del Modelo 303 (casillas 2026) y fichero DECLARA.DAT
      4. Estado compartido (memoria + localStorage)
      5. Pasos del manual y progreso
@@ -963,6 +1091,8 @@
     10. Presentación directa a Agencia Tributaria
     11. Archivos: explorador, certificado, Abrir / Guardar como
     12. Navegador y Sede electrónica (Pre303, formulario 303, pago NRC)
+   12b. Correo del despacho (webmail simulado)
+   12c. Caso 2: reconocimiento de deuda y solicitud de aplazamiento
     13. Visor de PDF y documentos
     14. Marco del simulador: barra superior, guía y avisos
     15. Eventos y arranque
@@ -1014,40 +1144,84 @@ function limpiaRuta(t) {
   return s;
 }
 
-/* ==== 2. CONFIGURACIÓN Y DATOS FICTICIOS ================================ */
-// Edita aquí el escenario. Nada de esto corresponde a personas o empresas reales.
-const CONFIG = {
-  fecha: { anio: 2026, mes: 10, dia: 16, hora: 9, min: 30 },   // día de trabajo: dentro del plazo del 3T (1-20 de octubre)
+/* ==== 2. CASOS, CONFIGURACIÓN Y DATOS FICTICIOS ========================= */
+// Edita aquí los escenarios. El simulador tiene dos casos independientes con el mismo recorrido
+// en a3 y en la Sede; lo que cambia es la forma de pago:
+//   · Caso 1 · Pago con NRC: el cliente paga; el NRC se obtiene en la Sede y se presenta desde a3.
+//   · Caso 2 · Aplazamiento: el cliente no puede pagar; se presenta en la Sede con reconocimiento de
+//     deuda y se solicita el aplazamiento («Tramitar deuda» › «Aplazar»).
+// Cada caso guarda su progreso por separado. Se elige al entrar, desde la barra superior o con
+// ?caso=1 / ?caso=2 en la dirección de la página.
+const CLAVE_CASO = 'sim303.caso';
+const CASO_URL = (() => { try { const v = new URLSearchParams(location.search).get('caso'); return v === '1' || v === '2' ? +v : null; } catch (_) { return null; } })();
+const CASO_ELEGIDO = CASO_URL || (() => { try { const v = localStorage.getItem(CLAVE_CASO); return v === '1' || v === '2' ? +v : null; } catch (_) { return null; } })();
+const CASO = CASO_ELEGIDO || 1;
+const C2 = CASO === 2;
+
+/** Lo propio de cada caso (el resto de la configuración es común). */
+const CASOS = {
+  1: {
+    nombre: 'Pago con NRC',
+    resumen: 'El cliente paga el IVA: se obtiene el NRC con cargo en su cuenta desde la Sede y la declaración se presenta desde a3.',
+    fecha: { anio: 2026, mes: 10, dia: 16, hora: 9, min: 30 },   // día de trabajo: dentro del plazo del 3T (1-20 de octubre)
+    empresaObjetivo: '04127',
+    nombreCliente: 'DISTRIBUCIONES ALAMO DEMO SL',             // como lo muestran la Sede y el presentador
+    archivoCliente: 'Distribuciones Alamo Demo SL',            // como figura en los nombres de fichero del despacho
+    claveEmpresa: 'ALAMO',                                      // palabra que identifica al cliente en asuntos y adjuntos
+    iban: 'ES4599990001400012345678', ibanMascara: 'ES45 **** 5678',   // IBAN con dígitos de control válidos; entidad 9999: no existe
+  },
+  2: {
+    nombre: 'Aplazamiento',
+    resumen: 'El cliente no puede pagar el IVA de una vez: se presenta en la Sede con reconocimiento de deuda y se solicita el aplazamiento.',
+    fecha: { anio: 2026, mes: 10, dia: 14, hora: 9, min: 30 },   // antes del 15/10, como pide la plantilla para los aplazamientos
+    empresaObjetivo: '05317',
+    nombreCliente: 'SOLUCIONES LOGISTICAS DEL LEVANTE SL',
+    archivoCliente: 'Soluciones Logisticas del Levante SL',
+    claveEmpresa: 'LEVANTE',
+    // Ficha del cliente facilitada para el caso 2
+    iban: 'ES1200815125500001215430', ibanMascara: 'ES12 **** 5430',
+    ficha: { telefono: '679 558 964', periodicidad: 'Mensual', factor: '1', formaPago: 'Domiciliación', concepto: 'Asesoramiento Mensual', pais: 'España' },
+    // Datos añadidos para la prueba (figuran en las notas del caso 2)
+    domicilio: 'CL LOGISTICA DEMO 8  46000  VALENCIA  (VALENCIA)',
+    delegacion: '46',
+    // Lo que el cliente pide al contestar al borrador. No aparece en la guía: el alumno lo lee en el correo.
+    aplazamiento: { cuotas: 6, dia: 20, primerPlazo: { anio: 2026, mes: 11, dia: 20 } },
+  },
+};
+const CONFIG = Object.assign({
   ejercicio: 2026,
   periodo: '3T',
-  empresaObjetivo: '04127',
   ultimaEmpresa: '03915',            // la que a3eco abre por defecto (última usada)
   usuario: 'Supervisor',
   emailUsuario: 'supervisor@despacho-demo.simulador',
   codigoSoporte: '000000',
   personaContacto: { nombre: 'MARTA SOLIS PRIETO', telefono: '910000000' },   // ficticia
-  a3asesor: { edicion: 'a3ASESOR Profesional', version: 'Versión 2.4.1 01/04/2026', actualizado: 'Actualizado a 16/10/2026 08:57' },
   presDirectaVersion: 'Versión: 3.29.2 (01/04/2026)',
-  iban: 'ES4599990001400012345678', ibanMascara: 'ES45 **** 5678',      // IBAN con dígitos de control válidos; entidad 9999: no existe
   bancos: ['BANCO DEMO DEL NORTE, S.A.', 'CAJA RURAL DEMO, S.C.C.', 'BANCO EJEMPLO DIGITAL, S.A.'],
   dominioSede: 'sede.aeat.simulador',      // dominio simulado: nunca el real
   dominioWww1: 'www1.aeat.simulador',
   carpetaA3: 'F:\\AEAT\\A3ECO',
-  carpetaCliente: 'L:\\DISTRIBUCIONES ALAMO DEMO SL',
-};
-const RUTA_CERT = unir(CONFIG.carpetaCliente, 'Certificado digital', 'Certificado DISTRIBUCIONES ALAMO DEMO SL.pfx');
+}, CASOS[CASO]);
+const fechaDMY = f => `${pad2(f.dia)}/${pad2(f.mes)}/${f.anio}`;
+CONFIG.carpetaCliente = 'L:\\' + CONFIG.nombreCliente;
+CONFIG.a3asesor = { edicion: 'a3ASESOR Profesional', version: 'Versión 2.4.1 01/04/2026', actualizado: `Actualizado a ${fechaDMY(CONFIG.fecha)} 08:57` };
+const RUTA_CERT = unir(CONFIG.carpetaCliente, 'Certificado digital', `Certificado ${CONFIG.nombreCliente}.pfx`);
 const RUTA_IMPUESTOS = unir(CONFIG.carpetaCliente, String(CONFIG.ejercicio), CONFIG.ejercicio + '_Impuestos');
 const RUTA_DAT_DIR = unir(CONFIG.carpetaA3, `${CONFIG.ejercicio}-${CONFIG.periodo}`, `303-${CONFIG.empresaObjetivo}`);
 const RUTA_DAT = unir(RUTA_DAT_DIR, 'DECLARA.DAT');
-const NOMBRE_JUST = `${CONFIG.ejercicio}_303_${CONFIG.periodo}_Distribuciones Alamo Demo SL`;
+const NOMBRE_JUST = `${CONFIG.ejercicio}_303_${CONFIG.periodo}_${CONFIG.archivoCliente}`;
+const NOMBRE_APLAZ = `${CONFIG.ejercicio}_303_${CONFIG.periodo}_Aplazamiento_${CONFIG.archivoCliente}`;   // justificante de la solicitud (caso 2)
+const CARPETA_TXT = `Archivo_STG (L:) › ${CONFIG.nombreCliente}`;
 const USR = 'C:\\Usuarios\\Usuario';
 const DESCARGAS = unir(USR, 'Descargas');
 
-/** Lista del diálogo «Empresas»: código, nombre, tipo, responsable. */
+/** Lista del diálogo «Empresas»: código, nombre, tipo, responsable. Las dos empresas de los casos están en ambos. */
 const EMPRESAS = [
   ['03915', 'REFORMAS LUCERO DEMO SL', 'Imp. Sociedades', 'SUP'],
   ['04127', 'DISTRIBUCIONES ALAMO DEMO, S.L.', 'Imp. Sociedades', 'SUP'],
   ['04172', 'DISTRIBUCIONES ALAMO NORTE DEMO, S.L.', 'Imp. Sociedades', '018'],
+  ['05317', 'SOLUCIONES LOGISTICAS DEL LEVANTE SL', 'Imp. Sociedades', 'SUP'],
+  ['05371', 'LOGISTICA LEVANTINA DEMO, S.L.', 'Imp. Sociedades', '058'],
   ['02218', 'ADRIAN BELTRAN OSORIO', 'Persona Física', '002'],
   ['05532', 'AGUSTIN FERRER LLORENTE', 'Persona Física', '058'],
   ['01290', 'ALBA CANO RIVAS', 'Persona Física', '002'],
@@ -1078,18 +1252,18 @@ const EMPRESAS = [
  .sort((a, b) => cmp(a.nombre, b.nombre));
 
 /**
- * Fichas con datos en a3eco (solo estas tres se pueden abrir en Mantenimiento de Datos).
+ * Fichas con datos en a3eco (solo estas se pueden abrir en Mantenimiento de Datos).
  * Importes en céntimos. Estados como en las capturas: EI, ED, SD, NP, OK.
  * calc:'libros' → el importe sale del motor del 303 con las facturas del trimestre.
  */
 const FICHAS = {
-  '04127': {
+  '04127': {   // cliente del caso 1
     cod: '04127', nombre: 'DISTRIBUCIONES ALAMO DEMO, S.L.', nif: 'B00412734', regimen: 'Impuesto Sociedades',
     atajos: ['303', '347', '390', '036'], irpf: ['110', '115', '123', '130', '131'],
     modelos: { '303': { '1T': { imp: 118452, est: 'EI' }, '2T': { imp: 132607, est: 'EI' }, '3T': { calc: 'libros', est: 'ED' }, '4T': { est: 'SD' } } },
     otros: { leg: 'SD', '347': 'ED', '390': 'ED' },
   },
-  '04172': {   // empresa «señuelo» con nombre parecido: obliga a comprobar código y NIF
+  '04172': {   // empresa «señuelo» del caso 1 con nombre parecido: obliga a comprobar código y NIF
     cod: '04172', nombre: 'DISTRIBUCIONES ALAMO NORTE DEMO, S.L.', nif: 'B00417295', regimen: 'Impuesto Sociedades',
     atajos: ['303', '347', '390', '036'], irpf: ['110', '115', '123', '130', '131'],
     modelos: { '303': { '1T': { imp: 204510, est: 'EI' }, '2T': { imp: 187795, est: 'EI' }, '3T': { imp: 190233, est: 'ED' }, '4T': { est: 'SD' } } },
@@ -1105,11 +1279,27 @@ const FICHAS = {
     },
     otros: { leg: 'SD', '190': 'ED', '193': 'ED', '347': 'ED', '390': 'ED' },
   },
+  '05317': {   // cliente del caso 2: además del 303, liquida el 111 (trabajadores) y el 115 (alquiler de la nave)
+    cod: '05317', nombre: 'SOLUCIONES LOGISTICAS DEL LEVANTE SL', nif: 'B19403260', regimen: 'Impuesto Sociedades',
+    atajos: ['111', '115', '190', '303', '347', '390', '036'], irpf: ['111', '115', '123', '130', '131'],
+    modelos: {
+      '111': { '1T': { imp: 179820, est: 'EI', sub: 'OK' }, '2T': { imp: 181455, est: 'EI', sub: 'OK' }, '3T': { imp: 184236, est: 'ED' }, '4T': { est: 'SD' } },
+      '115': { '1T': { imp: 91200, est: 'EI' }, '2T': { imp: 91200, est: 'EI' }, '3T': { imp: 91200, est: 'ED' }, '4T': { est: 'SD' } },
+      '303': { '1T': { imp: 241870, est: 'EI' }, '2T': { imp: 287415, est: 'EI' }, '3T': { calc: 'libros', est: 'ED' }, '4T': { est: 'SD' } },
+    },
+    otros: { leg: 'SD', '190': 'ED', '347': 'ED', '390': 'ED' },
+  },
+  '05371': {   // empresa «señuelo» del caso 2 con nombre parecido
+    cod: '05371', nombre: 'LOGISTICA LEVANTINA DEMO, S.L.', nif: 'B00537126', regimen: 'Impuesto Sociedades',
+    atajos: ['303', '347', '390', '036'], irpf: ['110', '115', '123', '130', '131'],
+    modelos: { '303': { '1T': { imp: 98450, est: 'EI' }, '2T': { imp: 112730, est: 'EI' }, '3T': { imp: 105980, est: 'ED' }, '4T': { est: 'SD' } } },
+    otros: { leg: 'SD', '347': 'ED', '390': 'ED' },
+  },
 };
 const OBJ = FICHAS[CONFIG.empresaObjetivo];
-const NOMBRE_SIN_PUNTOS = 'DISTRIBUCIONES ALAMO DEMO SL';   // como lo muestra la Sede / el presentador
+const NOMBRE_SIN_PUNTOS = CONFIG.nombreCliente;   // como lo muestra la Sede / el presentador
 
-/** Libros registro ficticios (3T 2026) de la empresa del ejercicio. Base imponible en euros, tipo en %. */
+/** Libros registro ficticios (3T 2026) de las empresas de los casos. Base imponible en euros, tipo en %. */
 const LIBROS = {
   '04127': {
     '3T': {
@@ -1142,32 +1332,92 @@ const LIBROS = {
       ],
     },
   },
+  '05317': {
+    '3T': {
+      emitidas: [
+        { num: 'LV-2026/0412', fecha: '02/07/2026', nombre: 'DISTRIBUCIONES MEDITERRANEO DEMO SL', base: '6.450,00', tipo: 21 },
+        { num: 'LV-2026/0419', fecha: '15/07/2026', nombre: 'AGRICOLA HUERTA DEMO SCV', base: '3.980,50', tipo: 21 },
+        { num: 'LV-2026/0425', fecha: '31/07/2026', nombre: 'CERAMICAS CASTELLON DEMO SA', base: '5.214,80', tipo: 21 },
+        { num: 'LV-2026/0433', fecha: '14/08/2026', nombre: 'DISTRIBUCIONES MEDITERRANEO DEMO SL', base: '4.870,00', tipo: 21 },
+        { num: 'LV-2026/0440', fecha: '28/08/2026', nombre: 'MUEBLES TURIA DEMO SL', base: '2.765,40', tipo: 21 },
+        { num: 'LV-2026/0448', fecha: '11/09/2026', nombre: 'CERAMICAS CASTELLON DEMO SA', base: '6.120,30', tipo: 21 },
+        { num: 'LV-2026/0453', fecha: '18/09/2026', nombre: 'MUEBLES TURIA DEMO SL', base: '1.480,00', tipo: 21 },
+        { num: 'LV-2026/0457', fecha: '29/09/2026', nombre: 'ALIMENTACION RIBERA DEMO SL', base: '3.540,00', tipo: 21 },
+      ],
+      recibidas: [
+        { num: 'RF-26/07', fecha: '01/07/2026', nombre: 'RENTING FLOTAS DEMO SA', base: '1.240,00', tipo: 21 },
+        { num: 'NV-07/26', fecha: '01/07/2026', nombre: 'INMUEBLES PUERTO DEMO SL', base: '1.600,00', tipo: 21 },
+        { num: 'ES-0726', fecha: '31/07/2026', nombre: 'ESTACION SERVICIO PUERTO DEMO SL', base: '2.850,40', tipo: 21 },
+        { num: 'PJ-0726', fecha: '31/07/2026', nombre: 'AUTOPISTAS DEMO SA', base: '186,20', tipo: 21 },
+        { num: 'T-0726', fecha: '31/07/2026', nombre: 'TELECOM DEMO SA', base: '64,90', tipo: 21 },
+        { num: 'AS-26/07', fecha: '31/07/2026', nombre: 'DESPACHO DEMO ASESORES SL', base: '180,00', tipo: 21 },
+        { num: 'RF-26/08', fecha: '01/08/2026', nombre: 'RENTING FLOTAS DEMO SA', base: '1.240,00', tipo: 21 },
+        { num: 'NV-08/26', fecha: '01/08/2026', nombre: 'INMUEBLES PUERTO DEMO SL', base: '1.600,00', tipo: 21 },
+        { num: 'TB-26/1184', fecha: '07/08/2026', nombre: 'TALLERES BARRANCO DEMO SL', base: '1.385,60', tipo: 21 },
+        { num: 'ES-0826', fecha: '31/08/2026', nombre: 'ESTACION SERVICIO PUERTO DEMO SL', base: '2.640,15', tipo: 21 },
+        { num: 'PJ-0826', fecha: '31/08/2026', nombre: 'AUTOPISTAS DEMO SA', base: '174,90', tipo: 21 },
+        { num: 'T-0826', fecha: '31/08/2026', nombre: 'TELECOM DEMO SA', base: '64,90', tipo: 21 },
+        { num: 'AS-26/08', fecha: '31/08/2026', nombre: 'DESPACHO DEMO ASESORES SL', base: '180,00', tipo: 21 },
+        { num: 'RF-26/09', fecha: '01/09/2026', nombre: 'RENTING FLOTAS DEMO SA', base: '1.240,00', tipo: 21 },
+        { num: 'NV-09/26', fecha: '01/09/2026', nombre: 'INMUEBLES PUERTO DEMO SL', base: '1.600,00', tipo: 21 },
+        { num: 'ES-0926', fecha: '30/09/2026', nombre: 'ESTACION SERVICIO PUERTO DEMO SL', base: '2.910,75', tipo: 21 },
+        { num: 'PJ-0926', fecha: '30/09/2026', nombre: 'AUTOPISTAS DEMO SA', base: '191,35', tipo: 21 },
+        { num: 'T-0926', fecha: '30/09/2026', nombre: 'TELECOM DEMO SA', base: '64,90', tipo: 21 },
+        { num: 'AS-26/09', fecha: '30/09/2026', nombre: 'DESPACHO DEMO ASESORES SL', base: '180,00', tipo: 21 },
+      ],
+    },
+  },
 };
 
-/** Certificado de prueba del cliente (persona jurídica). */
-const CERT = { id: 'cert-04127', titular: 'DISTRIBUCIONES ALAMO DEMO SL', nif: 'B00412734', emisor: 'AC Representación (PRUEBAS)', serie: '5F3A9C01B2', desde: '07/04/2026', hasta: '07/04/2028' };
+/** Certificado de prueba del cliente de cada caso (persona jurídica). */
+const CERT = {
+  1: { id: 'cert-04127', titular: 'DISTRIBUCIONES ALAMO DEMO SL', nif: 'B00412734', emisor: 'AC Representación (PRUEBAS)', serie: '5F3A9C01B2', desde: '07/04/2026', hasta: '07/04/2028' },
+  2: { id: 'cert-05317', titular: 'SOLUCIONES LOGISTICAS DEL LEVANTE SL', nif: 'B19403260', emisor: 'AC Representación (PRUEBAS)', serie: '7C21D4E9A0', desde: '03/02/2026', hasta: '03/02/2028' },
+}[CASO];
 
 /** Sistema de archivos de partida (los ficheros creados durante el ejercicio van en el estado). */
 const UNIDADES = [['C:', 'Disco local (C:)', 'local', 0.62], ['F:', 'a3datos (F:)', 'red', 0.41], ['G:', 'Despacho (G:)', 'red', 0.55], ['K:', 'Clientes (K:)', 'red', 0.37], ['L:', 'Archivo_STG (L:)', 'red', 0.71]];
 const nombreUnidad = l => { const u = UNIDADES.find(x => x[0] === l.toUpperCase()); return u ? u[1] : l; };
 const ACCESOS = [['Escritorio', unir(USR, 'Escritorio')], ['Descargas', DESCARGAS], ['Documentos', unir(USR, 'Documentos')], ['Imágenes', unir(USR, 'Imágenes')], ['Música', unir(USR, 'Música')], ['Vídeos', unir(USR, 'Vídeos')]];
+const FS_CASO = {
+  1: [
+    [unir(CONFIG.carpetaA3, '2026-1T', '303-04127', 'DECLARA.DAT'), 'dat', '15/04/2026 10:12', 2],
+    [unir(CONFIG.carpetaA3, '2026-2T', '303-04127', 'DECLARA.DAT'), 'dat', '14/07/2026 11:40', 2],
+    [RUTA_CERT, 'pfx', '07/04/2026 13:02', 6],
+    [unir(CONFIG.carpetaCliente, '2025', '2025_Impuestos'), 'dir'],
+    [unir(CONFIG.carpetaCliente, '2026', '2026_Contabilidad'), 'dir'],
+    [unir(RUTA_IMPUESTOS, '2026_01_26_Agencia Tributaria_Certificado de Situacion Censal.pdf'), 'pdf', '26/01/2026 12:20', 88],
+    [unir(RUTA_IMPUESTOS, '2026_202_1P_Distribuciones Alamo Demo SL.pdf'), 'pdf', '15/04/2026 10:30', 142],
+    [unir(RUTA_IMPUESTOS, '2026_303_1T_Distribuciones Alamo Demo SL.pdf'), 'pdf', '15/04/2026 10:18', 156],
+    [unir(RUTA_IMPUESTOS, '2026_303_2T_Distribuciones Alamo Demo SL.pdf'), 'pdf', '14/07/2026 11:46', 158],
+    ['L:\\SOLUCIONES LOGISTICAS DEL LEVANTE SL\\2026\\2026_Impuestos\\2026_303_2T_Soluciones Logisticas del Levante SL.pdf', 'pdf', '17/07/2026 10:24', 158],
+  ],
+  2: [
+    [unir(CONFIG.carpetaA3, '2026-1T', '303-05317', 'DECLARA.DAT'), 'dat', '16/04/2026 12:02', 2],
+    [unir(CONFIG.carpetaA3, '2026-2T', '303-05317', 'DECLARA.DAT'), 'dat', '17/07/2026 10:15', 2],
+    [RUTA_CERT, 'pfx', '03/02/2026 11:47', 6],
+    [unir(CONFIG.carpetaCliente, '2025', '2025_Impuestos'), 'dir'],
+    [unir(CONFIG.carpetaCliente, '2026', '2026_Contabilidad'), 'dir'],
+    [unir(RUTA_IMPUESTOS, '2026_02_03_Agencia Tributaria_Certificado de Situacion Censal.pdf'), 'pdf', '03/02/2026 11:52', 88],
+    [unir(RUTA_IMPUESTOS, '2026_111_1T_Soluciones Logisticas del Levante SL.pdf'), 'pdf', '16/04/2026 12:31', 97],
+    [unir(RUTA_IMPUESTOS, '2026_115_1T_Soluciones Logisticas del Levante SL.pdf'), 'pdf', '16/04/2026 12:36', 92],
+    [unir(RUTA_IMPUESTOS, '2026_303_1T_Soluciones Logisticas del Levante SL.pdf'), 'pdf', '16/04/2026 12:09', 156],
+    [unir(RUTA_IMPUESTOS, '2026_111_2T_Soluciones Logisticas del Levante SL.pdf'), 'pdf', '17/07/2026 10:40', 97],
+    [unir(RUTA_IMPUESTOS, '2026_115_2T_Soluciones Logisticas del Levante SL.pdf'), 'pdf', '17/07/2026 10:44', 92],
+    [unir(RUTA_IMPUESTOS, '2026_303_2T_Soluciones Logisticas del Levante SL.pdf'), 'pdf', '17/07/2026 10:24', 158],
+    ['L:\\DISTRIBUCIONES ALAMO DEMO SL\\2026\\2026_Impuestos\\2026_303_2T_Distribuciones Alamo Demo SL.pdf', 'pdf', '14/07/2026 11:46', 158],
+  ],
+};
 const FS_BASE = [
   [unir(USR, 'Escritorio'), 'dir'], [DESCARGAS, 'dir'], [unir(USR, 'Documentos'), 'dir'], [unir(USR, 'Imágenes'), 'dir'], [unir(USR, 'Música'), 'dir'], [unir(USR, 'Vídeos'), 'dir'],
   ['C:\\Archivos de programa', 'dir'], ['C:\\Windows', 'dir'],
-  [unir(CONFIG.carpetaA3, '2026-1T', '303-04127', 'DECLARA.DAT'), 'dat', '15/04/2026 10:12', 2],
-  [unir(CONFIG.carpetaA3, '2026-2T', '303-04127', 'DECLARA.DAT'), 'dat', '14/07/2026 11:40', 2],
   [unir(CONFIG.carpetaA3, '2026-2T', '303-03915', 'DECLARA.DAT'), 'dat', '10/07/2026 09:05', 2],
   [unir(CONFIG.carpetaA3, '2026-3T', '303-03915', 'DECLARA.DAT'), 'dat', '09/10/2026 12:31', 2],
   ['G:\\Plantillas', 'dir'], ['G:\\Procedimientos', 'dir'], ['G:\\Formación', 'dir'],
   ['K:\\Altas 2026', 'dir'], ['K:\\Bajas', 'dir'],
-  [RUTA_CERT, 'pfx', '07/04/2026 13:02', 6],
-  [unir(CONFIG.carpetaCliente, '2025', '2025_Impuestos'), 'dir'],
-  [unir(CONFIG.carpetaCliente, '2026', '2026_Contabilidad'), 'dir'],
-  [unir(RUTA_IMPUESTOS, '2026_01_26_Agencia Tributaria_Certificado de Situacion Censal.pdf'), 'pdf', '26/01/2026 12:20', 88],
-  [unir(RUTA_IMPUESTOS, '2026_202_1P_Distribuciones Alamo Demo SL.pdf'), 'pdf', '15/04/2026 10:30', 142],
-  [unir(RUTA_IMPUESTOS, '2026_303_1T_Distribuciones Alamo Demo SL.pdf'), 'pdf', '15/04/2026 10:18', 156],
-  [unir(RUTA_IMPUESTOS, '2026_303_2T_Distribuciones Alamo Demo SL.pdf'), 'pdf', '14/07/2026 11:46', 158],
+  ...FS_CASO[CASO],
   ['L:\\DISTRIBUCIONES ALAMO NORTE DEMO SL\\2026\\2026_Impuestos\\2026_303_2T_Distribuciones Alamo Norte Demo SL.pdf', 'pdf', '16/07/2026 09:58', 157],
+  ['L:\\LOGISTICA LEVANTINA DEMO SL\\2026\\2026_Impuestos\\2026_303_2T_Logistica Levantina Demo SL.pdf', 'pdf', '15/07/2026 13:20', 157],
   ['L:\\REFORMAS LUCERO DEMO SL\\2026\\2026_Impuestos\\2026_303_3T_Reformas Lucero Demo SL.pdf', 'pdf', '09/10/2026 12:36', 160],
   ['L:\\AUTOCARES SIERRA DEMO SL', 'dir'], ['L:\\CAFETERIA EL PUENTE DEMO SL', 'dir'], ['L:\\CONSTRUCCIONES RIBERA DEMO SA', 'dir'],
   ['L:\\ELECTRICIDAD MERIDIANO DEMO SL', 'dir'], ['L:\\TALLERES BARRANCO DEMO SL', 'dir'], ['L:\\VIVEROS LA ENCINA DEMO SL', 'dir'],
@@ -1313,14 +1563,17 @@ function leeDAT(txt) {
 }
 
 /* ==== 4. ESTADO COMPARTIDO ============================================= */
-const CLAVE = 'sim303.estado.v3';
+const CLAVES_ESTADO = { 1: 'sim303.estado.v3', 2: 'sim303.c2.estado.v1' };   // cada caso guarda su progreso por separado
+const CLAVE = CLAVES_ESTADO[CASO];
 const estadoInicial = () => ({
   v: 3,
+  caso: CASO,
   reloj: { acumulado: 0 },
   ui: { guia: true, bienvenida: false, fin: false },
   portapapeles: '',                       // último texto que el simulador copió al portapapeles
   correo: null,                           // buzón del webmail simulado (se crea en el módulo de correo)
-  progreso: { paso: 1, hitos: {}, completados: [] },
+  incidencias: [],                        // fallos anotados fuera del correo (solicitud de aplazamiento)
+  progreso: { paso: 1, hitos: {}, completados: [], total: 0 },
   win: {
     a3asesor: { abierta: true, min: false, max: true, x: 70, y: 36, w: 1120, h: 610 },
     eco: { abierta: false, min: false, max: true, x: 50, y: 28, w: 1160, h: 630 },
@@ -1342,7 +1595,9 @@ const estadoInicial = () => ({
     pres: { contacto: null, formaPago: 'Domiciliación bancaria', nrc: '', acepto: false, fase: 'opciones', resultado: null, aviso: null },
   },
   exp: { ruta: 'Este equipo', atras: [], adelante: [], sel: null },
-  nav: { tabs: [], activa: null, sig: 1, sesion: null, pre303: { ej: '', per: '', err: false }, form: null, pasarela: null, pago: null, ultCarpeta: RUTA_IMPUESTOS },
+  nav: { tabs: [], activa: null, sig: 1, sesion: null, pre303: { ej: '', per: '', err: false }, form: null, pasarela: null, pago: null, ultCarpeta: RUTA_IMPUESTOS,
+    // Caso 2: declaración presentada en la Sede con reconocimiento de deuda y solicitud de aplazamiento
+    presentada: null, deudaMenu: null, aplaz: null, aplazamiento: null, guardando: null, ultGuardar: DESCARGAS, cv: {} },
   pdf: { doc: null, nombre: '', ruta: '', zoom: 100, ultCarpeta: DESCARGAS },
   docs: {},
 });
@@ -1372,10 +1627,12 @@ const tras = [];
 function commit() { guarda(); if (!programado) { programado = true; requestAnimationFrame(pinta); } }
 /** Ejecuta fn después del próximo repintado. */
 function despues(fn) { tras.push(fn); }
+/** Datos de la presentación del 303: caso 1, desde a3 con el NRC; caso 2, en la Sede con reconocimiento de deuda. */
+const presentacion = () => (C2 ? S.nav.presentada : S.a3.pres.resultado);
 
 /* ==== 5. PASOS DEL MANUAL Y PROGRESO =================================== */
-const PASOS = [
-  { n: 1, t: 'Buscar la empresa en a3ASESOR | eco',
+const PASOS_INICIO = [
+  { t: 'Buscar la empresa en a3ASESOR | eco',
     d: 'En a3ASESOR selecciona el módulo eco y, en Empresas › Mantenimiento de Datos, busca la empresa del cliente.',
     hitos: [
       { id: 'ecoAbierto', t: 'Abre eco desde «Acceso a aplicaciones» de a3ASESOR.' },
@@ -1383,19 +1640,19 @@ const PASOS = [
       { id: 'dlgEmpresas', t: 'Se abre la última empresa usada. Pulsa el primer icono de la barra para abrir la lista «Empresas».' },
       { id: 'empresaOk', t: `Busca ${OBJ.nombre} (cód. ${OBJ.cod}), selecciónala y pulsa Aceptar.` },
     ] },
-  { n: 2, t: 'Abrir el Modelo 303 del trimestre',
+  { t: 'Abrir el Modelo 303 del trimestre',
     d: 'Haz clic en la celda del 303 en la columna del 3T. Las celdas muestran cálculos automáticos cruzando las facturas de compras y de ventas; también puedes pasar a cálculo manual si hace falta algún ajuste. Lo normal es que el cálculo automático sea correcto.',
     hitos: [
       { id: 'm303Abierto', t: 'Haz clic en la celda del 303, columna «Resultado 3T».' },
       { id: 'm303Revisado', t: 'Revisa el cálculo: botón «Detalle Cálculo» o «Página 3» (Resultado).' },
     ] },
-  { n: 3, t: 'Instalar el certificado del cliente',
+  { t: 'Instalar el certificado del cliente',
     d: 'Con el modelo correcto, instala la firma digital (certificado) que está en la carpeta del cliente. Con la firma lista, entra en la AEAT.',
     hitos: [
-      { id: 'carpetaCert', t: 'Abre el Explorador de archivos (barra de tareas) y entra en Archivo_STG (L:) › DISTRIBUCIONES ALAMO DEMO SL › Certificado digital.' },
+      { id: 'carpetaCert', t: `Abre el Explorador de archivos (barra de tareas) y entra en ${CARPETA_TXT} › Certificado digital.` },
       { id: 'certInstalado', t: 'Haz doble clic en el certificado (.pfx) y completa el «Asistente para importar certificados».' },
     ] },
-  { n: 4, t: 'Llegar al Modelo 303 en la Sede',
+  { t: 'Llegar al Modelo 303 en la Sede',
     d: 'En la Sede electrónica: Presentación de declaraciones, calendario del contribuyente › Todas las declaraciones por modelo › Presentar y consultar declaraciones, y baja hasta el Modelo 303.',
     hitos: [
       { id: 'sedeInicio', t: 'Abre el navegador (barra de tareas) y entra en la Sede electrónica de la Agencia Tributaria.' },
@@ -1404,66 +1661,117 @@ const PASOS = [
       { id: 'sedeListado', t: 'Pulsa «Presentar y consultar declaraciones».' },
       { id: 'sedeG414', t: 'Baja hasta el «Modelo 303» y entra.' },
     ] },
-  { n: 5, t: 'Entrar en «Presentación y servicio de ayuda Pre303»',
+  { t: 'Entrar en «Presentación y servicio de ayuda Pre303»',
     d: 'Elige la primera opción: «Modelo 303. Ejercicio 2026. Presentación y servicio de ayuda Pre303».',
     hitos: [{ id: 'pre303', t: 'En «Gestiones destacadas» pulsa «Modelo 303. Ejercicio 2026. Presentación y servicio de ayuda Pre303».' }] },
-  { n: 6, t: 'Identificarse y elegir ejercicio y periodo',
+  { t: 'Identificarse y elegir ejercicio y periodo',
     d: 'Identifícate con el certificado electrónico. Al seleccionarlo se rellenan los datos; elige el ejercicio y el periodo.',
     hitos: [
       { id: 'identificado', t: 'Elige «Certificado o DNI electrónico» y selecciona el certificado del cliente.' },
       { id: 'periodoOk', t: 'Comprueba NIF y razón social, elige Ejercicio 2026 y Período 3T y pulsa «Confirmar».' },
     ] },
-  { n: 7, t: 'Ventana censal IVA', d: 'En la Ventana censal IVA pulsa «Continuar con la Presentación modelo 303».',
+  { t: 'Ventana censal IVA', d: 'En la Ventana censal IVA pulsa «Continuar con la Presentación modelo 303».',
     hitos: [{ id: 'censalOk', t: 'Pulsa «Continuar con la Presentación modelo 303».' }] },
-  { n: 8, t: 'Presentación telemática en a3eco',
+  { t: 'Presentación telemática en a3eco',
     d: 'En la siguiente ventana vuelve rápidamente a a3eco y pulsa Presentación telemática; asegura la persona de contacto.',
     hitos: [
       { id: 'formAbierto', t: 'Se abre el formulario con la ventana «Importar / Modificar declaración / Nueva declaración». Déjala así y vuelve a a3eco.' },
       { id: 'presTelem', t: 'En la ventana «Modelo 303» de a3eco pulsa el icono «Presentación Telemática» (barra de herramientas).' },
       { id: 'contactoOk', t: 'Comprueba la persona de contacto y pulsa «Aceptar».' },
     ] },
-  { n: 9, t: 'Elegir la forma de pago', d: 'Escoge la forma de pago: en este ejercicio, NRC.',
-    hitos: [{ id: 'formaPagoOk', t: 'Elige «NRC ya obtenido por el cliente» y pulsa «Siguiente».' }] },
-  { n: 10, t: 'Fichero a presentar',
+];
+const PASO_FICHERO = [
+  { t: 'Fichero a presentar',
     d: 'Al aparecer la pantalla de presentación, a3 genera el DECLARA.DAT y copia su ruta en el portapapeles. También puedes descargarlo: «Descargar fichero a presentar» lo guarda en Descargas.',
     hitos: [{ id: 'ficheroDescargado', t: 'Comprueba el aviso: la ruta del DECLARA.DAT ya está en el portapapeles (o descárgalo en Descargas).' }] },
-  { n: 11, t: 'Importar el fichero en la Sede', d: 'Vuelve a la pantalla de la AEAT, pulsa «Importar» y pega la ruta del portapapeles en «Nombre», o busca el fichero en Descargas.',
+  { t: 'Importar el fichero en la Sede', d: 'Vuelve a la pantalla de la AEAT, pulsa «Importar» y pega la ruta del portapapeles en «Nombre», o busca el fichero en Descargas.',
     hitos: [{ id: 'ficheroImportado', t: 'En el navegador pulsa «Importar», pega la ruta con Ctrl+V en «Nombre» y pulsa «Abrir».' }] },
-  { n: 12, t: 'Enviar el borrador al cliente',
+];
+const HITOS_BORRADOR = [
+  { id: 'borradorGuardado', t: 'Abre el borrador (a3: «Vista Previa PDF (Borrador)» · Sede: «Vista previa») y guárdalo con «Guardar» (por ejemplo, en Descargas).' },
+  { id: 'correoAbierto', t: 'En el navegador abre el correo del despacho: marcador «Correo (simulado)» o botón «Correo» de la barra superior.' },
+  { id: 'borradorEnviado', t: 'Pulsa «Redactar», inserta la plantilla «Envío de borrador» (⋮ Más opciones › Plantillas), completa sus datos, adjunta el PDF del borrador y envíalo al cliente.' },
+];
+const HITOS_AVISO = [
+  { id: 'justificanteEnviado', t: 'Redacta el correo con la plantilla «Presentación de impuesto» (o responde al cliente), completa sus datos, adjunta el justificante guardado y envíalo.' },
+  { id: 'acuseLeido', t: 'Abre la respuesta del cliente confirmando que lo ha recibido.' },
+];
+/** Caso 1 · Pago con NRC y presentación desde a3. */
+const PASOS_C1 = [
+  { t: 'Elegir la forma de pago', d: 'Escoge la forma de pago: en este ejercicio, NRC.',
+    hitos: [{ id: 'formaPagoOk', t: 'Elige «NRC ya obtenido por el cliente» y pulsa «Siguiente».' }] },
+  ...PASO_FICHERO,
+  { t: 'Enviar el borrador al cliente',
     d: 'Antes de presentar hace falta la conformidad del cliente. Guarda el PDF del borrador y envíaselo desde el correo del despacho con la plantilla «Envío de borrador», completando sus datos: empresa, saludo, importe del Modelo 303 (este cliente no tiene 111, 115 ni 123 en el trimestre: indica «No aplica»), última factura emitida del trimestre (en a3: «Detalle Cálculo» › IVA repercutido), fecha límite para su conformidad (dentro del plazo, que acaba el 20/10) y tu nombre.',
-    hitos: [
-      { id: 'borradorGuardado', t: 'Abre el borrador (a3: «Vista Previa PDF (Borrador)» · Sede: «Vista previa») y guárdalo con «Guardar» (por ejemplo, en Descargas).' },
-      { id: 'correoAbierto', t: 'En el navegador abre el correo del despacho: marcador «Correo (simulado)» o botón «Correo» de la barra superior.' },
-      { id: 'borradorEnviado', t: 'Pulsa «Redactar», inserta la plantilla «Envío de borrador» (⋮ Más opciones › Plantillas), completa sus datos, adjunta el PDF del borrador y envíalo al cliente.' },
-    ] },
-  { n: 13, t: 'Conformidad del cliente',
+    hitos: HITOS_BORRADOR },
+  { t: 'Conformidad del cliente',
     d: 'El cliente contesta automáticamente a los pocos segundos con su conformidad. Si en tu correo faltaba algún dato o no cuadraba, te lo dirá y quedará anotado como incidencia, pero puedes continuar.',
     hitos: [{ id: 'autorizacionLeida', t: 'Espera la respuesta del cliente en «Recibidos» y ábrela: con su conformidad ya puedes presentar.' }] },
-  { n: 14, t: 'Presentar declaración', d: 'Con la conformidad del cliente, vuelve al formulario de la Sede (pestaña del Modelo 303) y pulsa «Presentar declaración».',
+  { t: 'Presentar declaración', d: 'Con la conformidad del cliente, vuelve al formulario de la Sede (pestaña del Modelo 303) y pulsa «Presentar declaración».',
     hitos: [{ id: 'formalizar', t: 'Revisa «Errores y avisos» y pulsa «Presentar declaración».' }] },
-  { n: 15, t: 'Tipo de declaración y pago (NRC)', d: 'Selecciona el tipo de declaración «A ingresar» y usa la opción de pago para obtener el NRC.',
+  { t: 'Tipo de declaración y pago (NRC)', d: 'Selecciona el tipo de declaración «A ingresar» y usa la opción de pago para obtener el NRC.',
     hitos: [
       { id: 'pagoIniciado', t: 'Con «A ingresar» seleccionado, pulsa «Realizar pago (obtener NRC)».' },
       { id: 'nrcObtenido', t: 'Elige «Pago con cargo en cuenta», marca la opción del IBAN, pulsa «Aceptar datos y Continuar» y después «Firmar y Enviar».' },
     ] },
-  { n: 16, t: 'Pegar el NRC en a3eco y presentar', d: 'Copia el código NRC, vuelve a a3eco para colocarlo y pulsa «Presentar Declaración».',
+  { t: 'Pegar el NRC en a3eco y presentar', d: 'Copia el código NRC, vuelve a a3eco para colocarlo y pulsa «Presentar Declaración».',
     hitos: [
       { id: 'nrcPegado', t: 'Selecciona el NRC y cópialo (Ctrl+C). En «Presentación directa» pégalo en el campo NRC (Ctrl+V).' },
       { id: 'presentadoA3', t: 'Marca «Acepto presentar la declaración con el siguiente certificado» y pulsa «Presentar Declaración».' },
     ] },
-  { n: 17, t: 'Visualizar el justificante', d: 'Pulsa «Visualizar» para abrir el justificante de presentación.',
+  { t: 'Visualizar el justificante', d: 'Pulsa «Visualizar» para abrir el justificante de presentación.',
     hitos: [{ id: 'justVisto', t: 'En «Resultado de la presentación» pulsa «Visualizar».' }] },
-  { n: 18, t: 'Guardar en la carpeta del cliente', d: 'Guarda el justificante en la carpeta del cliente.',
-    hitos: [{ id: 'justGuardado', t: `En el visor pulsa «Guardar» y guárdalo en Archivo_STG (L:) › DISTRIBUCIONES ALAMO DEMO SL › 2026 › 2026_Impuestos como «${NOMBRE_JUST}».` }] },
-  { n: 19, t: 'Estado actualizado en a3', d: 'a3 cambia automáticamente el estado del modelo.',
+  { t: 'Guardar en la carpeta del cliente', d: 'Guarda el justificante en la carpeta del cliente.',
+    hitos: [{ id: 'justGuardado', t: `En el visor pulsa «Guardar» y guárdalo en ${CARPETA_TXT} › 2026 › 2026_Impuestos como «${NOMBRE_JUST}».` }] },
+  { t: 'Estado actualizado en a3', d: 'a3 cambia automáticamente el estado del modelo.',
     hitos: [{ id: 'estadoEI', t: 'Pulsa «FINALIZAR» y comprueba en Mantenimiento de Datos que el 303 del 3T pasa de ED a EI.' }] },
-  { n: 20, t: 'Comunicar la presentación al cliente',
+  { t: 'Comunicar la presentación al cliente',
     d: 'Con la declaración presentada, envía al cliente el aviso de presentación con la plantilla «Presentación de impuesto»: modelo, empresa, trimestre y año, importe y los últimos 4 dígitos de su cuenta, con el justificante adjunto. Si falta algún dato, quedará anotado como incidencia.',
-    hitos: [
-      { id: 'justificanteEnviado', t: 'Redacta el correo con la plantilla «Presentación de impuesto» (o responde al cliente), completa sus datos, adjunta el justificante guardado y envíalo.' },
-      { id: 'acuseLeido', t: 'Abre la respuesta del cliente confirmando que lo ha recibido.' },
-    ] },
+    hitos: HITOS_AVISO },
 ];
+/** Caso 2 · Reconocimiento de deuda con solicitud de aplazamiento (todo en la Sede). */
+const PASOS_C2 = [
+  { t: 'Elegir la forma de pago', d: 'Escoge la forma de pago: en este caso el cliente no puede pagar el IVA de una vez y se solicitará el aplazamiento.',
+    hitos: [{ id: 'formaPagoOk', t: 'Elige «Solicitud de aplazamiento» y pulsa «Siguiente».' }] },
+  ...PASO_FICHERO,
+  { t: 'Enviar el borrador al cliente',
+    d: 'Antes de presentar hace falta la conformidad del cliente. Guarda el PDF del borrador y envíaselo desde el correo del despacho con la plantilla «Envío de borrador», completando sus datos: empresa, saludo, importes de los modelos 303, 111 y 115 del trimestre (en a3: Mantenimiento de Datos, columna «Resultado 3T»; el 123 no aplica: indica «No aplica»), última factura emitida del trimestre (en a3: «Detalle Cálculo» › IVA repercutido), fecha límite para su conformidad (dentro del plazo, que acaba el 20/10) y tu nombre.',
+    hitos: HITOS_BORRADOR },
+  { t: 'Conformidad y petición de aplazamiento',
+    d: 'El cliente contesta a los pocos segundos con su conformidad y con lo que necesita para el aplazamiento: el número de cuotas y el día del cargo. Anótalo: lo necesitarás en la solicitud. Si en tu correo faltaba algún dato, te lo dirá y quedará anotado como incidencia, pero puedes continuar.',
+    hitos: [{ id: 'autorizacionLeida', t: 'Espera la respuesta del cliente en «Recibidos» y ábrela: anota las cuotas y la fecha del primer cargo que pide.' }] },
+  { t: 'Presentar con reconocimiento de deuda',
+    d: 'Con la conformidad del cliente, vuelve al formulario de la Sede (pestaña del Modelo 303) y pulsa «Presentar declaración». En «Formalizar Ingreso/Devolución» elige el tipo de declaración «Reconocimiento de deuda con solicitud de aplazamiento» y firma el envío.',
+    hitos: [
+      { id: 'formalizar', t: 'Revisa «Errores y avisos» y pulsa «Presentar declaración».' },
+      { id: 'tipoAplazamiento', t: 'En «Seleccione el tipo de Declaración» elige «Reconocimiento de deuda con solicitud de aplazamiento».' },
+      { id: 'presentadaSede', t: 'Pulsa «Firmar y Enviar», confirma el aviso con «Continuar», marca «Conforme» y pulsa «Firmar y Enviar».' },
+    ] },
+  { t: 'Guardar el justificante de la declaración',
+    d: 'La Sede confirma la presentación y registra la deuda con su clave de liquidación. Antes de seguir, descarga el justificante del 303 desde el visor que hay al final de la página y guárdalo en la carpeta del cliente.',
+    hitos: [{ id: 'justGuardado', t: `Pulsa el icono de descarga del visor y guárdalo en ${CARPETA_TXT} › 2026 › 2026_Impuestos como «${NOMBRE_JUST}».` }] },
+  { t: 'Tramitar la deuda: Aplazar',
+    d: 'En «AVISOS IMPORTANTES» queda pendiente la presentación de la solicitud del aplazamiento. Desde «Tramitar deuda» se abre el detalle de la liquidación, con las opciones Aplazar, Compensar y Pagar.',
+    hitos: [
+      { id: 'tramitarDeuda', t: 'Pulsa el enlace «Tramitar deuda» del cuadro azul.' },
+      { id: 'altaSolicitud', t: 'En «DETALLE DE LA LIQUIDACIÓN» pulsa «Aplazar» (barra superior).' },
+    ] },
+  { t: 'Solicitar el aplazamiento',
+    d: 'Completa la solicitud con lo que pidió el cliente: cuenta de domiciliación (marca la casilla para usar el IBAN que ya consta o escríbelo), número de plazos, fecha del primer plazo (día 5 o 20) y un motivo breve (la falta de liquidez). Después firma y envía.',
+    hitos: [
+      { id: 'aplazDatos', t: 'Completa domiciliación, número de plazos, fecha del primer plazo y motivo, y pulsa «Firmar Enviar».' },
+      { id: 'aplazPresentado', t: 'En la ventana de firma marca «Conforme» y pulsa «Firmar y Enviar».' },
+    ] },
+  { t: 'Guardar el justificante del aplazamiento',
+    d: 'Muy importante: guarda también el justificante de la solicitud de aplazamiento en la carpeta del cliente. Se abre desde el Código Seguro de Verificación del cuadro «Avisos».',
+    hitos: [{ id: 'justAplazGuardado', t: `Pulsa el código CSV, descarga el PDF y guárdalo en ${CARPETA_TXT} › 2026 › 2026_Impuestos como «${NOMBRE_APLAZ}».` }] },
+  { t: 'Comunicar la presentación al cliente',
+    d: 'Envía al cliente el aviso de presentación con la plantilla «Presentación de impuesto», adaptada al aplazamiento: modelo, empresa, trimestre y año, importe, aplazamiento solicitado (cuotas y fecha del primer cargo) y los últimos 4 dígitos de su cuenta, con los dos justificantes adjuntos. Si falta algún dato, quedará anotado como incidencia.',
+    hitos: HITOS_AVISO },
+];
+const PASOS = PASOS_INICIO.concat(C2 ? PASOS_C2 : PASOS_C1).map((p, i) => Object.assign({ n: i + 1 }, p));
+/** Número del paso al que pertenece un hito (para anotar incidencias y avisos). */
+const pasoDe = id => { const p = PASOS.find(x => x.hitos.some(h => h.id === id)); return p ? p.n : 0; };
 
 function hito(id) {
   if (S.progreso.hitos[id]) return;
@@ -1482,7 +1790,8 @@ function avanzaPasos() {
   if (!ultimo) return;
   if (S.progreso.completados.length === PASOS.length) {
     S.ui.fin = true;
-    setTimeout(() => aviso('¡Ejercicio completado! Has presentado el Modelo 303 del 3T de principio a fin.', 'ok'), 300);
+    setTimeout(() => aviso(C2 ? '¡Caso 2 completado! Has presentado el Modelo 303 del 3T con reconocimiento de deuda y has solicitado el aplazamiento.'
+      : '¡Ejercicio completado! Has presentado el Modelo 303 del 3T de principio a fin.', 'ok'), 300);
   } else {
     const sig = PASOS[S.progreso.paso - 1];
     setTimeout(() => aviso(`Paso ${ultimo} completado. Siguiente: ${sig.t}.`, 'ok'), 250);
@@ -1715,7 +2024,7 @@ function pintaBarraTareas() {
     <div class="tb-tray">${ICO.chev}<div class="tb-lang">ESP<br>ES</div>${ICO.wifi}${ICO.vol}<div class="tb-clock" id="tb-clock">${relojTxt()}</div></div>`;
 }
 
-/* Reloj simulado: arranca el 16/10/2026 a las 09:30 y avanza en tiempo real mientras la página está abierta. */
+/* Reloj simulado: arranca el día y la hora de trabajo del caso (CONFIG.fecha) y avanza en tiempo real mientras la página está abierta. */
 const T0 = new Date(CONFIG.fecha.anio, CONFIG.fecha.mes - 1, CONFIG.fecha.dia, CONFIG.fecha.hora, CONFIG.fecha.min).getTime();
 let sesionIni = Date.now();
 const ahora = () => new Date(T0 + (S.reloj.acumulado || 0) + (Date.now() - sesionIni));
@@ -1966,7 +2275,8 @@ function casillas303() {
 }
 function resultado303(cod, q) {
   if (cod === CONFIG.empresaObjetivo && q === CONFIG.periodo) return casillas303()['71'];
-  return null;
+  const libro = LIBROS[cod] && LIBROS[cod][q];               // la empresa del otro caso: su cálculo automático
+  return libro ? M303.desdeLibros(libro)['71'] : null;
 }
 function estadoModelo(f, mod, q) {
   if (f.cod === CONFIG.empresaObjetivo && mod === '303' && q === CONFIG.periodo) return S.a3.estado3T;
@@ -2341,8 +2651,9 @@ function celdaClic(mod, q) {
   const m = S.a3.eco.mant;
   if (m.empresa !== CONFIG.empresaObjetivo) { aviso('Esta no es la empresa del ejercicio. Cambia de empresa con el primer icono de la barra.', 'warn'); return; }
   if (mod === '303' && q === CONFIG.periodo) { abreM303(); return; }
-  const est = estadoModelo(OBJ, mod, q);
+  const est = estadoModelo(OBJ, mod, q), d = (OBJ.modelos[mod] || {})[q] || {};
   if (est === 'EI') msg('eco', 'a3ASESOR | eco', `El modelo ${mod} del ${q} ya está presentado por Internet (EI).\nEn este ejercicio se trabaja el ${CONFIG.periodo}.`);
+  else if (est === 'ED' && d.imp != null) msg('eco', 'a3ASESOR | eco', `Modelo ${mod} del ${q}: resultado ${fmtE(d.imp)}, pendiente de presentar (ED).\nEn este ejercicio se presenta el Modelo 303: haz clic en su celda de la columna «Resultado ${CONFIG.periodo}».`);
   else msg('eco', 'a3ASESOR | eco', `El modelo ${mod} del ${q} todavía no tiene datos (SD).\nEn este ejercicio se trabaja el ${CONFIG.periodo}: haz clic en la columna «Resultado ${CONFIG.periodo}».`);
 }
 function cambiaModo(modo) {
@@ -2364,6 +2675,7 @@ function editaCasilla303(k, txt) {
 }
 function presentacionTelematica() {
   if (S.a3.estado3T === 'EI') { msg('eco', 'a3ASESOR | eco', 'La declaración de este periodo ya se ha presentado (estado EI).'); return; }
+  if (C2 && S.nav.presentada) { msg('eco', 'a3ASESOR | eco', `La declaración de este periodo ya se ha presentado en la Sede con reconocimiento de deuda (clave de liquidación ${S.nav.presentada.clave}).`); return; }
   hito('presTelem');
   const ct = S.a3.pres.contacto;
   abreModal('eco', { tipo: 'contacto', sel: ct ? ct.sel : 'despacho', nombre: ct ? ct.nombre : CONFIG.personaContacto.nombre, tel: ct ? ct.tel : CONFIG.personaContacto.telefono });
@@ -2378,11 +2690,13 @@ function aceptaContacto() {
   S.modal.eco.push({ tipo: 'asistente', forma: S.a3.pres.formaPago || 'Domiciliación bancaria' });
   hito('contactoOk'); commit();
 }
+const FORMA_PAGO_CASO = C2 ? 'Solicitud de aplazamiento' : 'NRC ya obtenido por el cliente';
 function siguienteAsistente() {
   const m = modalTop('eco');
   S.a3.pres.formaPago = m.forma;
-  if (m.forma !== 'NRC ya obtenido por el cliente') {
-    aviso('En este ejercicio el pago se hace con el NRC que se obtiene en la Sede: elige «NRC ya obtenido por el cliente».', 'warn');
+  if (m.forma !== FORMA_PAGO_CASO) {
+    aviso(C2 ? 'En este caso el cliente no puede pagar el IVA de una vez: elige «Solicitud de aplazamiento».'
+      : 'En este ejercicio el pago se hace con el NRC que se obtiene en la Sede: elige «NRC ya obtenido por el cliente».', 'warn');
     commit(); return;
   }
   S.modal.eco.pop();
@@ -2411,7 +2725,7 @@ function pintaPresDir() {
       <div class="pd-it" style="margin-top:30px">${ICO.p_doc}<div><div class="l">Modelo</div><div class="v">303</div></div></div>
       <div class="pd-it">${ICO.p_cal}<div><div class="l">Periodo</div><div class="v">${CONFIG.periodo} ${CONFIG.ejercicio}</div></div></div>
       <div class="pd-it">${ICO.p_per}<div><div class="l">Persona de Contacto</div><div class="v">${esc(ct.nombre)}<br>${esc(ct.tel)}</div></div></div>
-      <div class="pd-it">${ICO.p_tarj}<div><div class="l">Forma de pago/devolución</div><div class="v">NRC${nrcCampo}<br>${esc(CONFIG.ibanMascara)}</div></div></div>
+      <div class="pd-it">${ICO.p_tarj}<div><div class="l">Forma de pago/devolución</div><div class="v">${C2 ? 'Reconocimiento de deuda<br>Solicitud de aplazamiento' : `NRC${nrcCampo}`}<br>${esc(CONFIG.ibanMascara)}</div></div></div>
       <div class="pd-it">${ICO.p_calc}<div><div class="l">Importe</div><div class="v">${fmtE(r ? r.importe : importeA3())}</div></div></div>
     </div>`;
   let der;
@@ -2489,9 +2803,15 @@ function preparaFicheroPresentacion() {
 }
 function presentarA3() {
   const p = S.a3.pres;
+  if (C2) {   // con reconocimiento de deuda y solicitud de aplazamiento se presenta desde el formulario de la Sede
+    avisoPd('Presentar Declaración', S.nav.presentada
+      ? `La declaración ya está presentada en la Sede con reconocimiento de deuda (clave de liquidación ${S.nav.presentada.clave}).${S.nav.aplazamiento ? '' : '\nQueda pendiente la solicitud del aplazamiento: «Tramitar deuda» › «Aplazar».'}`
+      : 'Con reconocimiento de deuda y solicitud de aplazamiento, la declaración se presenta desde el formulario de la Sede: «Presentar declaración» › tipo «Reconocimiento de deuda con solicitud de aplazamiento» › «Firmar y Enviar».\nDespués se solicita el aplazamiento desde «Tramitar deuda».');
+    return;
+  }
   const nrc = String(p.nrc || '').trim().toUpperCase();
   if (!certInstalado()) { avisoPd('Presentar Declaración', 'No hay ningún certificado electrónico instalado en este equipo.\nInstala el certificado del cliente (está en su carpeta) y vuelve a intentarlo.'); return; }
-  if (!S.progreso.hitos.autorizacionLeida) { avisoPd('Presentar Declaración', 'Falta la conformidad del cliente.\nAntes de presentar, envíale el borrador por correo y espera su respuesta (pasos 12 y 13).'); return; }
+  if (!S.progreso.hitos.autorizacionLeida) { avisoPd('Presentar Declaración', `Falta la conformidad del cliente.\nAntes de presentar, envíale el borrador por correo y espera su respuesta (pasos ${pasoDe('borradorEnviado')} y ${pasoDe('autorizacionLeida')}).`); return; }
   if (!p.acepto) { avisoPd('Presentar Declaración', 'Debe marcar «Acepto presentar la declaración con el siguiente certificado».'); return; }
   if (!nrc) { avisoPd('Presentar Declaración', 'Indique el NRC (Número de Referencia Completo, 22 caracteres) que obtuvo al realizar el ingreso.'); return; }
   if (nrc.length !== 22) { avisoPd('Presentar Declaración', `El NRC debe tener 22 caracteres (ha indicado ${nrc.length}).`); return; }
@@ -2525,8 +2845,8 @@ function descargarFicheroA3() {
 function finalizarPresentacion() {
   const p = S.a3.pres;
   if (p.fase !== 'resultado') { cierraVentana('presdir'); return; }
-  if (!S.progreso.hitos.justVisto) { aviso('Antes de finalizar, pulsa «Visualizar» para abrir el justificante (paso 17).', 'warn'); return; }
-  if (!S.progreso.hitos.justGuardado) { aviso(`Antes de finalizar, guarda el justificante en la carpeta del cliente (paso 18): ${RUTA_IMPUESTOS}`, 'warn'); return; }
+  if (!S.progreso.hitos.justVisto) { aviso(`Antes de finalizar, pulsa «Visualizar» para abrir el justificante (paso ${pasoDe('justVisto')}).`, 'warn'); return; }
+  if (!S.progreso.hitos.justGuardado) { aviso(`Antes de finalizar, guarda el justificante en la carpeta del cliente (paso ${pasoDe('justGuardado')}): ${RUTA_IMPUESTOS}`, 'warn'); return; }
   hito('estadoEI');
   S.win.presdir.abierta = false; S.z = S.z.filter(x => x !== 'presdir');
   if (S.win.eco.abierta) {
@@ -2838,13 +3158,17 @@ const RUTAS = {
   'www1/censal': { t: 'Ventana censal IVA', url: WWW1 + '/wlpl/TOAE-JDIT/VentanaCensalIva?fOrigen=pre303' },
   'www1/form303': { t: `Modelo 303 ${CONFIG.ejercicio}`, url: `${WWW1}/wlpl/A303-FWME/E${CONFIG.ejercicio}/CONT/index.zul?CYTE=${OBJ.nif}&PER=${CONFIG.periodo}` },
   'www1/pago': { t: 'Pago de Autoliquidaciones a través de Internet', url: `${WWW1}/wlpl/PAGO-JDIT/PagoAutoliquidacion?MODELO=303&EJER=${CONFIG.ejercicio}&PER=${CONFIG.periodo}` },
+  // Caso 2: «Tramitar deuda» › detalle de la liquidación › «Aplazar» (alta de la solicitud) y justificante por CSV
+  'www1/deuda': { t: 'DETALLE DE LA LIQUIDACIÓN', url: () => `${WWW1}/wlpl/inwinvoc/es.aeat.dit.adu.srbd.deuda.DdaSedeDetalle?fClave=${S.nav.presentada ? S.nav.presentada.clave : ''}` },
+  'www1/aplazar': { t: 'DETALLE DE LA LIQUIDACIÓN', url: WWW1 + '/wlpl/inwinvoc/es.aeat.dit.adu.sraf.solicitud.SolAccionW' },
+  'www1/cotejo': { t: 'CotejoDocIdSv', url: () => `${WWW1}/wlpl/inwinvoc/es.aeat.dit.adu.eeca.catalogo.vis.CotejoDocIdSv?CSV=${S.nav.aplazamiento ? S.nav.aplazamiento.csv : ''}` },
   correo: { t: 'Correo', url: 'https://correo.simulador/mail/u/0/' },     // título y dirección reales: tituloCorreo() / urlCorreo()
   error: { t: 'No se puede acceder a este sitio web', url: '' },
 };
 const HITO_RUTA = { 'sede/inicio': 'sedeInicio', 'sede/presentacion': 'sedePresentacion', 'sede/todas': 'sedeTodas', 'sede/listado': 'sedeListado', 'sede/g414': 'sedeG414' };
 const tabActiva = () => S.nav.tabs.find(t => t.id === S.nav.activa) || null;
 const rutaDe = t => t ? t.hist[t.pos] : 'nueva';
-const urlDe = t => { const r = rutaDe(t); return r === 'error' ? (t.err || '') : r === 'correo' ? urlCorreo() : (RUTAS[r] || RUTAS.nueva).url; };
+const urlDe = t => { const r = rutaDe(t); if (r === 'error') return t.err || ''; if (r === 'correo') return urlCorreo(); const u = (RUTAS[r] || RUTAS.nueva).url; return typeof u === 'function' ? u() : u; };
 const tituloRuta = t => { const r = rutaDe(t); return r === 'error' ? (t.err || '').replace(/^https?:\/\//, '').split('/')[0] || RUTAS.error.t : r === 'correo' ? tituloCorreo() : (RUTAS[r] || RUTAS.nueva).t; };
 function tituloNavegador() { const t = tabActiva(); return (t ? tituloRuta(t) : 'Nueva pestaña') + ' - Navegador'; }
 const favicon = r => r === 'nueva' || r === 'error' ? ICO.globo(16) : r === 'correo' ? FAV_CORREO : '<span class="fav">AT</span>';
@@ -2860,8 +3184,13 @@ function alEntrar(ruta) {
   if (HITO_RUTA[ruta]) hito(HITO_RUTA[ruta]);
   if (ruta === 'correo') { buzon(); hito('correoAbierto'); }
   if (ruta === 'www1/form303') {
-    if (!S.nav.form) S.nav.form = formNuevo();
+    if (C2 && S.nav.presentada) { if (!S.nav.form || S.nav.form.fase !== 'presentada') S.nav.form = formPresentado(); }   // ya presentada: se ve el resultado
+    else if (!S.nav.form) S.nav.form = formNuevo();
     if (S.nav.sesion) hito('formAbierto');
+  }
+  if (C2 && S.nav.sesion && S.nav.presentada) {
+    if (ruta === 'www1/deuda') hito('tramitarDeuda');
+    if (ruta === 'www1/aplazar') { if (!S.nav.aplaz) S.nav.aplaz = aplazNuevo(); hito('altaSolicitud'); }
   }
 }
 function navega(ruta, extra) {
@@ -2874,7 +3203,8 @@ function navega(ruta, extra) {
 function recargaPestana() {
   const t = tabActiva();
   if (!t) return;
-  if (rutaDe(t) === 'www1/form303') { S.nav.form = formNuevo(); alEntrar('www1/form303'); }
+  if (rutaDe(t) === 'www1/form303' && !(S.nav.form && S.nav.form.fase === 'presentada')) { S.nav.form = formNuevo(); alEntrar('www1/form303'); }
+  if (S.nav.aplaz) S.nav.aplaz.firma = null;          // la ventana emergente de firma se cierra al recargar
   commit();
 }
 function cierraPestana(id) {
@@ -2892,7 +3222,8 @@ function cierraNavegador() {
     if (b.comp) { guardaBorrador(b.comp); b.comp = null; }
     b.visor = null; b.dlg = null; b.menu = null; b.sub = null;
   }
-  S.nav.tabs = []; S.nav.activa = null; S.nav.sesion = null; S.nav.form = null; S.nav.pasarela = null;
+  S.nav.tabs = []; S.nav.activa = null; S.nav.sesion = null; S.nav.form = null; S.nav.pasarela = null; S.nav.deudaMenu = null;
+  if (S.nav.aplaz) S.nav.aplaz.firma = null;
   S.nav.pre303 = { ej: '', per: '', err: false };
   cierraVentana('nav');
 }
@@ -2928,6 +3259,7 @@ function pintaNavegador() {
   </div>`;
 }
 function pagina(r, t) {
+  if (r === 'www1/cotejo') return pgCotejo();                       // el cotejo por CSV no necesita identificarse
   if (r.startsWith('www1/') && !S.nav.sesion) return pgIdentificate();
   switch (r) {
     case 'nueva': return pgNueva();
@@ -2941,6 +3273,8 @@ function pagina(r, t) {
     case 'www1/censal': return pgCensal();
     case 'www1/form303': return pgForm();
     case 'www1/pago': return pgPago();
+    case 'www1/deuda': return pgDeuda();
+    case 'www1/aplazar': return pgAplazar();
     case 'correo': return pgCorreo();
     default: return pgError(t);
   }
@@ -2949,6 +3283,7 @@ function pagina(r, t) {
 function capaPagina(r) {
   if (r === 'correo') return capaCorreo();
   if (r === 'www1/form303' && S.nav.sesion) return capaForm();
+  if (r === 'www1/aplazar' && S.nav.sesion) return capaAplazar();
   if (r === 'sede/identificate' || r === 'www1/censal' || (r.startsWith('www1/') && !S.nav.sesion)) return `<div class="sd-dudas" data-act="sd.otro">${sv(26, 26, '<circle cx="13" cy="11" r="8" fill="none" stroke="#005eb5" stroke-width="2"/><path d="M8 20l-3 5 7-3" fill="#005eb5"/>')}<div>¿Dudas?<small>Clic aquí · Información Tributaria Básica</small></div></div>`;
   return '';
 }
@@ -3164,7 +3499,9 @@ function pgCensal() {
 }
 
 /* --- Formulario del Modelo 303 (Sede) --- */
-const formNuevo = () => ({ fase: 'inicio', c: null, pag: 1, errores: false, apartados: false, formalizar: null, msg: null, origen: null });
+const formNuevo = () => ({ fase: 'inicio', c: null, pag: 1, errores: false, apartados: false, formalizar: null, envio: null, msg: null, origen: null });
+/** Formulario ya presentado (caso 2): muestra la página de resultado con el justificante. */
+const formPresentado = () => Object.assign(formNuevo(), { fase: 'presentada', c: S.nav.presentada.casillas });
 const IDENT_FORM = [
   ['Sujeto pasivo que tributa exclusivamente a una Administración tributaria Foral con IVA a la importación liquidado por la Aduana pendiente de ingreso', 0],
   ['Sujeto pasivo inscrito en el Registro de devolución mensual (art. 30 RIVA)', 1],
@@ -3218,6 +3555,7 @@ function paginaForm(f) {
 }
 function pgForm() {
   const f = S.nav.form || formNuevo(), s = S.nav.sesion, hay = !!f.c;
+  if (f.fase === 'presentada' && S.nav.presentada) return pgPresentada();
   const b = (act, cont, tit) => `<span class="z-btn${hay ? '' : ' off'}" data-act="${act}"${tit ? ` title="${tit}"` : ''}>${cont}</span>`;
   const pg = d => `<span class="z-btn${hay ? '' : ' off'}" data-act="z.pag" data-p="${d}">`;
   const errores = hay && f.errores ? `<div class="z-err"><div class="h"><span>Errores y avisos</span><span class="x" data-act="z.cerrarErr" title="Cerrar">✕</span></div>
@@ -3240,6 +3578,7 @@ function pgForm() {
 }
 function capaForm() {
   const f = S.nav.form || formNuevo();
+  if (f.fase === 'presentada') return '';
   let h = '<span class="z-ayuda" data-act="z.otro"><i>AEI</i>¿Necesitas ayuda?</span>';
   if (f.fase === 'inicio') {
     h += `<div class="z-mask"></div><div class="z-win z-ini" style="top:62px;width:610px">
@@ -3247,7 +3586,7 @@ function capaForm() {
       <div class="cuerpo"><div>Se ha detectado que existe alguna declaración presentada del modelo 303 de ${CONFIG.ejercicio}.</div><div>Indique si desea importar un fichero, utilizar una declaración presentada o comenzar una nueva declaración.</div></div>
       <div class="bts"><span class="z-btn" data-act="z.importar">${ICO.z_imp}Importar</span><span class="z-btn" data-act="z.modificar">${ICO.z_mod}Modificar declaración</span><span class="z-btn" data-act="z.nueva">${ICO.z_nueva}Nueva declaración</span></div></div>`;
   }
-  if (f.formalizar) {
+  if (f.formalizar && !f.envio) {
     const fz = f.formalizar, r = f.c['71'];
     const ops = tiposDeclaracion(r);
     h += `<div class="z-mask"></div><div class="z-win z-fz" style="top:56px;width:580px">
@@ -3260,6 +3599,7 @@ function capaForm() {
         <div class="fila"><span class="z-btn" data-act="z.pagar">${ICO.z_pres}Realizar pago (obtener NRC)</span><span class="z-btn" data-act="z.recuperar">Recuperar un pago previo (NRC)</span></div></div>` : ''}
       <div class="bts"><div><span class="z-btn" data-act="z.exportar">${ICO.z_exp}Exportar</span></div><div><span class="z-btn" data-act="z.firmar">${ICO.z_pres}Firmar y Enviar</span><span class="z-btn" data-act="z.cancelarFz">Cancelar</span></div></div></div>`;
   }
+  if (f.envio) h += capaEnvioSede(f);
   if (f.msg) {
     h += `<div class="z-mask" style="z-index:30"></div><div class="z-win z-msg" style="top:130px;width:470px;z-index:31"><div class="wh">${esc(f.msg.titulo)}</div>
       <div class="cuerpo">${esc(f.msg.texto)}</div><div class="bts"><span class="z-btn" data-act="z.msgOk">Aceptar</span></div></div>`;
@@ -3319,6 +3659,7 @@ function pasarela() {
 }
 function iniciaPago() {
   const f = S.nav.form, imp = f.c['71'];
+  if (C2) { aviso('En este caso el cliente no puede pagar el IVA ahora: no hay que obtener NRC. Elige el tipo «Reconocimiento de deuda con solicitud de aplazamiento».', 'warn'); return; }
   hito('pagoIniciado');
   S.nav.pasarela = { fase: 'menu', usarIban: false, iban: '', conforme: false, err: null, importe: imp };
   const ya = S.nav.tabs.find(t => rutaDe(t) === 'www1/pago');
@@ -3429,6 +3770,339 @@ function aceptaCert() {
   navega('www1/pre303');
 }
 
+/* ==== 12c. CASO 2: RECONOCIMIENTO DE DEUDA Y SOLICITUD DE APLAZAMIENTO ===== */
+// Réplica de las pantallas de la Sede: «Formalizar» con reconocimiento de deuda, aviso, diálogo de firma,
+// resultado con «Tramitar deuda» y el justificante, detalle de la liquidación, alta de la solicitud de
+// aplazamiento, ventana emergente de firma y resultado con el CSV. Clave, CSV y expediente son de prueba.
+const TIPO_APLAZ = 'Reconocimiento de deuda con solicitud de aplazamiento';
+const fechaGuion = t => String(t || '').replace(/\//g, '-');                  // 14/10/2026 → 14-10-2026
+const objetoTributario = () => `${CONFIG.periodo} ${CONFIG.ejercicio} 303-I.V.A. EJER:${CONFIG.ejercicio} PER:${CONFIG.periodo}`;
+const descripcionDeuda = () => `303-I.V.A. EJER:${CONFIG.ejercicio} PER:${CONFIG.periodo}`;
+const PROTECCION_DATOS = 'De acuerdo con el Art. 13 del Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo de 27 de abril de 2016 y el artículo 11 de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, se informa que los datos personales que va a facilitar serán tratados por la Agencia Estatal de Administración Tributaria con la finalidad de la aplicación efectiva del sistema tributario estatal y aduanero. Podrá encontrar más información sobre los posibles tratamientos, cesiones y el procedimiento para ejercer los derechos establecidos en los artículos 15 a 22 del citado Reglamento en el siguiente';
+const ICO_AJUSTES = sv(16, 16, '<path d="M2 5h7M12 5h2M2 11h2M7 11h7" stroke="#5f6368" stroke-width="1.5"/><circle cx="10.5" cy="5" r="1.8" fill="none" stroke="#5f6368" stroke-width="1.4"/><circle cx="5.5" cy="11" r="1.8" fill="none" stroke="#5f6368" stroke-width="1.4"/>');
+
+/* --- «Firmar y Enviar» desde «Formalizar Ingreso/Devolución» --- */
+function firmarFormalizar() {
+  const f = S.nav.form, fz = f && f.formalizar;
+  if (!fz) return;
+  if (!C2) { aviso(`En este ejercicio la declaración se presenta desde a3 (Presentación directa) con el NRC: no firmes desde la Sede. Copia el NRC y vuelve a a3eco (paso ${pasoDe('nrcPegado')}).`, 'warn'); return; }
+  if (fz.tipo !== TIPO_APLAZ) {
+    aviso(fz.tipo === 'A ingresar' ? `En este caso el cliente no puede pagar el IVA ahora: elige el tipo de declaración «${TIPO_APLAZ}».`
+      : `En este caso se solicita el aplazamiento: elige el tipo de declaración «${TIPO_APLAZ}».`, 'warn');
+    return;
+  }
+  f.envio = { fase: 'aviso', conforme: false };
+  commit();
+}
+function capaEnvioSede(f) {
+  const e = f.envio;
+  if (e.fase === 'aviso') {
+    return `<div class="z-mask" style="z-index:30"></div><div class="z-win z-avs" style="top:58px;width:660px;z-index:31"><div class="wh">Aviso</div>
+      <div class="cu"><div class="t">Avisos para la presentación del modelo confeccionado mediante este formulario</div>
+        <div class="x">Se va a proceder a firmar y enviar la declaración, pero tiene avisos que igual debe revisar.<br>¿Desea continuar con la firma y envío de la declaración?</div>
+        <div class="bts"><span class="z-btn" data-act="z.avCancelar">Cancelar</span><span class="z-btn foco" data-act="z.avContinuar">Continuar</span></div></div></div>`;
+  }
+  const dat = generaDAT(OBJ, String(CONFIG.ejercicio), CONFIG.periodo, f.c);
+  return `<div class="z-mask" style="z-index:30"></div><div class="z-win z-dfm" style="top:62px;width:512px;z-index:31"><div class="wh">Diálogo Firma</div>
+    <div class="cu">
+      <div class="c1">Confirmación presentación del modelo 303<br>Para finalizar el proceso marque "Conforme" y pulse en "Firmar y Enviar"</div>
+      <div class="nm">${esc(CERT.nif)} ${esc(CERT.titular)}</div>
+      <div class="nm">en Nombre de ${esc(OBJ.nif)} ${esc(nombreForm303(OBJ))}</div>
+      <div class="bar"><label class="z-chk2" data-act="z.dfConforme"><i class="${e.conforme ? 'on' : ''}"></i>Conforme</label>
+        <span class="z-btn${e.conforme ? '' : ' gris'}" data-act="z.dfFirmar">Firmar y Enviar</span><span class="z-btn" data-act="z.dfCancelar">Cancelar</span></div>
+      <div class="t2">Usted va a firmar la siguiente información</div>
+      <div class="dat sel-txt" data-scroll="z-dat">${esc(dat)}</div>
+      <div class="t3">Información sobre el tratamiento de datos personales</div>
+      <div class="lg">${PROTECCION_DATOS} <span class="pr-lk n" data-act="sd.otro">enlace</span> .</div>
+    </div></div>`;
+}
+/** Firma del «Diálogo Firma»: la declaración queda presentada y la deuda registrada con su clave de liquidación. */
+function presentaSede() {
+  const f = S.nav.form, e = f && f.envio;
+  if (!e || e.fase !== 'firma') return;
+  if (!e.conforme) { aviso('Marca la casilla «Conforme» para firmar y enviar la declaración.', 'warn'); return; }
+  const d = ahora();
+  S.nav.presentada = {
+    fecha: fechaTxt(d), hora: horaTxt(d, true), csv: 'SIMU' + azar(12, ALNUM), just: '303' + azar(10, DIG),
+    registro: `${CONFIG.ejercicio}303${azar(8, DIG)}S`, clave: 'A' + CONFIG.delegacion + '099' + azar(11, DIG),   // «A» + 16 dígitos
+    importe: f.c['71'], casillas: f.c, tipo: TIPO_APLAZ,
+  };
+  Object.assign(f, { fase: 'presentada', formalizar: null, envio: null, errores: false, apartados: false, msg: null });
+  hito('presentadaSede');
+  commit();
+}
+
+/* --- Página de resultado de la presentación (con «Tramitar deuda» y el justificante) --- */
+function pgPresentada() {
+  const p = S.nav.presentada;
+  return `<div class="sd">${sdCab(true)}<div class="pr" style="flex:1">
+    <div class="pr-tit">Impuesto sobre el Valor Añadido. Autoliquidación. Modelo 303</div>
+    <div class="pr-bar"><span class="z-btn" data-act="pr.nueva">${ICO.z_nueva}Nueva declaración</span></div>
+    <div class="pr-ok">Su presentación ha sido realizada con éxito</div>
+    <div class="pr-av"><div class="h">AVISOS IMPORTANTES:</div>
+      <ul><li>La declaración ha quedado presentada con importe <b>pendiente de ingreso de ${(p.importe / 100).toFixed(2)} euros</b>, que ha sido registrado con clave de liquidación <b class="sel-txt">${esc(p.clave)}</b>.<br>
+        Ha manifestado su intención de solicitar un aplazamiento del pago.<br>
+        <b class="r">Queda pendiente la presentación de la solicitud del aplazamiento.</b> <b>Puede realizar dicha presentación en este momento, pulsando en</b> <span class="pr-lk" data-act="pr.tramitar">Tramitar deuda.</span></li></ul></div>
+    <p>Puede imprimir o guardar el documento PDF justificante de la presentación que se muestra en un marco al final de esta página. En el caso de que tenga problemas para visualizar dicho documento PDF, puede acceder a él utilizando el <span class="pr-lk n" data-act="sd.otro">Cotejo de documentos mediante código seguro de verificación</span>.</p>
+    <p>La autenticidad de esta declaración puede ser comprobada mediante el Código Seguro de Verificación <b class="sel-txt">${esc(p.csv)}</b> en <span class="pr-lk n" data-act="sd.otro">${SEDE}</span></p>
+    ${visorWeb({ id: 'just', doc: 'just', titulo: `Justificante AEAT. CSV=${p.csv}`, alto: 500, zoom: 67, nombre: `${p.csv}.pdf` })}
+  </div>${sdPie()}</div>`;
+}
+/** Visor de PDF del navegador (como el integrado en la página o el de una pestaña con un PDF). */
+function visorWeb(o) {
+  const pags = paginasDoc(o.doc), z = S.nav.cv[o.id] || o.zoom;
+  const ic = d => sv(20, 20, d, '0 0 24 24');
+  const I = {
+    menu: ic('<path d="M3 6h18M3 12h18M3 18h18" stroke="#f1f1f1" stroke-width="2"/>'),
+    ajustar: ic('<rect x="5" y="3" width="14" height="18" rx="1" fill="none" stroke="#f1f1f1" stroke-width="2"/><path d="M9 9l3-3 3 3M9 15l3 3 3-3" fill="none" stroke="#f1f1f1" stroke-width="1.6"/>'),
+    girar: ic('<path d="M7 12a5 5 0 1 0 2-4" fill="none" stroke="#f1f1f1" stroke-width="2"/><path d="M5 5v4h4" fill="none" stroke="#f1f1f1" stroke-width="2"/>'),
+    bajar: ic('<path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="#f1f1f1" stroke-width="2"/>'),
+    impr: ic('<path d="M7 9V3h10v6" fill="none" stroke="#f1f1f1" stroke-width="2"/><rect x="3" y="9" width="18" height="8" rx="1" fill="none" stroke="#f1f1f1" stroke-width="2"/><rect x="7" y="14" width="10" height="7" fill="#323639" stroke="#f1f1f1" stroke-width="2"/>'),
+    mas: ic('<circle cx="12" cy="5" r="1.8" fill="#f1f1f1"/><circle cx="12" cy="12" r="1.8" fill="#f1f1f1"/><circle cx="12" cy="19" r="1.8" fill="#f1f1f1"/>'),
+  };
+  const b = (act, cont, tit, extra = '') => `<span class="cv-ib" data-act="${act}" title="${tit}"${extra}>${cont}</span>`;
+  return `<div class="cv${o.alto ? '' : ' full'}"${o.alto ? ` style="height:${o.alto}px"` : ''}>
+    <div class="cv-bar">${b('cv.otro', I.menu, 'Menú')}<span class="cv-t">${esc(o.titulo)}</span>
+      <div class="cv-mid"><span class="cv-n">1</span><span>/&nbsp;&nbsp;${pags.length}</span><span class="cv-sep"></span>
+        ${b('cv.zoom', '−', 'Alejar', ` data-id="${o.id}" data-z="${o.zoom}" data-d="-10"`)}<span class="cv-n w">${z}%</span>${b('cv.zoom', '+', 'Acercar', ` data-id="${o.id}" data-z="${o.zoom}" data-d="10"`)}
+        <span class="cv-sep"></span>${b('cv.otro', I.ajustar, 'Ajustar a la página')}${b('cv.otro', I.girar, 'Girar en sentido antihorario')}</div>
+      <div class="cv-der">${b('cv.descargar', I.bajar, 'Descargar', ` data-doc="${o.doc}" data-n="${esc(o.nombre)}"`)}${b('cv.imprimir', I.impr, 'Imprimir')}${b('cv.otro', I.mas, 'Más acciones')}</div></div>
+    <div class="cv-doc" data-scroll="cv-${o.id}"><div style="zoom:${z / 100}">${pags.map(p => `<div class="pv-page${p.startsWith('<svg') ? ' pdf' : ''}"><div class="pv-wm">SIMULACIÓN – SIN VALIDEZ</div>${p}</div>`).join('')}</div></div>
+  </div>`;
+}
+function pgSinDeuda() {
+  return `<div class="sd">${sdCab(true)}<div class="dl" style="flex:1"><div class="dl-t">DETALLE DE LA LIQUIDACIÓN</div>
+    <div class="dl-av"><div class="h">Avisos</div><p>No existen deudas pendientes para el NIF identificado.</p></div></div>${sdPie()}</div>`;
+}
+
+/* --- Detalle de la liquidación («Tramitar deuda») --- */
+function pgDeuda() {
+  const p = S.nav.presentada, s = S.nav.sesion;
+  if (!p) return pgSinDeuda();
+  const fila = (k, v) => `<div><span class="k">${k}</span> <span class="v">${esc(v)}</span></div>`;
+  return `<div class="sd">${sdCab(true)}<div class="dl" style="flex:1">
+    <div class="dl-t">DETALLE DE LA LIQUIDACIÓN</div>
+    <div class="dl-menu"><span data-act="dl.aplazar">Aplazar ▾</span><span data-act="dl.otro" data-o="Compensar">Compensar ▾</span><span data-act="dl.otro" data-o="Pagar">Pagar ▾</span></div>
+    <div class="dl-av"><div class="h">Avisos</div><p>Está actuando en nombre propio (NIF: ${esc(s.nif)}).</p>
+      <p>Si no es correcto, puede cambiarlo en la caja que hay en la parte superior derecha, junto a la fecha y hora, haciendo clic en la flecha blanca que apunta hacia abajo.</p></div>
+    <div class="dl-h">Datos identificativos del Presentador</div>
+    <div class="dl-b">${fila('NIF:', s.nif)}${fila('Nombre:', s.nombre)}${fila('Domicilio:', CONFIG.domicilio || '')}</div>
+    <div class="dl-h">Datos identificativos del Obligado Tributario</div>
+    <div class="dl-b">${fila('NIF:', OBJ.nif)}${fila('Nombre:', NOMBRE_SIN_PUNTOS)}</div>
+    <div class="dl-h">Datos de la Clave de Liquidación ${esc(p.clave)}</div>
+    <div class="dl-b">${fila('Objeto tributario:', objetoTributario())}${fila('Fecha de liquidación:', fechaGuion(p.fecha))}${fila('Fecha límite ingreso en voluntaria:', fechaGuion(fechaCorta(finPlazo())))}${fila('Número de referencia:', p.just)}${fila('Importe de la cuota:', fmt(p.importe) + ' euros')}</div>
+  </div>${sdPie()}</div>`;
+}
+
+/* --- Alta de la solicitud de aplazamiento («Aplazar») --- */
+const aplazNuevo = () => ({ garantia: 'EX', entidad: 'COL', usarIban: false, dc: '', ent: '', suc: '', dcc: '', cta: '', plazos: '', fecha: '', motivo: '', err: [], firma: null, pend: null });
+const CAMPOS_CCC = [['dc', 2, 'Dígito control Iban'], ['ent', 4, 'Código Entidad'], ['suc', 4, 'Código Sucursal'], ['dcc', 2, 'Cuenta DC'], ['cta', 10, 'Código Cuenta']];
+function pgAplazar() {
+  const p = S.nav.presentada;
+  if (!p) return pgSinDeuda();
+  if (S.nav.aplazamiento) return pgAplazResultado();
+  const a = S.nav.aplaz || (S.nav.aplaz = aplazNuevo());
+  const rd = (campo, v, t) => `<label class="ap-op" data-act="ap.radio" data-c="${campo}" data-v="${v}"><i class="rd${a[campo] === v ? ' on' : ''}"></i><span>${t}</span></label>`;
+  const inp = (k, n, w) => `<input class="ap-in" data-ap="${k}" data-n="${n}" data-key="ap-${k}" style="width:${w}px" value="${esc(a[k])}"${a.usarIban ? ' disabled' : ''} inputmode="numeric" spellcheck="false" autocomplete="off">`;
+  const col = (t, cont) => `<div class="ap-col"><span>${t}</span>${cont}</div>`;
+  const masc = '*'.repeat(20) + sinEspacios(CONFIG.iban).slice(-4);
+  return `<div class="sd">${sdCab(true)}<div class="dl" style="flex:1">
+    <div class="dl-t">ALTA SOLICITUD</div>
+    <div class="dl-h">Obligado</div>
+    <div class="dl-b ap-fila"><div style="width:50%"><span class="k">N.I.F. :</span> ${esc(OBJ.nif)}</div><div><span class="k">NOMBRE :</span> ${esc(NOMBRE_SIN_PUNTOS)}</div></div>
+    <div class="dl-h">Datos de la Deuda</div>
+    <div class="dl-b ap-fila"><div style="width:24%"><span class="k">Deuda:</span> ${esc(p.clave)}</div><div style="width:14%"><span class="k">Periodo:</span> ${CONFIG.periodo}</div><div style="width:15%"><span class="k">Ejercicio:</span> ${CONFIG.ejercicio}</div><div><span class="k">Descripción:</span> ${esc(descripcionDeuda())}</div></div>
+    <div class="dl-h">Tipo de Garantías Ofrecidas</div>
+    <div class="dl-b ap-ops" style="padding-bottom:16px">${rd('garantia', 'EX', 'Exención')}${rd('garantia', 'GA', 'Garantía (con o sin dispensa)')}</div>
+    <div class="dl-h">Cumplimente los datos de domiciliación bancaria (obligatorio)</div>
+    <div class="dl-b">
+      <div class="ap-ops">${rd('entidad', 'COL', 'Entidad COLABORADORA española')}${rd('entidad', 'EXT', 'Entidad NO COLABORADORA española o entidad EXTRANJERA de la zona SEPA (puede conllevar gastos de gestión)')}</div>
+      <label class="ap-op ap-chk" data-act="ap.iban"><i class="ck${a.usarIban ? ' on' : ''}"></i><span>Marque esta opción si desea utilizar el siguiente IBAN para domiciliar el pago ${masc}</span></label>
+      <div class="ap-cc">${col('Cd. País Iban', '<input class="ap-in ro" value="ES" readonly tabindex="-1" style="width:38px">')}${col('Dígito control Iban', inp('dc', 2, 38))}${col('Código Entidad', inp('ent', 4, 46))}${col('Código Sucursal', inp('suc', 4, 46))}${col('Cuenta DC', inp('dcc', 2, 38))}${col('Código Cuenta', inp('cta', 10, 76))}</div>
+      <div class="ap-nota">Le recordamos que la cuenta bancaria consignada, además de estar abierta en una entidad colaboradora de la AEAT, debe cumplir los siguientes requisitos: a) ser de su titularidad, b) ser una cuenta a la vista o de ahorro y c) que admita la domiciliación de pagos.</div></div>
+    <div class="dl-h">Propuesta de Pago</div>
+    <div class="dl-b"><div class="ap-f"><span>Nº de plazos de duración (periodicidad mensual)</span><input class="ap-in" data-ap="plazos" data-n="2" data-key="ap-plazos" style="width:38px" value="${esc(a.plazos)}" inputmode="numeric" spellcheck="false" autocomplete="off"></div>
+      <div class="ap-f"><span>Fecha de primer plazo (debe ser un día 5 ó 20)</span><input class="ap-in" type="date" data-ap="fecha" data-key="ap-fecha" value="${esc(a.fecha)}" style="width:118px"></div></div>
+    <div class="dl-h">Motivo de la Solicitud</div>
+    <div class="dl-b"><div class="ap-nota" style="margin:0 0 6px">Si lo considera conveniente, complete a continuación el motivo de la solicitud, el tipo de garantía, en caso de ofrecerla, y cualquier otra condición del aplazamiento.</div>
+      <textarea class="ap-mot" data-ap="motivo" data-key="ap-motivo" spellcheck="false">${esc(a.motivo)}</textarea></div>
+    ${a.err.length ? `<div class="ap-err"><b>No se ha podido enviar la solicitud. Revise los siguientes datos:</b><ul>${a.err.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+    <span class="ap-btn" data-act="ap.firmar">Firmar Enviar</span>
+  </div>${sdPie()}</div>`;
+}
+/** Lo que se escribe en la solicitud (sin repintar). Un IBAN pegado completo se reparte en sus casillas. */
+function inputAplaz(t, k) {
+  const a = S.nav.aplaz;
+  if (!a) return;
+  const n = +(t.dataset.n || 0);
+  if (n && k !== 'plazos') {
+    const m = /^(?:ES)?(\d{2})(\d{4})(\d{4})(\d{2})(\d{10})$/.exec(sinEspacios(t.value).replace(/[-.]/g, ''));
+    if (m) { [a.dc, a.ent, a.suc, a.dcc, a.cta] = m.slice(1); commit(); return; }
+  }
+  if (n && t.value.length > n) t.value = t.value.slice(0, n);
+  a[k] = t.value;
+  guarda();
+}
+function validaAplaz(a) {
+  const err = [], val = k => String(a[k] || '').trim();
+  if (a.garantia !== 'EX') err.push('Ha marcado «Garantía (con o sin dispensa)» sin aportar ninguna garantía. Para el importe de esta deuda no es necesaria: marque «Exención».');
+  if (a.entidad !== 'COL') err.push('La cuenta del cliente está abierta en una entidad colaboradora española: marque «Entidad COLABORADORA española».');
+  let iban = '';
+  if (a.usarIban) iban = sinEspacios(CONFIG.iban);
+  else if (CAMPOS_CCC.every(([k]) => !val(k))) err.push('Indique la cuenta de domiciliación o marque la opción para utilizar el IBAN que figura en la solicitud.');
+  else {
+    const mal = CAMPOS_CCC.find(([k, n]) => !new RegExp(`^\\d{${n}}$`).test(val(k)));
+    if (mal) err.push(`«${mal[2]}» debe tener ${mal[1]} dígitos.`);
+    else {
+      iban = 'ES' + CAMPOS_CCC.map(([k]) => val(k)).join('');
+      if (!ibanValido(iban)) err.push('El IBAN indicado no es correcto: revise los dígitos de control.');
+      else if (iban !== sinEspacios(CONFIG.iban)) err.push('La cuenta indicada no es de titularidad del obligado tributario.');
+    }
+  }
+  const np = val('plazos');
+  let plazos = 0;
+  if (!np) err.push('Indique el número de plazos de duración.');
+  else if (!/^\d{1,2}$/.test(np) || +np < 1) err.push('El número de plazos no es válido.');
+  else if (+np > 12) err.push('El número de plazos no puede ser superior a 12 (periodicidad mensual).');
+  else plazos = +np;
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(a.fecha || ''), f = m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+  if (!f) err.push('Indique la fecha del primer plazo.');
+  else if (f.getDate() !== 5 && f.getDate() !== 20) err.push('La fecha del primer plazo debe ser un día 5 ó 20.');
+  else if (f <= new Date(ahora().toDateString())) err.push('La fecha del primer plazo debe ser posterior a la fecha de la solicitud.');
+  return { err, iban, plazos, fecha: f };
+}
+function enviaAplaz() {
+  const a = S.nav.aplaz;
+  if (!a || S.nav.aplazamiento) return;
+  const v = validaAplaz(a);
+  a.err = v.err;
+  if (v.err.length) { commit(); return; }
+  a.pend = { iban: v.iban, plazos: v.plazos, fecha: fechaCorta(v.fecha) };
+  a.firma = { conforme: false, ver: false };
+  hito('aplazDatos');
+  commit();
+}
+/** Lo que el cliente pidió en su correo: si la solicitud no coincide, queda anotado como incidencia (no bloquea). */
+function revisaAplaz(a, v) {
+  const pide = CONFIG.aplazamiento, pb = [], fp = fechaDMY(pide.primerPlazo), mot = norm(a.motivo).trim();
+  if (v.plazos !== pide.cuotas) pb.push(`Se solicitaron ${plural(v.plazos, 'plazo', 'plazos')}, pero el cliente pidió ${pide.cuotas} cuotas mensuales.`);
+  if (v.fecha !== fp) pb.push(`La fecha del primer plazo (${v.fecha}) no es la que pidió el cliente (${fp}).`);
+  if (!mot) pb.push('No se indicó el motivo de la solicitud (la falta de liquidez del cliente).');
+  else if (!/LIQUIDEZ|TESORERIA|FALTA DE (FONDOS|SALDO|CAJA)|DIFICULTAD(ES)? (ECONOMICA|FINANCIERA|TRANSITORIA|DE PAGO)|NO (PUEDE|PODEMOS|PUEDEN) (PAGAR|ATENDER|HACER FRENTE)/.test(mot)) {
+    pb.push('El motivo no menciona la falta de liquidez del cliente.');
+  }
+  return pb;
+}
+const datosFirmaAplaz = () => {
+  const a = S.nav.aplaz, v = a.pend || {}, p = S.nav.presentada;
+  return `NIF=${OBJ.nif}&NOMBRE=${NOMBRE_SIN_PUNTOS}&DEUDA=${p.clave}&IMPORTE=${fmt(p.importe)}&GARANTIA=EX&IBAN=${v.iban || ''}&PLAZOS=${v.plazos || ''}&PERIODICIDAD=MENSUAL&FECHA_PRIMER_PLAZO=${fechaGuion(v.fecha)}&MOTIVO=${String(a.motivo || '').trim().toUpperCase()}`.replace(/ /g, '+');
+};
+function capaAplazar() {
+  const a = S.nav.aplaz;
+  if (!a || !a.firma || S.nav.aplazamiento) return '';
+  const f = a.firma, url = `${WWW1}/static_files/common/internet/dep/aduanas/ayudas/FirmaBasica/MiniDialogoFirma.html?TipoFirma=urlEncoded`;
+  return `<div class="pop-mask"></div><div class="pop">
+    <div class="pop-tb"><span class="fav">AT</span><span class="tt">DialogoFirma - Navegador</span><span class="wbtn" data-act="df.otro">${ICO.wmin}</span><span class="wbtn" data-act="df.otro">${ICO.wmax}</span><span class="wbtn x" data-act="df.cancelar" title="Cerrar">${ICO.wclose}</span></div>
+    <div class="pop-url">${ICO_AJUSTES}<span class="u">${esc(url)}</span>${ICO.lupa}</div>
+    <div class="pop-b">
+      <div class="df-box"><div>SOLICITUD DE APLAZAMIENTO/FRACCIONAMIENTO</div><div>Para finalizar el proceso marque "Conforme" y pulse en "Firmar y Enviar"</div></div>
+      <div class="df-h">Datos Firmante</div>
+      <div class="df-l"><span class="k">N.I.F:</span> ${esc(CERT.nif)} &nbsp;<span class="k">Nombre:</span> ${esc(CERT.titular)}</div>
+      <div class="df-l"><span class="k">En nombre de:</span> ${esc(NOMBRE_SIN_PUNTOS)} &nbsp;${esc(OBJ.nif)}</div>
+      <div class="df-bar"><label class="df-c" data-act="df.conforme"><i class="ck${f.conforme ? ' on' : ''}"></i>Conforme</label><span class="df-btn${f.conforme ? '' : ' gris'}" data-act="df.firmar">Firmar y Enviar</span><span class="df-btn az" data-act="df.cancelar">Cancelar</span><span class="df-btn az" data-act="df.mostrar">Mostrar/Ocultar datos a firmar</span></div>
+      ${f.ver ? `<div class="df-datos sel-txt">${esc(datosFirmaAplaz())}</div>` : ''}
+      <div class="df-pd"><b>Información sobre el tratamiento de datos personales</b><br>${PROTECCION_DATOS} <span class="pr-lk" data-act="sd.otro">enlace</span> ${ICO.s_ext}</div>
+    </div></div>`;
+}
+/** «Firmar y Enviar» en la ventana de firma: la solicitud queda dada de alta («Solicitud en trámite»). */
+function firmaAplazamiento() {
+  const a = S.nav.aplaz, f = a && a.firma, p = S.nav.presentada;
+  if (!f || !p || S.nav.aplazamiento) return;
+  if (!f.conforme) { aviso('Marca la casilla «Conforme» para firmar y enviar la solicitud.', 'warn'); return; }
+  const d = ahora(), v = a.pend;
+  S.nav.aplazamiento = {
+    expediente: CONFIG.delegacion + CONFIG.ejercicio + '99' + azar(7, DIG), csv: 'SIMU' + azar(12, ALNUM), fecha: fechaTxt(d), hora: horaTxt(d, true),
+    clave: p.clave, importe: p.importe, plazos: v.plazos, primerPlazo: v.fecha, iban: v.iban, garantia: 'EX Exención',
+    motivo: String(a.motivo || '').trim().replace(/\s+/g, ' ').toUpperCase(),
+  };
+  a.firma = null;
+  const pb = revisaAplaz(a, v);
+  S.incidencias.push({ paso: pasoDe('aplazPresentado'), titulo: 'Solicitud de aplazamiento', pb, hora: horaC(d), ts: Date.now() });
+  hito('aplazPresentado');
+  if (pb.length) aviso(`Solicitud de aplazamiento dada de alta, pero ${plural(pb.length, 'dato no coincide', 'datos no coinciden')} con lo que pidió el cliente (anotado como incidencia).`, 'warn');
+  commit();
+}
+function pgAplazResultado() {
+  const x = S.nav.aplazamiento, k = t => `<span class="k">${t}</span>`;
+  return `<div class="sd">${sdCab(true)}<div class="dl" style="flex:1">
+    <div class="dl-menu" style="margin-top:2px"><span data-act="ar.otro">Gestión de domicilios</span><span data-act="ar.otro">Gestión Domiciliaciones ▾</span></div>
+    <div class="dl-av ar-av"><div class="h">Avisos</div>
+      <p>Su solicitud de aplazamiento / fraccionamiento ha sido dada de alta correctamente en el sistema el día ${fechaGuion(x.fecha)} a las ${x.hora}horas.</p>
+      <p>El código asociado a su expediente es el <span class="sel-txt">${x.expediente}</span>. Este código será de utilidad para futuras referencias.</p>
+      <p>La autenticidad de este documento puede ser comprobada mediante el Código Seguro Verificación (<span class="pr-lk" data-act="ar.csv" title="Abrir el justificante de la solicitud">${x.csv}</span>) en ${CONFIG.dominioSede}</p></div>
+    <div class="dl-h">Datos Obligado</div>
+    <div class="dl-b">${k('Nif:')} ${esc(OBJ.nif)} &nbsp;${esc(NOMBRE_SIN_PUNTOS)}</div>
+    <div class="dl-h">Datos Solicitud</div>
+    <div class="dl-b">
+      <div class="ap-fila"><div style="width:50%">${k('Solicitud :')} ${x.expediente}</div><div>${k('Estado de tramitación:')} Solicitud en trámite</div></div>
+      <div class="ap-fila"><div style="width:33.3%">${k('Tipo Solicitud:')} Aplaz/Fracc</div><div style="width:33.3%">${k('Forma de garantizar:')} ${x.garantia}</div><div>${k('Fecha Presentación:')} ${fechaGuion(x.fecha)}</div></div>
+      <div>${k('Importe Solicitado:')} ${fmt(x.importe)}</div>
+      <div>${k('Domiciliación grabada en el momento de la presentación de la solicitud:')} ${x.iban.match(/.{1,4}/g).join('-')}</div>
+      <div>${k('Motivo:')} ${esc(x.motivo)}</div>
+    </div>
+    <div class="dl-h">Relación de deudas</div>
+    <div class="dl-b" style="padding:16px 4px 6px"><table class="ar-tb"><tr><th>Deuda</th><th>Importe solicitado</th><th>Nº Plazos</th><th>Periodicidad</th><th>Fecha primer plazo</th></tr>
+      <tr><td>${x.clave}</td><td class="n">${fmt(x.importe)}</td><td>${x.plazos}</td><td></td><td>${fechaGuion(x.primerPlazo)}</td></tr></table></div>
+  </div>${sdPie()}</div>`;
+}
+/** Pestaña con el justificante de la solicitud (cotejo por CSV). */
+function pgCotejo() {
+  if (!S.nav.aplazamiento) return '<div class="cv full"><div class="cv-bar"><span class="cv-t">CotejoDocIdSv</span></div><div class="cv-doc"></div></div>';
+  return visorWeb({ id: 'cotejo', doc: 'justAplaz', titulo: 'CotejoDocIdSv', zoom: 100, nombre: 'CotejoDocIdSv.pdf' });
+}
+function abreCotejo() {
+  const ya = S.nav.tabs.find(t => rutaDe(t) === 'www1/cotejo');
+  if (ya) S.nav.activa = ya.id; else nuevaPestana('www1/cotejo');
+  commit();
+}
+
+const ACT_C2 = {
+  // Formalizar › aviso › diálogo de firma
+  'z.avCancelar': () => { if (S.nav.form) { S.nav.form.envio = null; commit(); } },
+  'z.avContinuar': () => { if (S.nav.form) { S.nav.form.envio = { fase: 'firma', conforme: false }; commit(); } },
+  'z.dfConforme': () => { const e = S.nav.form && S.nav.form.envio; if (e) { e.conforme = !e.conforme; commit(); } },
+  'z.dfFirmar': () => presentaSede(),
+  'z.dfCancelar': () => { if (S.nav.form) { S.nav.form.envio = null; commit(); } },
+  // Resultado de la presentación
+  'pr.tramitar': () => navega('www1/deuda'),
+  'pr.nueva': () => aviso('La declaración del 3T ya está presentada. Para seguir, pulsa «Tramitar deuda» en el cuadro de avisos importantes.', 'warn'),
+  // Detalle de la liquidación
+  'dl.aplazar': () => {
+    if (S.nav.aplazamiento) aviso(`Esta deuda ya tiene una solicitud de aplazamiento en trámite (expediente ${S.nav.aplazamiento.expediente}).`);
+    navega('www1/aplazar');
+  },
+  'dl.otro': t => aviso(`«${t.dataset.o}» no forma parte de este caso: el cliente pide aplazar el pago. Pulsa «Aplazar».`, 'warn'),
+  // Alta de la solicitud y ventana de firma
+  'ap.radio': t => { const a = S.nav.aplaz; if (a) { a[t.dataset.c] = t.dataset.v; commit(); } },
+  'ap.iban': () => { const a = S.nav.aplaz; if (a) { a.usarIban = !a.usarIban; if (a.usarIban) Object.assign(a, { dc: '', ent: '', suc: '', dcc: '', cta: '' }); commit(); } },
+  'ap.firmar': () => enviaAplaz(),
+  'df.conforme': () => { const f = S.nav.aplaz && S.nav.aplaz.firma; if (f) { f.conforme = !f.conforme; commit(); } },
+  'df.firmar': () => firmaAplazamiento(),
+  'df.cancelar': () => { if (S.nav.aplaz) { S.nav.aplaz.firma = null; commit(); } },
+  'df.mostrar': () => { const f = S.nav.aplaz && S.nav.aplaz.firma; if (f) { f.ver = !f.ver; commit(); } },
+  'df.otro': () => {},
+  'ar.csv': () => abreCotejo(),
+  'ar.otro': () => fuera(),
+  // Visor de PDF del navegador
+  'cv.zoom': t => { const id = t.dataset.id, z = S.nav.cv[id] || +t.dataset.z; S.nav.cv[id] = Math.max(25, Math.min(200, z + +t.dataset.d)); commit(); },
+  'cv.descargar': t => {
+    S.nav.guardando = t.dataset.doc;
+    dialogoArchivo('nav', { modo: 'guardar', titulo: 'Guardar como', ruta: S.nav.ultGuardar || DESCARGAS, nombre: t.dataset.n, accion: 'guardarDocNav' });
+  },
+  'cv.imprimir': () => msg('nav', 'Imprimir', 'La impresión no está disponible en el simulador.\nUsa el icono de descarga para guardar el documento en la carpeta del cliente.'),
+  'cv.otro': () => fuera(),
+};
+
 /* ==== 12b. CORREO DEL DESPACHO (WEBMAIL SIMULADO) ======================== */
 // Webmail de formación con la composición de un correo web actual. Todo es ficticio: dominio
 // «correo.simulador», direcciones «.simulador», sin logotipos de terceros y sin ninguna conexión.
@@ -3437,19 +4111,28 @@ function aceptaCert() {
 
 const DOM_CORREO = 'correo.simulador';
 const YO = { n: CONFIG.usuario, e: CONFIG.emailUsuario };
-const CT = {
+// «norte» es, en cada caso, la empresa de nombre parecido al cliente (señuelo para comprobar la dirección).
+const CT = Object.assign(C2 ? {
+  cliente: { n: 'Rosa Martí Soler', e: 'administracion@logisticaslevante.simulador' },
+  norte: { n: 'Administración Logística Levantina', e: 'administracion@logisticalevantina.simulador', empresa: 'Logística Levantina Demo, S.L.', firma: 'Administración\nLogística Levantina Demo, S.L.' },
+} : {
   cliente: { n: 'Javier Álamo Ortega', e: 'administracion@distribucionesalamo.simulador' },
-  norte: { n: 'Contabilidad Álamo Norte', e: 'contabilidad@alamonorte.simulador' },
-  lucero: { n: 'Elena Lucero Gil', e: 'admin@reformaslucero.simulador' },
+  norte: { n: 'Contabilidad Álamo Norte', e: 'contabilidad@alamonorte.simulador', empresa: 'Distribuciones Álamo Norte Demo, S.L.', firma: 'Contabilidad\nDistribuciones Álamo Norte Demo, S.L.' },
+}, {
+  lucero: { n: 'Elena Lucero Gil', e: 'admin@reformaslucero.simulador', empresa: 'Reformas Lucero Demo SL', firma: 'Elena Lucero Gil\nReformas Lucero Demo SL' },
   laura: { n: 'Laura Ibarra', e: 'laura.ibarra@despacho-demo.simulador' },
   boletin: { n: 'Formación Fiscal Demo', e: 'boletin@formacionfiscal.simulador' },
   daemon: { n: 'Mail Delivery Subsystem', e: 'mailer-daemon@' + DOM_CORREO },
-};
+});
 const CONTACTOS = [CT.cliente, CT.norte, CT.lucero, CT.laura, CT.boletin];
-const FIRMA_CLIENTE = 'Javier Álamo Ortega\nAdministración · Distribuciones Álamo Demo, S.L.';
+const FIRMA_CLIENTE = C2 ? 'Rosa Martí Soler\nAdministración · Soluciones Logísticas del Levante SL' : 'Javier Álamo Ortega\nAdministración · Distribuciones Álamo Demo, S.L.';
 const FIRMA_DESPACHO = 'Despacho Demo · Asesoría fiscal y contable';
-/** Otras empresas: si un adjunto lleva su nombre, el cliente lo detecta. */
-const OTRAS_EMPRESAS = [['LUCERO', 'Reformas Lucero Demo SL'], ['NORTE', 'Distribuciones Álamo Norte Demo, S.L.']];
+/** Otras empresas: si el asunto o un adjunto lleva su nombre, el cliente lo detecta. */
+const OTRAS_EMPRESAS = C2
+  ? [['LUCERO', 'Reformas Lucero Demo SL'], ['LEVANTINA', 'Logística Levantina Demo, S.L.'], ['NORTE', 'Distribuciones Álamo Norte Demo, S.L.'], ['ALAMO', 'Distribuciones Álamo Demo, S.L.']]
+  : [['LUCERO', 'Reformas Lucero Demo SL'], ['NORTE', 'Distribuciones Álamo Norte Demo, S.L.'], ['LEVANTINA', 'Logística Levantina Demo, S.L.'], ['LOGISTICAS DEL LEVANTE', 'Soluciones Logísticas del Levante SL']];
+const PASO_BORRADOR = pasoDe('borradorEnviado'), PASO_AVISO = pasoDe('justificanteEnviado');
+const pasoCorreo = () => (presentacion() ? PASO_AVISO : PASO_BORRADOR);
 
 /* --- Plantillas del despacho (Más opciones › Plantillas): texto real que usa el despacho --- */
 const PLANTILLAS = [
@@ -3641,7 +4324,10 @@ function correoInicial() {
     return m;
   };
   const yo = { n: YO.n, e: YO.e };
-  add({ de: CT.cliente, fecha: F(5, 10, 14), asunto: 'Facturas de septiembre',
+  if (C2) add({ de: CT.cliente, fecha: F(8, 11, 2), asunto: 'Facturas de septiembre y previsión de tesorería',
+    cuerpo: `Buenos días:\n\nOs adjunto las facturas de septiembre que faltaban; con esto ya tenéis todo el trimestre.\n\nOs aviso de que este trimestre vamos muy justos de tesorería: uno de nuestros principales clientes nos está pagando a 90 días y no vamos a poder pagar el IVA de una vez. Cuando tengáis el borrador, enviádmelo y os digo cómo queremos hacerlo.\n\nUn saludo,\n${FIRMA_CLIENTE}`,
+    adj: [{ nombre: 'Facturas septiembre 2026.pdf', tipo: 'pdf', doc: 'fichero', kb: 386 }] });
+  else add({ de: CT.cliente, fecha: F(5, 10, 14), asunto: 'Facturas de septiembre',
     cuerpo: `Buenos días:\n\nOs envío las facturas de septiembre que faltaban para cerrar el trimestre. Con esto ya tenéis todas las de julio a septiembre.\n\nCuando tengáis el borrador del IVA del tercer trimestre, enviádmelo para revisarlo antes de presentarlo, como siempre.\n\nUn saludo,\n${FIRMA_CLIENTE}`,
     adj: [{ nombre: 'Facturas septiembre 2026.pdf', tipo: 'pdf', doc: 'fichero', kb: 412 }] });
   // Caso anterior de otro cliente, con las plantillas del despacho: borrador → conformidad → presentación → aviso → acuse
@@ -3661,10 +4347,13 @@ function correoInicial() {
   add({ de: CT.lucero, hilo: m3.hilo, fecha: F(9, 13, 5), asunto: 'Re: ' + m3.asunto,
     cuerpo: `Recibido, muchas gracias. Tendremos saldo en la cuenta.\n\nElena` + citaDe(m3) });
   add({ de: CT.norte, fecha: F(13, 12, 20), asunto: 'Consulta modelo 347',
-    cuerpo: `Hola:\n\n¿Podéis confirmarnos si este año tenemos que presentar el modelo 347? Desde junio trabajamos con un proveedor nuevo.\n\nGracias,\nContabilidad\nDistribuciones Álamo Norte Demo, S.L.` });
-  add({ de: CT.boletin, fecha: F(15, 8, 0), cat: 'promos', leido: false, asunto: 'Webinar gratuito: cierre del IVA del ejercicio',
+    cuerpo: `Hola:\n\n¿Podéis confirmarnos si este año tenemos que presentar el modelo 347? Desde junio trabajamos con un proveedor nuevo.\n\nGracias,\n${CT.norte.firma}` });
+  const dBol = C2 ? 13 : 15, dLau = C2 ? 13 : 15;
+  add({ de: CT.boletin, fecha: F(dBol, 8, 0), cat: 'promos', leido: false, asunto: 'Webinar gratuito: cierre del IVA del ejercicio',
     cuerpo: 'Apúntate a nuestra sesión en directo sobre las novedades del IVA para el cierre del ejercicio: prorrata, regularizaciones y SII.\n\nPlazas limitadas.\n\nFormación Fiscal Demo (boletín ficticio del simulador)' });
-  add({ de: CT.laura, fecha: F(15, 17, 42), leido: false, asunto: 'Procedimiento: conformidad del cliente antes de presentar',
+  if (C2) add({ de: CT.laura, fecha: F(dLau, 17, 42), leido: false, asunto: 'Procedimiento: conformidad del cliente y aplazamiento del IVA',
+    cuerpo: `Hola:\n\nTe recuerdo cómo trabajamos los impuestos de este trimestre:\n\n1. Antes de presentar, envía al cliente el borrador en PDF con la plantilla «Envío de borrador» (Redactar › ⋮ Más opciones › Plantillas). Completa todos sus datos: empresa, saludo, importe de cada modelo (si alguno no aplica, indícalo), última factura emitida del trimestre, fecha límite para su conformidad y tu nombre.\n2. No presentes nada hasta tener su conformidad por escrito (su respuesta a ese correo).\n3. Si el cliente pide aplazar el IVA, la declaración se presenta en la Sede con el tipo «Reconocimiento de deuda con solicitud de aplazamiento» y, justo después, se solicita el aplazamiento desde «Tramitar deuda» › «Aplazar», con las cuotas y el día de cargo que nos haya indicado. Guarda en su carpeta los dos justificantes: el de la declaración y el de la solicitud.\n4. Una vez presentado, envíale los justificantes con la plantilla «Presentación de impuesto», adaptada al aplazamiento: modelo, empresa, trimestre y año, importe, cuotas y fecha del primer cargo, y los últimos 4 dígitos de su cuenta.\n\nSi falta algún dato, el cliente suele avisar; anótalo para la próxima vez.\n\nOjo con la dirección: tenemos otro cliente con un nombre muy parecido («Logística Levantina») y es fácil equivocarse.\n\nGracias,\nLaura Ibarra\n${FIRMA_DESPACHO}` });
+  else add({ de: CT.laura, fecha: F(dLau, 17, 42), leido: false, asunto: 'Procedimiento: conformidad del cliente antes de presentar',
     cuerpo: `Hola:\n\nTe recuerdo cómo trabajamos los impuestos de este trimestre:\n\n1. Antes de presentar, envía al cliente el borrador en PDF con la plantilla «Envío de borrador» (Redactar › ⋮ Más opciones › Plantillas). Completa todos sus datos: empresa, saludo, importe de cada modelo (si alguno no aplica, indícalo), última factura emitida del trimestre, fecha límite para su conformidad y tu nombre.\n2. No presentes nada hasta tener su conformidad por escrito (su respuesta a ese correo).\n3. Una vez presentado, envíale el justificante con la plantilla «Presentación de impuesto»: modelo, empresa, trimestre y año, importe y los últimos 4 dígitos de su cuenta.\n\nSi falta algún dato, el cliente suele avisar; anótalo para la próxima vez.\n\nOjo con la dirección: tenemos dos clientes «Álamo» y es fácil equivocarse.\n\nGracias,\nLaura Ibarra\n${FIRMA_DESPACHO}` });
   return b;
 }
@@ -4163,7 +4852,7 @@ function entrega(o) {
   if (m.hilo == null || !b.msgs.some(x => x.hilo === m.hilo)) m.hilo = m.id;
   b.msgs.push(m);
   if (revision) {                                    // lo que el alumno hizo mal queda anotado como incidencia
-    b.revisiones.push(Object.assign({ hora: horaC(new Date(m.fecha)), id: m.id }, revision));
+    b.revisiones.push(Object.assign({ hora: horaC(new Date(m.fecha)), id: m.id, ts: Date.now() }, revision));
     if (revision.cliente && revision.pb.length) b.stats.conInc++;
   }
   if (b.vista.abierto === m.hilo && correoVisible()) { b.vista.exp.push(m.id); leeMensajes([m]); }   // conversación abierta y a la vista
@@ -4266,7 +4955,7 @@ function revisaEmpresaAsunto(pb, asunto, hueco) {
   if (hueco.test(asunto)) { pb.push('En el asunto falta el nombre de la empresa.'); return; }
   const otra = OTRAS_EMPRESAS.find(([k]) => norm(asunto).includes(k));
   if (otra) pb.push(`El asunto menciona otra empresa (${otra[1]}).`);
-  else if (!/ALAMO/.test(norm(asunto))) pb.push('El asunto no indica el nombre de la empresa.');
+  else if (!norm(asunto).includes(CONFIG.claveEmpresa)) pb.push('El asunto no indica el nombre de la empresa.');
 }
 function revisaSaludo(pb, cuerpo) {
   const l1 = cuerpo.split('\n').find(l => l.trim()) || '';
@@ -4277,6 +4966,11 @@ function revisaImporte(pb, valor, todo, esperado, falta, etiqueta, donde) {
   if (!cifras.length) pb.push(falta);
   else if (!cifras.includes(esperado)) pb.push(`${etiqueta} (${fmtE(cifras[0])}) no coincide con ${donde} (${fmtE(esperado)}).`);
 }
+/** Importe de otro modelo del trimestre (111, 115, 123) según a3; null si el cliente no lo liquida. */
+function importeOtroModelo(mod) {
+  const d = (OBJ.modelos[mod] || {})[CONFIG.periodo];
+  return d && d.imp ? d.imp : null;
+}
 /** Revisión del correo del borrador (plantilla «Envío de borrador»). Devuelve la lista de incidencias. */
 function revisaBorrador(m) {
   const pb = problemasAdjuntos(m, 'borrador'), asunto = m.asunto || '', cuerpo = textoPropio(m.cuerpo), todo = asunto + '\n' + cuerpo;
@@ -4284,10 +4978,17 @@ function revisaBorrador(m) {
   revisaSaludo(pb, cuerpo);
   const borr = m.adj.find(esBorrador);
   revisaImporte(pb, valorLinea(cuerpo, /modelo\s*303\s*:/i), todo, borr ? importeDoc(borr.doc) : importeA3(), 'Falta el importe del Modelo 303.', 'El importe del Modelo 303', 'el del borrador');
-  // Modelos 111, 115 y 123: este cliente no los liquida en el trimestre
+  // Modelos 111, 115 y 123: los que el cliente no liquida en el trimestre se indican como «No aplica»;
+  // los que sí liquida (caso 2: 111 y 115) llevan el importe que figura en a3.
   const enBlanco = [], conImporte = [];
   for (const mod of ['111', '115', '123']) {
-    const v = valorLinea(cuerpo, new RegExp(`modelo\\s*${mod}\\s*:`, 'i'));
+    const v = valorLinea(cuerpo, new RegExp(`modelo\\s*${mod}\\s*:`, 'i')), esperado = importeOtroModelo(mod);
+    if (esperado != null) {
+      if (v == null || !v) pb.push(`Falta el importe del Modelo ${mod} (${fmtE(esperado)}, en a3).`);
+      else if (/no\s+aplica/i.test(v) && !importesDe(v).length) pb.push(`El Modelo ${mod} sí aplica este trimestre: ${fmtE(esperado)} (en a3).`);
+      else revisaImporte(pb, v, v, esperado, `Falta el importe del Modelo ${mod} (${fmtE(esperado)}, en a3).`, `El importe del Modelo ${mod}`, 'el de a3');
+      continue;
+    }
     if (v == null) continue;                                   // línea quitada: correcto
     if (!v) enBlanco.push(mod);
     else if (importesDe(v).some(x => x > 0)) conImporte.push(mod);
@@ -4321,7 +5022,7 @@ function revisaBorrador(m) {
 }
 /** Revisión del correo de presentación (plantilla «Presentación de impuesto»). */
 function revisaJustificante(m) {
-  const r = S.a3.pres.resultado, pb = problemasAdjuntos(m, 'just'), asunto = m.asunto || '', cuerpo = textoPropio(m.cuerpo), todo = asunto + '\n' + cuerpo;
+  const r = presentacion(), pb = problemasAdjuntos(m, 'just'), asunto = m.asunto || '', cuerpo = textoPropio(m.cuerpo), todo = asunto + '\n' + cuerpo;
   if (!esRespuesta(m)) {
     if (/\[\s*n[uú]mero\s*\]/i.test(asunto)) pb.push('En el asunto falta el número de modelo.');
     else if (!/\b303\b/.test(asunto)) pb.push('El asunto no indica el Modelo 303.');
@@ -4350,13 +5051,27 @@ function revisaJustificante(m) {
       else if (!grupos.some(x => x.endsWith(iban4()))) pb.push(`Los últimos dígitos de la cuenta (${grupos[0].slice(-4)}) no son los de la cuenta del cliente (…${iban4()}).`);
     }
   }
+  if (C2) revisaAvisoAplazamiento(pb, m, asunto, cuerpo, todo);
   const huecos = huecosDe(cuerpo);
   if (huecos.length) pb.push(`Quedan datos sin completar: ${nombresHuecos(huecos)}.`);
   return pb;
 }
+/** Caso 2: el aviso tiene que contar el aplazamiento (la plantilla habla de domiciliación) y llevar los dos justificantes. */
+function revisaAvisoAplazamiento(pb, m, asunto, cuerpo, todo) {
+  const ap = S.nav.aplazamiento;
+  if (!ap) pb.push('Se envió el aviso antes de presentar la solicitud de aplazamiento.');
+  else if (!m.adj.some(a => a.doc === 'justAplaz')) pb.push('No se adjuntó el justificante de la solicitud de aplazamiento.');
+  if (!/aplaz|fracciona|cuota/i.test(todo)) pb.push('El aviso no menciona el aplazamiento solicitado (cuotas y fecha del primer cargo): la plantilla habla de domiciliación y hay que adaptarla.');
+  else {
+    const mc = /(\d{1,2})\s*(?:cuotas|plazos|mensualidades)/i.exec(todo), pedidas = ap ? ap.plazos : CONFIG.aplazamiento.cuotas;
+    if (mc && +mc[1] !== pedidas) pb.push(`Se indican ${mc[1]} cuotas, pero el aplazamiento solicitado es de ${pedidas}.`);
+  }
+  if (/domiciliaci[oó]n\s+bancaria/i.test(asunto) && !/aplaz/i.test(asunto)) pb.push('El asunto sigue diciendo «Pago por Domiciliación Bancaria», pero en este caso se ha solicitado el aplazamiento.');
+  if (/el pago se ha tramitado mediante domiciliaci[oó]n bancaria/i.test(cuerpo)) pb.push('El texto mantiene que «el pago se ha tramitado mediante domiciliación bancaria»: en este caso se ha solicitado el aplazamiento.');
+}
 const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
 function respondeCliente(m) {
-  const presentado = !!S.a3.pres.resultado, cuerpo = textoPropio(m.cuerpo), imp = fmtE(importeA3());
+  const presentado = !!presentacion(), cuerpo = textoPropio(m.cuerpo), imp = fmtE(importeA3());
   const base = { de: CT.cliente, hilo: m.hilo, asunto: 'Re: ' + sinPrefijos(m.asunto) };
   const responde = (partes, extra) => programa(Object.assign(base, extra, { cuerpo: `${saludoHora()}:\n\n${partes.filter(Boolean).join('\n\n')}\n\nUn saludo,\n${FIRMA_CLIENTE}` + citaDe(m) }), ESPERA.cliente);
   const revision = (paso, titulo, pb) => ({ paso, titulo, pb, cliente: true });
@@ -4365,21 +5080,23 @@ function respondeCliente(m) {
     // El aviso de «ya presentado» antes de presentar: el cliente no ha visto nada que autorizar
     if (/^\s*presentaci[oó]n de impuesto/i.test(sinPrefijos(m.asunto)) || /ya hemos procedido a la presentaci[oó]n/i.test(cuerpo)) {
       responde(['Me decís que ya está presentado, pero todavía no he recibido el borrador ni os he dado mi conformidad.', '¿Me enviáis el borrador para revisarlo antes de presentar, por favor?'],
-        { clave: 'consulta', revision: revision(12, 'Correo al cliente antes de su conformidad', ['Se envió el aviso de presentación sin haber presentado y sin la conformidad del cliente.']),
+        { clave: 'consulta', revision: revision(PASO_BORRADOR, 'Correo al cliente antes de su conformidad', ['Se envió el aviso de presentación sin haber presentado y sin la conformidad del cliente.']),
           avisoTxt: `${CT.cliente.n} pide el borrador: le has enviado el aviso de presentación antes de tiempo (anotado como incidencia).` });
       return;
     }
     const pb = revisaBorrador(m), ya = !!S.progreso.hitos.borradorEnviado, borr = m.adj.some(esBorrador);
     hito('borradorEnviado');
-    const conf = `podéis presentarlo y cargar en nuestra cuenta terminada en ${iban4()} el importe de ${imp}`;
+    const ap = CONFIG.aplazamiento;
+    const conf = C2 ? `estamos de acuerdo con los importes (${imp} el modelo 303)` : `podéis presentarlo y cargar en nuestra cuenta terminada en ${iban4()} el importe de ${imp}`;
     responde([
       ya ? `Recibido de nuevo. Mi conformidad sigue en pie: ${conf}.`
         : borr ? `He revisado el borrador del modelo 303 del tercer trimestre y os doy mi conformidad: ${conf}.`
           : `No me ha llegado el borrador adjunto, pero os doy mi conformidad con lo que teníamos previsto: ${conf}.`,
-      'No necesitamos aplazamiento del IVA: pagaremos el importe completo.',
+      C2 ? `Como os adelanté, este trimestre no tenemos liquidez para pagar el IVA de una vez, así que os pido que solicitéis el aplazamiento del modelo 303 en ${ap.cuotas} cuotas mensuales, con el cargo el día ${ap.dia} de cada mes y la primera el ${ap.primerPlazo.dia} de ${MESES_L[ap.primerPlazo.mes - 1]} de ${ap.primerPlazo.anio}. Domiciliad las cuotas en nuestra cuenta terminada en ${iban4()}.`
+        : 'No necesitamos aplazamiento del IVA: pagaremos el importe completo.',
       notas(pb),
       pb.length ? 'No hace falta que me lo volváis a enviar: podéis continuar con la presentación. Os lo comento para que lo tengáis en cuenta.' : (ya ? '' : 'Gracias por enviármelo con tiempo.'),
-    ], { clave: 'autorizacion', revision: revision(12, 'Correo del borrador al cliente', pb),
+    ], { clave: 'autorizacion', revision: revision(PASO_BORRADOR, 'Correo del borrador al cliente', pb),
       avisoTxt: pb.length ? `${CT.cliente.n} da su conformidad, pero señala ${plural(pb.length, 'dato que faltaba o no cuadraba', 'datos que faltaban o no cuadraban')} (anotados como incidencias). Puedes continuar.` : null });
     return;
   }
@@ -4387,31 +5104,32 @@ function respondeCliente(m) {
   const tardio = !m.adj.some(a => a.doc === 'just') && (m.adj.some(esBorrador) || /^\s*borrador/i.test(sinPrefijos(m.asunto)) || /c[aá]lculo preliminar y borrador/i.test(cuerpo));
   if (tardio) {
     responde(['Este borrador ya lo revisé y os di mi conformidad.', 'Si la declaración ya está presentada, enviadme el aviso con el justificante de presentación, por favor.'],
-      { clave: 'consulta', revision: revision(20, 'Correo al cliente tras la presentación', ['Tras presentar se volvió a enviar el borrador en lugar del aviso de presentación.']),
+      { clave: 'consulta', revision: revision(PASO_AVISO, 'Correo al cliente tras la presentación', ['Tras presentar se volvió a enviar el borrador en lugar del aviso de presentación.']),
         avisoTxt: `${CT.cliente.n} esperaba el aviso de presentación con el justificante, no el borrador (anotado como incidencia).` });
     return;
   }
   const pb = revisaJustificante(m), ya = !!S.progreso.hitos.justificanteEnviado, conJust = m.adj.some(a => a.doc === 'just');
   hito('justificanteEnviado');
   responde([
-    ya ? 'Recibido de nuevo, gracias.' : `Recibido, gracias por confirmarnos la presentación del modelo 303 del tercer trimestre.${conJust ? ' Archivo el justificante con la documentación del trimestre.' : ''}`,
-    'Tendremos saldo suficiente en la cuenta para el cargo.',
+    ya ? 'Recibido de nuevo, gracias.' : C2
+      ? `Recibido, gracias por confirmarnos la presentación del modelo 303 del tercer trimestre y la solicitud del aplazamiento.${conJust ? ' Archivo los justificantes con la documentación del trimestre.' : ''}`
+      : `Recibido, gracias por confirmarnos la presentación del modelo 303 del tercer trimestre.${conJust ? ' Archivo el justificante con la documentación del trimestre.' : ''}`,
+    C2 ? 'Quedamos pendientes de lo que resuelva Hacienda; tendremos saldo en la cuenta para cada cuota.' : 'Tendremos saldo suficiente en la cuenta para el cargo.',
     notas(pb),
     pb.length ? 'No hace falta que lo volváis a enviar; os lo comento para la próxima vez.' : 'Muchas gracias por la gestión.',
-  ], { clave: 'acuse', revision: revision(20, 'Aviso de presentación al cliente', pb),
+  ], { clave: 'acuse', revision: revision(PASO_AVISO, 'Aviso de presentación al cliente', pb),
     avisoTxt: pb.length ? `${CT.cliente.n} confirma la recepción, pero señala ${plural(pb.length, 'dato que faltaba o no cuadraba', 'datos que faltaban o no cuadraban')} (anotados como incidencias).` : null });
 }
 /** ¿Lleva el correo información fiscal del cliente? (adjuntos o el borrador / la presentación del 303) */
 const datosDelCliente = m => m.adj.length > 0 || /\b303\b|borrador|justificante|presentaci[oó]n de impuesto/i.test(m.asunto + '\n' + textoPropio(m.cuerpo));
 function respondeAjeno(m, ct) {
-  const b = buzon(), norte = ct === CT.norte, paso = S.a3.pres.resultado ? 20 : 12;
-  const firma = norte ? 'Contabilidad\nDistribuciones Álamo Norte Demo, S.L.' : 'Elena Lucero Gil\nReformas Lucero Demo SL';
+  const b = buzon(), paso = pasoCorreo(), firma = ct.firma;
   if (!datosDelCliente(m)) {                                       // p. ej., contestar a su consulta del 347
     programa({ de: ct, hilo: m.hilo, asunto: 'Re: ' + sinPrefijos(m.asunto), cuerpo: `Hola:\n\nRecibido, muchas gracias.\n\nUn saludo,\n${firma}` + citaDe(m) }, ESPERA.ajeno);
     return;
   }
   b.stats.fugas++;
-  const quien = norte ? 'Distribuciones Álamo Norte Demo, S.L.' : 'Reformas Lucero Demo SL';
+  const quien = ct.empresa;
   programa({ de: ct, hilo: m.hilo, asunto: 'Re: ' + sinPrefijos(m.asunto),
     cuerpo: `Hola:\n\nNos ha llegado este correo, pero no es para nosotros: somos ${quien} y ${m.adj.length ? 'la documentación que adjuntáis es de otra empresa' : 'creemos que se refiere a otra empresa'}.\n\nLo hemos eliminado. Revisad el destinatario antes de enviar información fiscal de un cliente, por favor.\n\nUn saludo,\n${firma}` + citaDe(m),
     revision: { paso, titulo: 'Correo enviado a otra empresa', pb: [`Se envió «${m.asunto}» a ${ct.e} (${quien}), que no es el cliente: brecha de confidencialidad.`], cliente: false } }, ESPERA.ajeno);
@@ -4421,8 +5139,8 @@ function respondeLaura(m) {
   const base = { de: CT.laura, hilo: m.hilo, asunto: 'Re: ' + sinPrefijos(m.asunto) };
   if (!datosDelCliente(m)) { programa(Object.assign(base, { cuerpo: 'Hola:\n\nRecibido, gracias.\n\nLaura' + citaDe(m) }), ESPERA.laura); return; }
   programa(Object.assign(base, {
-    cuerpo: `Hola:\n\nMe ha llegado a mí, pero esto tiene que ir al cliente: ${CT.cliente.n} <${CT.cliente.e}>. Es él quien tiene que recibirlo${S.a3.pres.resultado ? '' : ' y dar su conformidad'}.\n\nLaura` + citaDe(m),
-    revision: { paso: S.a3.pres.resultado ? 20 : 12, titulo: 'Correo enviado a una compañera', pb: ['Se envió a una compañera del despacho en lugar de al cliente.'], cliente: false } }), ESPERA.laura);
+    cuerpo: `Hola:\n\nMe ha llegado a mí, pero esto tiene que ir al cliente: ${CT.cliente.n} <${CT.cliente.e}>, que es quien tiene que recibirlo${presentacion() ? '' : ' y dar su conformidad'}.\n\nLaura` + citaDe(m),
+    revision: { paso: pasoCorreo(), titulo: 'Correo enviado a una compañera', pb: ['Se envió a una compañera del despacho en lugar de al cliente.'], cliente: false } }), ESPERA.laura);
 }
 function rebote(m, e) {
   const externo = !/\.simulador$/.test((e.split('@')[1] || '').toLowerCase());
@@ -4430,17 +5148,18 @@ function rebote(m, e) {
     cuerpo: externo
       ? `Mensaje no entregado\n\nTu mensaje no se ha entregado a ${e}: este correo es una simulación y solo entrega mensajes a las direcciones ficticias del dominio «.simulador».\n\nNo se ha enviado nada fuera del simulador.`
       : `No se ha encontrado la dirección\n\nTu mensaje no se ha entregado a ${e} porque no se ha encontrado la dirección o esta no puede recibir correo.\n\nLa respuesta del servidor remoto fue:\n550 5.1.1 La cuenta de correo a la que has intentado escribir no existe. Comprueba si hay errores tipográficos o espacios innecesarios en la dirección.`,
-    revision: { paso: S.a3.pres.resultado ? 20 : 12, titulo: 'Correo no entregado', pb: [externo ? `${e} no es una dirección del simulador: el correo no salió.` : `La dirección ${e} no existe: el correo no se entregó.`], cliente: false } };
+    revision: { paso: pasoCorreo(), titulo: 'Correo no entregado', pb: [externo ? `${e} no es una dirección del simulador: el correo no salió.` : `La dirección ${e} no existe: el correo no se entregó.`], cliente: false } };
 }
-/** Incidencias anotadas para la guía (solo los correos con algún fallo). */
-const revisionesConFallos = () => (S.correo && S.correo.revisiones ? S.correo.revisiones.filter(r => r.pb.length) : []);
+/** Incidencias anotadas para la guía: correos con algún fallo y, en el caso 2, la solicitud de aplazamiento. */
+const revisionesConFallos = () => (S.correo && S.correo.revisiones ? S.correo.revisiones : []).concat(S.incidencias || [])
+  .filter(r => r.pb.length).sort((a, c) => (a.ts || 0) - (c.ts || 0));
 const incidenciasPaso = n => revisionesConFallos().filter(r => r.paso === n).reduce((a, r) => a + r.pb.length, 0);
 function cajaIncidencias() {
   const rs = revisionesConFallos();
   if (!rs.length) return '';
   const total = rs.reduce((a, r) => a + r.pb.length, 0), vis = rs.slice(-4);
   return `<div class="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
-    <div class="mb-1 flex items-center justify-between font-semibold"><span>Incidencias anotadas en los correos</span><span class="rounded bg-amber-200 px-1.5">${total}</span></div>
+    <div class="mb-1 flex items-center justify-between font-semibold"><span>Incidencias anotadas</span><span class="rounded bg-amber-200 px-1.5">${total}</span></div>
     ${vis.map(r => `<div class="mt-2"><div class="font-medium text-amber-950">Paso ${r.paso} · ${esc(r.titulo)} <span class="font-normal text-amber-700">(${esc(r.hora)})</span></div>
       <ul class="mt-0.5 list-disc space-y-0.5 pl-4 leading-snug">${r.pb.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}
     ${rs.length > vis.length ? `<div class="mt-2 text-amber-700">… y ${plural(rs.length - vis.length, 'correo más', 'correos más')} con incidencias.</div>` : ''}
@@ -4683,7 +5402,9 @@ function paginas303(x) {
   const v = (px, py, t) => t303(px, py, t, { fs: 9.6 });
   const p1 = v(192, 169.7, `${j.fecha.replace(/\//g, '-')} a las ${j.hora}`) + v(281.8, 188.9, j.registro) + v(217, 208, j.csv) + v(180.8, 227.2, j.just) +
     v(142.9, 246.4, 'Presentación por Internet') + v(151.4, 294.4, f.nif) + v(234.1, 313.6, j.nombre) + v(139.2, 332.7, 'Titular') +
-    (c['71'] > 0 ? v(52.3, 356.7, 'INGRESAR') + v(52.3, 369.2, `NRC: ${j.nrc} IMPORTE: ${fmt(c['71'])}`) : '');
+    (c['71'] > 0 ? (j.clave   // caso 2: reconocimiento de deuda con solicitud de aplazamiento (sin NRC)
+      ? v(52.3, 356.7, 'RECONOCIMIENTO DE DEUDA CON SOLICITUD DE APLAZAMIENTO') + v(52.3, 369.2, `CLAVE DE LIQUIDACIÓN: ${j.clave} IMPORTE: ${fmt(c['71'])}`)
+      : v(52.3, 356.7, 'INGRESAR') + v(52.3, 369.2, `NRC: ${j.nrc} IMPORTE: ${fmt(c['71'])}`)) : '');
   return [svg303(1, p1 + pie303(1, j))].concat(pags);
 }
 /** Identificadores ficticios estables para los justificantes de ejemplo (mismo nombre → mismos datos). */
@@ -4715,10 +5436,11 @@ const importeDoc = doc => doc === 'borradorSede' && S.nav.form && S.nav.form.c ?
 function paginasDoc(doc, nombre) {
   const k = (pares) => `<div class="doc-k">${pares.map(([a, b]) => `<div>${esc(a)}</div><div><b>${esc(b)}</b></div>`).join('')}</div>`;
   if (doc === 'just') {
-    const r = S.a3.pres.resultado;
+    const r = presentacion();
     if (!r) return [`${cabDoc('Justificante')}<p style="margin-top:20px">No hay ninguna presentación registrada en este ejercicio.</p>`];
-    return paginas303({ f: OBJ, per: CONFIG.periodo, c: r.casillas, j: { fecha: r.fecha, hora: r.hora, registro: r.registro, csv: r.csv, just: r.just, nrc: r.nrc, nombre: NOMBRE_SIN_PUNTOS } });
+    return paginas303({ f: OBJ, per: CONFIG.periodo, c: r.casillas, j: { fecha: r.fecha, hora: r.hora, registro: r.registro, csv: r.csv, just: r.just, nrc: r.nrc, clave: r.clave, nombre: NOMBRE_SIN_PUNTOS } });
   }
+  if (doc === 'justAplaz') return [paginaAplazamiento()];
   if (doc === 'justPago') {
     const p = S.nav.pago;
     if (!p) return [`${cabDoc('Justificante de pago')}<p style="margin-top:20px">No hay ningún pago registrado.</p>`];
@@ -4756,19 +5478,65 @@ function guardaPdfComo() {
   dialogoArchivo('pdf', { modo: 'guardar', titulo: 'Guardar como', ruta: S.pdf.ultCarpeta || DESCARGAS, nombre: def, accion: 'guardarPdf' });
 }
 ACC_ARCHIVO.guardarPdf = (w, destino) => {
-  const d = ahora();
-  S.fs[destino] = { tipo: 'pdf', doc: S.pdf.doc, fecha: `${fechaTxt(d)} ${horaTxt(d)}`, kb: S.pdf.doc === 'just' ? 161 : 96 };
   S.pdf.ruta = destino; S.pdf.nombre = nombreDe(destino); S.pdf.ultCarpeta = padreDe(destino);
-  if (S.pdf.doc === 'borradorA3' || S.pdf.doc === 'borradorSede') hito('borradorGuardado');
-  if (S.pdf.doc !== 'just') { aviso(`Guardado en ${destino}`); return; }
+  guardaDoc(S.pdf.doc, destino);
+};
+/** Descarga desde el visor de PDF del navegador (justificantes de la Sede, caso 2). */
+ACC_ARCHIVO.guardarDocNav = (w, destino) => {
+  S.nav.ultGuardar = padreDe(destino);
+  guardaDoc(S.nav.guardando || 'just', destino);
+};
+/** Justificantes que tienen que quedar en la carpeta del cliente: nombre del despacho, hito y texto del aviso. */
+const DOCS_CLIENTE = {
+  just: { nombre: () => NOMBRE_JUST, hito: 'justGuardado', txt: 'El justificante' },
+  justAplaz: { nombre: () => NOMBRE_APLAZ, hito: 'justAplazGuardado', txt: 'El justificante de la solicitud de aplazamiento' },
+};
+function guardaDoc(doc, destino) {
+  const d = ahora();
+  S.fs[destino] = { tipo: 'pdf', doc, fecha: `${fechaTxt(d)} ${horaTxt(d)}`, kb: doc === 'just' ? 161 : doc === 'justAplaz' ? 58 : 96 };
+  if (doc === 'borradorA3' || doc === 'borradorSede') hito('borradorGuardado');
+  const q = DOCS_CLIENTE[doc];
+  if (!q) { aviso(`Guardado en ${destino}`); return; }
   if (padreDe(destino).toLowerCase() !== RUTA_IMPUESTOS.toLowerCase()) {
-    aviso(`Guardado en ${padreDe(destino)}. El justificante tiene que quedar en la carpeta del cliente: ${RUTA_IMPUESTOS}`, 'warn');
+    aviso(`Guardado en ${padreDe(destino)}. ${q.txt} tiene que quedar en la carpeta del cliente: ${RUTA_IMPUESTOS}`, 'warn');
     return;
   }
-  hito('justGuardado');
+  hito(q.hito);
   const nom = nombreDe(destino).replace(/\.pdf$/i, '');
-  if (norm(nom) !== norm(NOMBRE_JUST)) aviso(`Guardado en la carpeta del cliente. Recuerda el formato de nombre del despacho: «${NOMBRE_JUST}».`, 'warn');
-};
+  if (norm(nom) !== norm(q.nombre())) aviso(`Guardado en la carpeta del cliente. Recuerda el formato de nombre del despacho: «${q.nombre()}».`, 'warn');
+  else aviso(`Guardado en la carpeta del cliente: ${nombreDe(destino)}`, 'ok');
+}
+/* --- Justificante de la solicitud de aplazamiento («DETALLE DE LA SOLICITUD DE APLAZAMIENTO», cotejo por CSV) --- */
+function paginaAplazamiento() {
+  const x = S.nav.aplazamiento;
+  if (!x) return `${cabDoc('Solicitud de aplazamiento')}<p style="margin-top:20px">No hay ninguna solicitud de aplazamiento registrada.</p>`;
+  const ib = x.iban, cuenta = `${ib.slice(0, 4)} - ${ib.slice(4, 8)} - ${ib.slice(8, 12)} - ${ib.slice(12, 14)} - ${ib.slice(14)}`;   // ES12 - 0081 - 5125 - 50 - 0001215430
+  const f = fechaGuion(x.fecha);
+  return `<div class="dap">
+    <div class="dap-h"><div class="lg"><div class="ph">logo</div><div><div class="n">Agencia Tributaria</div><div class="d">${esc(CONFIG.dominioSede)}</div></div></div><div class="pg">Página 1</div></div>
+    <div class="dap-t"><span>DETALLE DE LA SOLICITUD DE APLAZAMIENTO</span></div>
+    <ol class="dap-ol">
+      <li>Su solicitud de aplazamiento/fraccionamiento ha sido dada de alta correctamente en el sistema el día ${f} a las ${x.hora}</li>
+      <li>El código asociado a su expediente es el ${x.expediente}. Este código será de utilidad para futuras referencias.</li>
+      <li>La autenticidad de este documento puede ser comprobada mediante el Código Seguro Verificación ${x.csv} en ${esc(CONFIG.dominioSede)}</li>
+    </ol>
+    <div class="dap-s">Datos Obligado</div>
+    <div class="dap-l">Nif: ${esc(OBJ.nif)}-${esc(NOMBRE_SIN_PUNTOS)}</div>
+    <div class="dap-s">Datos solicitud</div>
+    <div class="dap-d">
+      <div>Solicitud: ${x.expediente}</div><div>Estado de tramitación: Solicitud en trámite</div><div>Tipo Solicitud: Aplaz/Fracc</div>
+      <div>Forma de garantizar: ${esc(x.garantia)}</div><div>Fecha Presentación: ${f}</div><div>Importe Solicitado: ${fmt(x.importe)}</div>
+      <div>Cuenta bancaria consignada por usted para la domiciliación: ${cuenta}</div>
+      <div>A estos efectos, y tal como se le ha indicado al cumplimentar la solicitud, la cuenta bancaria debe cumplir los siguientes requisitos: a) ser de su titularidad, b) ser una cuenta a la vista o de ahorro y c) que admita domiciliación de pagos.</div>
+      <div>Motivo: ${esc(x.motivo)}</div>
+    </div>
+    <div class="dap-r">Relación de deudas</div>
+    <table class="dap-tb"><tr><th>Deuda</th><th>Importe solicitado</th><th>Nº Plazos</th><th>Periodicidad</th><th>Fecha primer plazo</th></tr>
+      <tr><td>${x.clave}</td><td>${fmt(x.importe)}</td><td>${x.plazos}</td><td></td><td>${fechaGuion(x.primerPlazo)}</td></tr></table>
+    ${avisoSim('Solicitud ficticia generada por el simulador: no se ha presentado nada ante la Agencia Tributaria.')}
+    <div class="dap-pie">Simulador de formación · Modelo 303 · Datos de prueba · Solicitud de aplazamiento</div>
+  </div>`;
+}
 /* ==== 13b. RÉPLICA DEL IMPRESO Y DEL JUSTIFICANTE DEL MODELO 303 ======== */
 // Generado a partir de la geometría del PDF de referencia (cajas, líneas y textos fijos del impreso).
 // Ningún dato del PDF original se conserva: NIF, nombre, importes, CSV y NRC se rellenan con los datos ficticios.
@@ -4785,6 +5553,7 @@ function pintaBarraSim() {
     : `<span class="whitespace-nowrap text-xs text-slate-300">Paso <b class="text-white">${p.n}</b> de ${PASOS.length}</span><span class="truncate text-xs font-medium text-white">${esc(p.t)}</span>`;
   return `<div class="flex items-center gap-2">
       <span class="rounded bg-amber-400 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-slate-900">Simulación</span>
+      <button type="button" data-act="sim.caso" title="Cambiar de caso (cada caso guarda su propio progreso)" class="whitespace-nowrap rounded border border-sky-400/70 bg-sky-500/15 px-2 py-0.5 text-[11px] font-semibold text-sky-100 hover:bg-sky-500/30">Caso ${CASO} · ${esc(CONFIG.nombre)} ▾</button>
       <span class="text-sm font-semibold">Modelo 303 · a3ASESOR | eco + Sede AEAT</span>
       <span class="hidden text-xs text-slate-400 xl:inline">Formación · datos ficticios</span>
     </div>
@@ -4818,35 +5587,78 @@ function pintaGuia() {
     }
     const inc = incidenciasPaso(p.n);
     const marca = inc ? ` <span class="ml-1 whitespace-nowrap rounded bg-amber-100 px-1 text-[10px] font-semibold text-amber-800" title="Incidencias anotadas en los correos de este paso">⚠ ${inc}</span>` : '';
-    return `<li class="rounded-md px-2 py-1.5 ${actual ? 'bg-sky-50 ring-1 ring-sky-200' : ''}"><div class="flex items-start gap-2">${num}<div class="min-w-0 flex-1">
+    return `<li class="rounded-md px-2 py-1.5 ${actual ? 'bg-sky-50 ring-1 ring-sky-200' : ''}"${actual ? ' data-actual="1"' : ''}><div class="flex items-start gap-2">${num}<div class="min-w-0 flex-1">
       <div class="text-xs font-medium ${hecho ? 'text-slate-400' : actual ? 'text-sky-900' : 'text-slate-700'}">${esc(p.t)}${marca}</div>${cuerpo}</div></div></li>`;
   };
-  const r = S.a3.pres.resultado;
-  const fin = S.ui.fin ? `<div class="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-900">
-      <div class="mb-1 text-sm font-semibold">¡Ejercicio completado!</div>
-      <p class="leading-relaxed">Has presentado el Modelo 303 del ${CONFIG.periodo} de principio a fin: cálculo en a3, conformidad del cliente por correo, fichero, Sede, pago con NRC, presentación desde a3, justificante guardado, estado EI y aviso de presentación al cliente.</p>
-      ${r ? `<div class="mt-2 space-y-0.5 font-mono text-[11px]"><div>Importe: ${fmtE(r.importe)}</div><div>NRC: ${esc(r.nrc)}</div><div>CSV: ${esc(r.csv)}</div></div>` : ''}
-      ${S.correo ? (() => { const st = S.correo.stats, n = revisionesConFallos().reduce((a, r) => a + r.pb.length, 0);
-        return `<p class="mt-2 text-[11px] text-emerald-800">Correo: ${st.enviados} ${st.enviados === 1 ? 'mensaje enviado' : 'mensajes enviados'} · ${n ? `<b>${n} ${n === 1 ? 'incidencia anotada' : 'incidencias anotadas'}</b> (detalle abajo)` : 'sin incidencias'}${st.rebotes ? ` · ${st.rebotes} no entregados` : ''}${st.fugas ? ` · ${st.fugas} a otra empresa` : ''}.</p>`; })() : ''}
-      <p class="mt-2 text-[11px] text-emerald-800">Pulsa «Reiniciar» (arriba) para repetirlo desde el principio.</p></div>` : '';
+  const r = presentacion(), ap = S.nav.aplazamiento;
+  const datosFin = C2
+    ? (r ? `<div>Importe: ${fmtE(r.importe)}</div><div>Clave de liquidación: ${esc(r.clave)}</div><div>CSV declaración: ${esc(r.csv)}</div>` : '') +
+      (ap ? `<div>Expediente: ${esc(ap.expediente)}</div><div>Aplazamiento: ${ap.plazos} plazos · 1.º ${esc(ap.primerPlazo)}</div><div>CSV solicitud: ${esc(ap.csv)}</div>` : '')
+    : (r ? `<div>Importe: ${fmtE(r.importe)}</div><div>NRC: ${esc(r.nrc)}</div><div>CSV: ${esc(r.csv)}</div>` : '');
+  const nInc = revisionesConFallos().reduce((a, x) => a + x.pb.length, 0);
+  const fin = S.ui.fin ? `<div class="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-900" data-fin="1">
+      <div class="mb-1 text-sm font-semibold">¡${C2 ? 'Caso 2' : 'Ejercicio'} completado!</div>
+      <p class="leading-relaxed">${C2
+        ? `Has presentado el Modelo 303 del ${CONFIG.periodo} con reconocimiento de deuda y has solicitado su aplazamiento: cálculo en a3, conformidad y petición del cliente por correo, fichero, Sede, firma, «Tramitar deuda», solicitud de aplazamiento, justificantes guardados y aviso de presentación al cliente.`
+        : `Has presentado el Modelo 303 del ${CONFIG.periodo} de principio a fin: cálculo en a3, conformidad del cliente por correo, fichero, Sede, pago con NRC, presentación desde a3, justificante guardado, estado EI y aviso de presentación al cliente.`}</p>
+      ${datosFin ? `<div class="mt-2 space-y-0.5 font-mono text-[11px]">${datosFin}</div>` : ''}
+      ${S.correo ? (() => { const st = S.correo.stats;
+        return `<p class="mt-2 text-[11px] text-emerald-800">Correo: ${st.enviados} ${st.enviados === 1 ? 'mensaje enviado' : 'mensajes enviados'}${st.rebotes ? ` · ${st.rebotes} no entregados` : ''}${st.fugas ? ` · ${st.fugas} a otra empresa` : ''}.</p>`; })() : ''}
+      <p class="mt-1 text-[11px] text-emerald-800">${nInc ? `<b>${nInc} ${nInc === 1 ? 'incidencia anotada' : 'incidencias anotadas'}</b> (detalle abajo).` : 'Sin incidencias anotadas.'}</p>
+      <p class="mt-2 text-[11px] text-emerald-800">Pulsa «Reiniciar» (arriba) para repetirlo desde el principio${C2 ? ' o cambia al Caso 1' : ' o cambia al Caso 2'} con el botón «Caso» de la barra superior.</p></div>` : '';
+  const dato = (k, v) => `<div><span class="text-slate-500">${k}</span> ${v}</div>`;
+  const escenario = `<div class="space-y-1 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700">
+      <div class="mb-1 flex items-center justify-between"><span class="font-semibold text-slate-900">Escenario · Caso ${CASO}</span><button type="button" data-act="sim.caso" class="rounded px-1.5 text-[11px] font-medium text-sky-700 hover:bg-sky-50">Cambiar de caso</button></div>
+      ${dato('Cliente:', esc(OBJ.nombre))}
+      ${dato('Código a3:', `${esc(OBJ.cod)} · <span class="text-slate-500">NIF:</span> ${esc(OBJ.nif)}`)}
+      ${dato('Modelo:', `303 · ${esc(CONFIG.periodo)} ${CONFIG.ejercicio} (julio-septiembre)`)}
+      ${dato('Forma de pago:', C2 ? 'reconocimiento de deuda con solicitud de aplazamiento' : 'NRC (cargo en cuenta desde la Sede)')}
+      ${dato('Contacto del cliente:', `${esc(CT.cliente.n)} · <span class="select-all">${esc(CT.cliente.e)}</span>`)}
+      ${dato('Fecha de trabajo:', fechaDMY(CONFIG.fecha))}
+    </div>`;
+  const ficha = CONFIG.ficha || {}, abiertas = S.ui.notas !== false;
+  const notas = C2 ? `<div class="rounded-lg border border-slate-200 bg-white p-3 text-xs text-slate-700">
+      <button type="button" data-act="sim.notas" class="flex w-full items-center justify-between font-semibold text-slate-900"><span>Notas del caso 2</span><span class="text-[11px] font-normal text-sky-700">${abiertas ? 'Ocultar' : 'Mostrar'}</span></button>
+      ${abiertas ? `<div class="mt-2 text-[11px] font-semibold uppercase tracking-wide text-slate-500">Ficha del cliente</div>
+      <div class="mt-1 space-y-0.5">
+        ${dato('Razón social:', esc(CONFIG.nombreCliente))}
+        ${dato('NIF:', `${esc(OBJ.nif)} (NIF español · ${esc(ficha.pais || 'España')})`)}
+        ${dato('Teléfono:', esc(ficha.telefono || ''))}
+        ${dato('Periodicidad:', `${esc(ficha.periodicidad || '')} · factor ${esc(ficha.factor || '')}`)}
+        ${dato('Forma de pago habitual:', esc(ficha.formaPago || ''))}
+        ${dato('IBAN:', `<span class="select-all font-mono">${esc(sinEspacios(CONFIG.iban).replace(/(.{4})/g, '$1 ').trim())}</span>`)}
+        ${dato('Concepto general:', esc(ficha.concepto || ''))}
+      </div>
+      <div class="mt-2 text-[11px] font-semibold uppercase tracking-wide text-slate-500">Datos añadidos para la prueba</div>
+      <div class="mt-1 space-y-0.5">
+        ${dato('Código en a3:', esc(OBJ.cod))}
+        ${dato('Email del cliente:', `${esc(CT.cliente.n)} · <span class="select-all">${esc(CT.cliente.e)}</span>`)}
+        ${dato('Domicilio fiscal:', esc(String(CONFIG.domicilio || '').replace(/\s{2,}/g, ' ')))}
+        ${dato('Certificado digital:', 'de prueba, en su carpeta de Archivo_STG (L:)')}
+        ${dato('Modelos del 3T:', '303 (cálculo en a3), 111 y 115 (importes en a3); el 123 no aplica')}
+        ${dato('Aplazamiento:', 'el número de cuotas y la fecha del primer cargo los indica el cliente al contestar al borrador')}
+      </div>` : ''}
+    </div>` : '';
   g.innerHTML = `<div class="space-y-4 p-4">
     <div class="flex items-center justify-between"><h2 class="text-sm font-semibold text-slate-900">Guía del ejercicio</h2>
       <button type="button" data-act="sim.guia" class="rounded px-2 py-0.5 text-xs text-slate-500 hover:bg-slate-100">Ocultar</button></div>
-    <div class="space-y-1 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700">
-      <div class="mb-1 font-semibold text-slate-900">Escenario</div>
-      <div><span class="text-slate-500">Cliente:</span> ${esc(OBJ.nombre)}</div>
-      <div><span class="text-slate-500">Código a3:</span> ${esc(OBJ.cod)} · <span class="text-slate-500">NIF:</span> ${esc(OBJ.nif)}</div>
-      <div><span class="text-slate-500">Modelo:</span> 303 · ${esc(CONFIG.periodo)} ${CONFIG.ejercicio} (julio-septiembre)</div>
-      <div><span class="text-slate-500">Forma de pago:</span> NRC (cargo en cuenta desde la Sede)</div>
-      <div><span class="text-slate-500">Contacto del cliente:</span> ${esc(CT.cliente.n)} · <span class="select-all">${esc(CT.cliente.e)}</span></div>
-      <div><span class="text-slate-500">Fecha de trabajo:</span> 16/10/${CONFIG.ejercicio}</div>
-    </div>
+    ${escenario}
+    ${notas}
     ${fin}
     ${cajaIncidencias()}
     <ol class="space-y-1">${PASOS.map(item).join('')}</ol>
-    <p class="text-[11px] leading-relaxed text-slate-500">Simulador de formación con datos ficticios. No se conecta con la Agencia Tributaria ni con a3. El certificado, el CSV y el NRC son de prueba. Tu progreso se guarda en este navegador.</p>
+    <p class="text-[11px] leading-relaxed text-slate-500">Simulador de formación con datos de prueba. No se conecta con la Agencia Tributaria ni con a3. El certificado, el CSV, el NRC, la clave de liquidación y el expediente son de prueba. El progreso de cada caso se guarda en este navegador.</p>
   </div>`;
+  // Al cambiar de paso (o al terminar), la guía se desplaza para que se vea el paso actual
+  const clave = S.ui.fin ? 'fin' : S.progreso.paso;
+  if (guiaVista === null) guiaVista = S.progreso.paso === 1 && !S.ui.fin ? 1 : -1;   // al empezar se ve el escenario
+  if (clave !== guiaVista) {
+    guiaVista = clave;
+    const el = g.querySelector(S.ui.fin ? '[data-fin]' : '[data-actual]');
+    if (el) { const r = el.getBoundingClientRect(), gr = g.getBoundingClientRect(); if (r.top < gr.top + 8 || r.bottom > gr.bottom - 8) g.scrollTop += r.top - gr.top - 60; }
+  }
 }
+let guiaVista = null;
 function aviso(texto, tipo) {
   const col = { info: 'bg-slate-800 text-white', ok: 'bg-emerald-600 text-white', warn: 'bg-amber-400 text-slate-900' }[tipo || 'info'];
   const el = document.createElement('div');
@@ -4860,8 +5672,8 @@ const fuera = () => aviso('Esta opción no forma parte del recorrido del Modelo 
 function confirmaReinicio() {
   $('#modal').innerHTML = `<div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60">
     <div class="w-96 rounded-lg bg-white p-5 shadow-xl">
-      <h3 class="text-base font-semibold text-slate-900">¿Reiniciar el ejercicio?</h3>
-      <p class="mt-2 text-sm text-slate-600">Se borra el progreso guardado en este navegador y vuelves al paso 1.</p>
+      <h3 class="text-base font-semibold text-slate-900">¿Reiniciar el Caso ${CASO}?</h3>
+      <p class="mt-2 text-sm text-slate-600">Se borra el progreso guardado del Caso ${CASO} (${esc(CONFIG.nombre)}) en este navegador y vuelves al paso 1. El otro caso no cambia.</p>
       <div class="mt-4 flex justify-end gap-2">
         <button type="button" data-act="sim.reset.no" class="rounded px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-100">Cancelar</button>
         <button type="button" data-act="sim.reset.si" class="rounded bg-rose-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-rose-700">Reiniciar</button>
@@ -4873,6 +5685,53 @@ function reinicia() {
   S = estadoInicial(); sesionIni = Date.now(); S.ui.bienvenida = true;
   commit();
   aviso('Ejercicio reiniciado. Empieza en a3ASESOR: abre el módulo eco.', 'ok');
+}
+/* --- Casos: selector (al entrar por primera vez y desde la barra superior) --- */
+const TOTAL_PASOS = { 1: PASOS_INICIO.length + PASOS_C1.length, 2: PASOS_INICIO.length + PASOS_C2.length };
+function progresoCaso(n) {
+  if (n === CASO) return { hechos: S.progreso.completados.length, total: PASOS.length, fin: !!S.ui.fin };
+  try {
+    const o = JSON.parse(localStorage.getItem(CLAVES_ESTADO[n]) || 'null');
+    if (o && o.v === 3 && o.progreso) return { hechos: (o.progreso.completados || []).length, total: TOTAL_PASOS[n], fin: !!(o.ui && o.ui.fin) };
+  } catch (_) { /* sin almacenamiento */ }
+  return { hechos: 0, total: TOTAL_PASOS[n], fin: false };
+}
+function selectorCasos(primera) {
+  const tarjeta = n => {
+    const c = CASOS[n], f = FICHAS[c.empresaObjetivo], pr = progresoCaso(n), actual = n === CASO && !primera;
+    const pct = Math.round(pr.hechos / pr.total * 100);
+    const estado = pr.fin ? 'Completado' : pr.hechos ? `En curso · ${pr.hechos} de ${pr.total} pasos` : `Sin empezar · ${pr.total} pasos`;
+    return `<div class="flex flex-col rounded-lg border p-4 ${actual ? 'border-sky-400 ring-2 ring-sky-100' : 'border-slate-200'}">
+      <div class="flex items-center justify-between"><span class="rounded bg-slate-900 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">Caso ${n}</span>${actual ? '<span class="text-[11px] font-medium text-sky-700">Caso actual</span>' : ''}</div>
+      <div class="mt-2 text-base font-semibold text-slate-900">${esc(c.nombre)}</div>
+      <div class="mt-0.5 text-xs text-slate-500">${esc(f.nombre)} · Modelo 303 · ${CONFIG.periodo} ${CONFIG.ejercicio}</div>
+      <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-700">${esc(c.resumen)}</p>
+      <div class="mt-3"><div class="flex justify-between text-[11px] text-slate-500"><span>${estado}</span><span>${pct}%</span></div>
+        <div class="mt-1 h-1.5 overflow-hidden rounded bg-slate-200"><div class="h-full ${pr.fin ? 'bg-emerald-500' : 'bg-sky-500'}" style="width:${pct}%"></div></div></div>
+      <button type="button" data-act="sim.casoIr" data-n="${n}" class="mt-3 rounded bg-sky-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-sky-700">${actual ? 'Seguir con este caso' : pr.fin ? 'Repasar' : pr.hechos ? 'Continuar' : 'Empezar'}</button>
+    </div>`;
+  };
+  $('#modal').innerHTML = `<div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70"${primera ? ' data-fijo="1"' : ''}>
+    <div class="w-[780px] max-w-[95vw] rounded-xl bg-white p-6 shadow-2xl">
+      <h3 class="text-lg font-semibold text-slate-900">${primera ? '¿Con qué caso quieres empezar?' : 'Cambiar de caso'}</h3>
+      <p class="mt-1 text-sm leading-relaxed text-slate-600">Los dos casos presentan el Modelo 303 del ${CONFIG.periodo} ${CONFIG.ejercicio} con el mismo recorrido en a3, en la Sede y en el correo del despacho; cambia la forma de pago. Puedes hacerlos en el orden que quieras: cada uno guarda su propio progreso y la guía se adapta al caso elegido.</p>
+      <div class="mt-4 grid grid-cols-2 gap-4">${tarjeta(1)}${tarjeta(2)}</div>
+      ${primera ? '' : '<div class="mt-4 flex justify-end"><button type="button" data-act="sim.casoNo" class="rounded px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-100">Cancelar</button></div>'}
+    </div></div>`;
+}
+function cambiaCaso(n) {
+  $('#modal').innerHTML = '';
+  try { localStorage.setItem(CLAVE_CASO, String(n)); } catch (_) { /* sin almacenamiento: se usa la dirección */ }
+  if (n === CASO) { bienvenida(); return; }
+  acumulaReloj(); guarda();
+  let url = location.href;
+  try { const u = new URL(location.href); u.searchParams.set('caso', String(n)); url = u.toString(); } catch (_) { /* dirección sin parámetros */ }
+  location.replace(url);
+}
+function bienvenida() {
+  if (S.ui.bienvenida) return;
+  S.ui.bienvenida = true; guarda();
+  setTimeout(() => aviso(`Caso ${CASO} · ${CONFIG.nombre}. Empieza en a3ASESOR: abre el módulo eco desde «Acceso a aplicaciones».`), 400);
 }
 function enFrente(id) { S.win[id].min = false; S.z = S.z.filter(x => x !== id); S.z.push(id); commit(); }
 function irA3() {
@@ -5061,7 +5920,7 @@ const ACT = {
   'z.cerrarErr': () => { S.nav.form.errores = false; commit(); },
   'z.iraviso': () => { S.nav.form.pag = 4; commit(); },
   'z.presentar': () => {
-    if (!S.progreso.hitos.autorizacionLeida) { aviso('Antes de presentar hace falta la conformidad del cliente: envíale el borrador por correo (paso 12) y abre su respuesta (paso 13).', 'warn'); return; }
+    if (!S.progreso.hitos.autorizacionLeida) { aviso(`Antes de presentar hace falta la conformidad del cliente: envíale el borrador por correo (paso ${pasoDe('borradorEnviado')}) y abre su respuesta (paso ${pasoDe('autorizacionLeida')}).`, 'warn'); return; }
     abreFormalizar();
   },
   'z.otro': () => fuera(),
@@ -5076,7 +5935,7 @@ const ACT = {
     S.fs[ruta] = { tipo: 'dat', fecha: `${fechaTxt()} ${horaTxt()}`, kb: 2, contenido: generaDAT(OBJ, String(CONFIG.ejercicio), CONFIG.periodo, f.c) };
     aviso(`Fichero exportado a Descargas: ${nombreDe(ruta)}`); commit();
   },
-  'z.firmar': () => aviso('En este ejercicio la declaración se presenta desde a3 (Presentación directa) con el NRC: no firmes desde la Sede. Copia el NRC y vuelve a a3eco (paso 16).', 'warn'),
+  'z.firmar': () => firmarFormalizar(),
   'z.cancelarFz': () => { S.nav.form.formalizar = null; commit(); },
   'z.msgOk': () => { S.nav.form.msg = null; commit(); },
   // Pago de impuesto y obtención de NRC
@@ -5096,7 +5955,7 @@ const ACT = {
   'pg.modificar': () => { const g = pasarela(); g.fase = 'datos'; g.err = null; commit(); },
   'pg.firmar': () => confirmaPago(),
   'pg.justificante': () => abrePdf('justPago', `Justificante de pago ${S.nav.pago ? S.nav.pago.nrc : ''}.pdf`),
-  'pg.presentar': () => aviso('En este ejercicio la declaración se presenta desde a3 con este NRC: cópialo (Ctrl+C) y pégalo en «Presentación directa» (paso 16).', 'warn'),
+  'pg.presentar': () => aviso(`En este ejercicio la declaración se presenta desde a3 con este NRC: cópialo (Ctrl+C) y pégalo en «Presentación directa» (paso ${pasoDe('nrcPegado')}).`, 'warn'),
   // Visor de PDF
   'pv.zoom': t => { S.pdf.zoom = Math.max(50, Math.min(200, (S.pdf.zoom || 100) + +t.dataset.d)); commit(); },
   'pv.guardar': () => guardaPdfComo(),
@@ -5109,8 +5968,12 @@ const ACT = {
   'sim.reset': () => confirmaReinicio(),
   'sim.reset.no': () => { $('#modal').innerHTML = ''; },
   'sim.reset.si': () => { $('#modal').innerHTML = ''; reinicia(); },
+  'sim.caso': () => selectorCasos(false),
+  'sim.casoIr': t => cambiaCaso(+t.dataset.n),
+  'sim.casoNo': () => { $('#modal').innerHTML = ''; },
+  'sim.notas': () => { S.ui.notas = S.ui.notas === false; commit(); },
 };
-Object.assign(ACT, ACT_GM);   // correo del despacho
+Object.assign(ACT, ACT_GM, ACT_C2);   // correo del despacho y caso 2 (aplazamiento)
 
 /* --- Campos (data-campo) que cambian el estado --- */
 const CAMPOS = {
@@ -5121,7 +5984,12 @@ const CAMPOS = {
   asForma: v => { const m = modalTop('eco'); if (m && m.tipo === 'asistente') { m.forma = v; commit(); } },
   p3ej: v => { S.nav.pre303.ej = v; if (!v) S.nav.pre303.per = ''; commit(); },
   p3per: v => { S.nav.pre303.per = v; commit(); },
-  fzTipo: v => { if (S.nav.form && S.nav.form.formalizar) { S.nav.form.formalizar.tipo = v; commit(); } },
+  fzTipo: v => {
+    if (!S.nav.form || !S.nav.form.formalizar) return;
+    S.nav.form.formalizar.tipo = v;
+    if (C2 && v === TIPO_APLAZ) hito('tipoAplazamiento');
+    commit();
+  },
 };
 
 document.addEventListener('pointerdown', e => {
@@ -5169,7 +6037,8 @@ document.addEventListener('input', e => {
     if (S.nav.form && S.nav.form.formalizar) { S.nav.form.formalizar.nrc = t.value.toUpperCase(); guarda(); }
   } else if (ds.campo === 'pgIban') {
     if (S.nav.pasarela) { S.nav.pasarela.iban = t.value; S.nav.pasarela.err = null; guarda(); }
-  } else if (ds.gm) inputCorreo(t, ds.gm);
+  } else if (ds.ap) inputAplaz(t, ds.ap);
+  else if (ds.gm) inputCorreo(t, ds.gm);
 });
 // Correo: al pasar a otro campo, lo escrito en «Para» se convierte en destinatario
 document.addEventListener('focusin', e => { const g = e.target && e.target.dataset ? e.target.dataset.gm : null; if (g) focoCorreo(g); });
@@ -5185,12 +6054,13 @@ document.addEventListener('paste', e => {
 });
 document.addEventListener('change', e => {
   const t = e.target, ds = t.dataset || {};
-  if (ds.c303) editaCasilla303(ds.c303, t.value);
+  if (ds.ap) inputAplaz(t, ds.ap);
+  else if (ds.c303) editaCasilla303(ds.c303, t.value);
   else if (ds.z303) editaCasillaSede(ds.z303, t.value);
   else if (ds.campo && CAMPOS[ds.campo]) CAMPOS[ds.campo](t.value, t);
 });
 document.addEventListener('keydown', e => {
-  if ($('#modal').firstChild) { if (e.key === 'Escape') $('#modal').innerHTML = ''; return; }
+  if ($('#modal').firstChild) { if (e.key === 'Escape' && !$('#modal [data-fijo]')) $('#modal').innerHTML = ''; return; }
   const foco = ventanaFoco(), tag = e.target.tagName || '';
   // F5 / Ctrl+R dentro del navegador simulado: recarga la pestaña, no el simulador
   if (foco === 'nav' && !modalTop('nav') && (e.key === 'F5' || ((e.ctrlKey || e.metaKey) && (e.key === 'r' || e.key === 'R')))) { e.preventDefault(); recargaPestana(); return; }
@@ -5238,18 +6108,20 @@ window.addEventListener('beforeunload', () => { acumulaReloj(); guarda(); });
 // Arranque: las esperas que se cortaron al recargar la página vuelven a su estado estable
 if (S.a3.pres.fase === 'enviando') S.a3.pres.fase = S.a3.pres.resultado ? 'resultado' : 'opciones';
 if (S.nav.pasarela && S.nav.pasarela.fase === 'enviando') S.nav.pasarela.fase = S.nav.pago ? 'ok' : 'enviar';
+if (S.nav.aplaz) S.nav.aplaz.firma = null;            // la ventana emergente de firma no sobrevive a una recarga
+if (S.nav.form && S.nav.form.envio) S.nav.form.envio = null;
+S.progreso.total = PASOS.length;
+if (CASO_URL) { try { localStorage.setItem(CLAVE_CASO, String(CASO_URL)); } catch (_) { /* sin almacenamiento */ } }
 arrancaCorreo();
 pinta();
 encaja();
 if (window.ResizeObserver) new ResizeObserver(encaja).observe($('#stage'));
 else window.addEventListener('resize', encaja);
-if (!S.ui.bienvenida) {
-  S.ui.bienvenida = true; guarda();
-  setTimeout(() => aviso('Empieza en a3ASESOR: abre el módulo eco desde «Acceso a aplicaciones».'), 400);
-}
+if (!CASO_ELEGIDO) selectorCasos(true);                  // primera vez: se elige con qué caso empezar
+else bienvenida();
 
 // Acceso para depuración desde la consola del navegador
-window.SIM = { estado: () => S, M303, resultado303, generaDAT, leeDAT, casillas: casillas303, abrePdf, buzon, tickCorreo, plantillas: PLANTILLAS };
+window.SIM = { caso: CASO, estado: () => S, M303, resultado303, generaDAT, leeDAT, casillas: casillas303, abrePdf, buzon, tickCorreo, plantillas: PLANTILLAS, presentacion, pasoDe };
 })();
 </script>
 </body>
