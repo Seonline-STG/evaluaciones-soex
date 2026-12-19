@@ -725,6 +725,206 @@
 .pgm-fl{position:absolute;top:92px;width:28px;height:28px;border-radius:50%;background:#58595b;color:#fff;font:20px/26px Arial,sans-serif;text-align:center}
 .pgm-av{padding:12px 18px 16px;border:1px solid #7e9ad3;background:#dfe7f6;font-size:12.5px;color:#333;line-height:17px}
 .pgm-av b{display:block;margin-bottom:8px;font:bold 14px Arial,sans-serif;color:#2443a8}
+
+/* ---------- Correo del despacho (webmail simulado: dominio ficticio, sin logotipos de terceros) ---------- */
+.fav.gmf{background:#0b57d0}
+.gm{position:absolute;inset:0;min-width:940px;display:flex;flex-direction:column;background:#f6f8fc;font:14px Roboto,"Segoe UI",Arial,sans-serif;color:#1f1f1f;overflow:hidden;line-height:normal}
+.gm-ib{position:relative;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#444746;flex:none}
+.gm-ib:hover{background:rgba(68,71,70,.08)}
+.gm-ib.s{width:32px;height:32px}
+.gm-ib.xs{width:26px;height:26px}
+.gm-ib.off{opacity:.38;pointer-events:none}
+.gm-h{flex:0 0 64px;display:flex;align-items:center;gap:2px;padding:8px 10px 8px 6px}
+.gm-logo{flex:none;width:224px;display:flex;align-items:center;gap:8px;padding-left:8px;font:22px "Google Sans","Segoe UI",Arial,sans-serif;color:#444746}
+.gm-logo .tag{padding:2px 6px;border-radius:6px;background:#ffe08a;color:#5a4300;font:bold 9px Arial,sans-serif;letter-spacing:.4px}
+.gm-busca{flex:0 1 720px;min-width:280px;height:48px;display:flex;align-items:center;gap:2px;padding:0 4px;border-radius:24px;background:#eaf1fb}
+.gm-busca:focus-within{background:#fff;box-shadow:0 1px 1px 0 rgba(65,69,73,.3),0 1px 3px 1px rgba(65,69,73,.15)}
+.gm-busca input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font:16px Roboto,"Segoe UI",Arial,sans-serif;color:#1f1f1f}
+.gm-busca input::placeholder{color:#444746;opacity:1}
+.gm-hr{margin-left:auto;display:flex;align-items:center;gap:2px}
+.gm-org{margin:0 6px 0 8px;padding:0 12px;border-left:1px solid #c4c7c5;font:500 14px "Google Sans","Segoe UI",Arial,sans-serif;line-height:30px;color:#444746;white-space:nowrap}
+.gm-av{border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:500;line-height:1;flex:none}
+.gm-body{flex:1;min-height:0;display:flex}
+.gm-nav{flex:0 0 256px;display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;padding-bottom:16px}
+.gm-red{flex:none;align-self:flex-start;display:flex;align-items:center;gap:12px;height:56px;margin:8px 0 16px 8px;padding:0 24px 0 16px;border-radius:16px;background:#c2e7ff;color:#001d35;font:500 14px "Google Sans","Segoe UI",Arial,sans-serif;transition:box-shadow .15s}
+.gm-red:hover{box-shadow:0 1px 2px 0 rgba(60,64,67,.3),0 1px 3px 1px rgba(60,64,67,.15)}
+.gm-ni{flex:none;display:flex;align-items:center;gap:18px;height:32px;margin-right:16px;padding:0 12px 0 26px;border-radius:0 16px 16px 0;color:#1f1f1f;white-space:nowrap}
+.gm-ni:hover{background:rgba(68,71,70,.08)}
+.gm-ni.on{background:#d3e3fd;color:#041e49;font-weight:700}
+.gm-ni .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.gm-ni .n{font-size:12px;letter-spacing:.2px}
+.gm-ni .n.b{font-weight:700}
+.gm-eh{flex:none;display:flex;align-items:center;justify-content:space-between;height:40px;margin:12px 16px 0 26px;font:500 16px "Google Sans","Segoe UI",Arial,sans-serif;color:#1f1f1f}
+.gm.col .gm-nav{flex-basis:80px}
+.gm.col .gm-red{padding:0 16px;margin-left:12px}
+.gm.col .gm-red .t,.gm.col .gm-ni .t,.gm.col .gm-ni .n,.gm.col .gm-eh{display:none}
+.gm.col .gm-ni{width:56px;margin-left:12px;padding:0 18px;border-radius:16px}
+.gm-main{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;margin-bottom:16px;border-radius:16px;background:#fff;overflow:hidden}
+.gm-side{flex:0 0 56px;display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:2px}
+.gm-side .sep{width:20px;height:1px;margin:6px 0;background:#c4c7c5}
+.gm-tb{flex:0 0 48px;display:flex;align-items:center;gap:2px;padding:0 8px 0 10px;color:#444746}
+.gm-tb .sp{width:1px;height:20px;margin:0 4px}
+.gm-pag{margin-left:auto;display:flex;align-items:center;gap:0;font-size:12px;color:#444746;white-space:nowrap}
+.gm-pag .t{margin-right:8px}
+.gm-dd{display:flex;align-items:center;width:14px;height:32px;margin-left:-6px;color:#444746}
+.gm-ck,.gm-st{flex:none;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:#444746}
+.gm-ck:hover,.gm-st:hover{background:rgba(68,71,70,.08)}
+.gm-st.on{color:#f4b400}
+.gm-tabs{flex:0 0 56px;display:flex;box-shadow:inset 0 -1px 0 rgba(100,121,143,.12)}
+.gm-tab{position:relative;width:250px;display:flex;align-items:center;gap:16px;padding:0 16px;color:#444746;font:500 14px "Google Sans","Segoe UI",Arial,sans-serif;white-space:nowrap}
+.gm-tab:hover{background:rgba(68,71,70,.05)}
+.gm-tab.on{color:#0b57d0}
+.gm-tab.on::after{content:"";position:absolute;left:8px;right:8px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:#0b57d0}
+.gm-tab .nv{padding:0 8px;border-radius:8px;background:#188038;color:#fff;font:500 11px/16px Roboto,Arial,sans-serif}
+.gm-tab .nv.so{background:#0b57d0}
+.gm-lista{flex:1;min-height:0;overflow-y:auto}
+.gm-row{position:relative;display:flex;align-items:center;height:40px;padding:0 16px 0 8px;background:#f2f6fc;box-shadow:inset 0 -1px 0 0 rgba(100,121,143,.12);color:#1f1f1f;cursor:pointer}
+.gm-row.nl{background:#fff}
+.gm-row:hover{z-index:2;box-shadow:inset 1px 0 0 #dadce0,inset -1px 0 0 #dadce0,0 1px 2px 0 rgba(60,64,67,.3),0 1px 3px 1px rgba(60,64,67,.15)}
+.gm-row.sel{background:#c2dbff}
+.gm-row.adj{height:68px;align-items:flex-start;padding-top:4px}
+.gm-row.adj>.gm-de,.gm-row.adj>.gm-fe{line-height:32px}
+.gm-row.adj .gm-tx{padding-top:6px}
+.gm-de{flex:none;width:200px;padding:0 28px 0 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gm-de .cn{margin-left:4px;font-size:12px;font-weight:400;color:#5f6368}
+.gm-de .rojo{color:#d93025}
+.gm-row.nl .gm-de,.gm-row.nl .as,.gm-row.nl .gm-fe{font-weight:700;color:#1f1f1f}
+.gm-tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.gm-tx .ln{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gm-tx .sn{color:#5f6368}
+.gm-ach{display:flex;gap:8px;margin-top:6px}
+.gm-chipa{display:inline-flex;align-items:center;gap:6px;height:26px;max-width:200px;padding:0 10px 0 6px;border:1px solid #c4c7c5;border-radius:13px;background:#fff;font-size:12px;color:#444746}
+.gm-chipa:hover{background:#f1f3f4}
+.gm-chipa span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gm-fe{flex:none;width:76px;text-align:right;font-size:12px;color:#5f6368;white-space:nowrap}
+.gm-hov{position:absolute;right:8px;top:0;height:40px;display:none;align-items:center;background:inherit}
+.gm-row.adj .gm-hov{top:0}
+.gm-row:hover .gm-hov{display:flex}
+.gm-row:hover .gm-fe{visibility:hidden}
+.gm-vacio{max-width:560px;margin:0 auto;padding:28px 16px;text-align:center;font-size:14px;line-height:20px;color:#5f6368}
+.gm-leer{flex:1;min-height:0;overflow-y:auto;padding-bottom:28px}
+.gm-asu{display:flex;align-items:center;gap:10px;padding:16px 12px 6px 72px}
+.gm-asu h2{margin:0;font:400 22px/28px "Google Sans","Segoe UI",Arial,sans-serif;color:#1f1f1f}
+.gm-asu .ics{margin-left:auto;display:flex}
+.gm-lab{display:inline-flex;align-items:center;gap:2px;height:20px;padding:0 2px 0 6px;border-radius:4px;background:#e8eaed;font-size:12px;color:#444746;white-space:nowrap}
+.gm-lab .x{width:16px;height:16px;display:flex;align-items:center;justify-content:center;border-radius:2px}
+.gm-lab .x:hover{background:#d3d6da}
+.gm-msg{padding:0 16px}
+.gm-mh{display:flex;align-items:flex-start;gap:16px;padding-top:14px}
+.gm-mh .who{flex:1;min-width:0;cursor:pointer}
+.gm-mh .l1{display:flex;align-items:baseline;gap:6px;overflow:hidden;white-space:nowrap}
+.gm-mh .l1 b{font-size:14px;font-weight:700;color:#1f1f1f}
+.gm-mh .l1 .em{font-size:12px;color:#5f6368}
+.gm-mh .to{display:flex;align-items:center;margin-top:1px;font-size:12px;color:#5f6368}
+.gm-mh .dt{display:flex;align-items:center;font-size:12px;color:#5f6368;white-space:nowrap}
+.gm-mh .dt>span:first-child{margin-right:6px}
+.gm-mb{margin:10px 0 0 56px;font:14px/1.5 Arial,Helvetica,sans-serif;color:#222;white-space:pre-wrap;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text;cursor:text}
+.gm-q{color:#5f6368}
+.gm-dots{display:inline-flex;align-items:center;justify-content:center;width:26px;height:12px;margin:4px 0;border-radius:6px;background:#e8eaed;color:#444746;font-size:9px;line-height:12px;letter-spacing:1px;cursor:pointer;-webkit-user-select:none;user-select:none}
+.gm-dots:hover{background:#d3d6da}
+.gm-mcol{display:flex;align-items:center;gap:16px;height:58px;padding:0 16px;box-shadow:inset 0 -1px 0 #eceff1;cursor:pointer}
+.gm-mcol:hover{background:#f8f9fa}
+.gm-mcol .who{flex:1;min-width:0}
+.gm-mcol .nm{font-size:14px;color:#1f1f1f}
+.gm-mcol .nm.b{font-weight:700}
+.gm-mcol .sn{margin-top:2px;font-size:13px;color:#5f6368;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gm-mcol .dt{font-size:12px;color:#5f6368;white-space:nowrap}
+.gm-adjs{margin:16px 0 0 56px;padding:14px 0 4px;border-top:1px solid #e0e0e0}
+.gm-adjs .t{margin-bottom:12px;font:500 14px "Google Sans","Segoe UI",Arial,sans-serif;color:#1f1f1f}
+.gm-adjs .t span{font:400 12px Roboto,"Segoe UI",Arial,sans-serif;color:#5f6368}
+.gm-cards{display:flex;flex-wrap:wrap;gap:12px}
+.gm-card{position:relative;width:180px;height:122px;border-radius:8px;overflow:hidden;background:#f1f3f4;box-shadow:inset 0 0 0 1px #dadce0;cursor:pointer}
+.gm-mi{position:absolute;left:0;right:0;top:0;bottom:38px;display:flex;justify-content:center;overflow:hidden;padding-top:9px}
+.gm-mi .hoja{width:122px;height:170px;display:flex;flex-direction:column;gap:5px;padding:10px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.22)}
+.gm-mi .hoja b{font:bold 7px Arial,sans-serif;color:#005eb5}
+.gm-mi .hoja i{display:block;height:3px;border-radius:1px;background:#dfe3e8}
+.gm-mi.ot{align-items:center;padding:0}
+.gm-card .nm{position:absolute;left:0;right:0;bottom:0;height:38px;display:flex;align-items:center;gap:8px;padding:0 10px;background:#fff;box-shadow:inset 0 1px 0 #dadce0,inset 1px 0 0 #dadce0,inset -1px 0 0 #dadce0,inset 0 -1px 0 #dadce0;border-radius:0 0 8px 8px;font-size:13px;color:#1f1f1f}
+.gm-card .nm span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gm-card .ov{position:absolute;inset:0;display:none;flex-direction:column;justify-content:space-between;padding:10px;background:rgba(32,33,36,.62);color:#fff;font-size:13px}
+.gm-card:hover .ov{display:flex}
+.gm-card .ov .n2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gm-card .ov .dl{align-self:flex-end;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,255,255,.18)}
+.gm-card .ov .dl:hover{background:rgba(255,255,255,.32)}
+.gm-fi{display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:3px;color:#fff;font-family:Arial,sans-serif;font-weight:bold;letter-spacing:-.2px;line-height:1}
+.gm-acts{display:flex;gap:12px;margin:22px 0 8px 72px}
+.gm-pill{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 18px 0 14px;border:1px solid #747775;border-radius:18px;font:500 14px "Google Sans","Segoe UI",Arial,sans-serif;color:#444746}
+.gm-pill:hover{background:rgba(68,71,70,.08)}
+/* Redactar */
+.gm-cp{position:absolute;right:72px;bottom:0;z-index:20;width:540px;height:min(520px,calc(100% - 64px));display:flex;flex-direction:column;border-radius:8px 8px 0 0;background:#fff;box-shadow:0 8px 10px 1px rgba(0,0,0,.14),0 3px 14px 2px rgba(0,0,0,.12),0 5px 5px -3px rgba(0,0,0,.2);font:14px Roboto,"Segoe UI",Arial,sans-serif;color:#1f1f1f}
+.gm-cp.min{width:300px;height:40px}
+.gm-cp.max{left:max(24px,calc(50% - 470px));right:max(24px,calc(50% - 470px));top:20px;bottom:20px;z-index:22;width:auto;height:auto;border-radius:8px}
+.gm-cpm{position:absolute;inset:0;z-index:21;background:rgba(0,0,0,.5)}
+.gm-cp-h{flex:0 0 40px;display:flex;align-items:center;gap:2px;padding:0 8px 0 16px;border-radius:8px 8px 0 0;background:#f2f6fc;color:#041e49;font:500 14px "Google Sans","Segoe UI",Arial,sans-serif;cursor:pointer}
+.gm-cp-h .tt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gm-cf{position:relative;flex:none;display:flex;align-items:center;gap:8px;min-height:40px;margin:0 16px;border-bottom:1px solid #e8eaed;cursor:text}
+.gm-cf .lb{flex:none;color:#444746}
+.gm-cf input.as{flex:1;height:38px;border:0;outline:0;background:transparent;font:14px Roboto,"Segoe UI",Arial,sans-serif;color:#1f1f1f}
+.gm-cf input.as::placeholder{color:#444746;opacity:1}
+.gm-chips{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:4px 0}
+.gm-chips input{flex:1;min-width:90px;height:30px;border:0;outline:0;background:transparent;font:14px Roboto,"Segoe UI",Arial,sans-serif;color:#1f1f1f}
+.gm-chip{display:inline-flex;align-items:center;gap:6px;height:26px;max-width:280px;padding:0 3px 0 2px;border-radius:13px;background:#e9eef6;font-size:13px;color:#1f1f1f}
+.gm-chip .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gm-chip .x{width:20px;height:20px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:#444746;cursor:pointer}
+.gm-chip .x:hover{background:rgba(68,71,70,.14)}
+.gm-chip.bad{background:#fce8e6;color:#b3261e;box-shadow:inset 0 0 0 1px #f28b82}
+.gm-ccb{flex:none;display:flex;gap:2px;color:#444746}
+.gm-ccb span{padding:2px 4px;border-radius:4px;cursor:pointer}
+.gm-ccb span:hover{text-decoration:underline}
+.gm-sug{position:absolute;left:26px;top:calc(100% - 2px);z-index:6;width:420px;padding:8px 0;border-radius:8px;background:#fff;box-shadow:0 4px 8px 3px rgba(60,64,67,.15),0 1px 3px rgba(60,64,67,.3);cursor:default}
+.gm-sug .it{display:flex;align-items:center;gap:12px;padding:6px 16px}
+.gm-sug .it.on,.gm-sug .it:hover{background:#e8eaed}
+.gm-sug .n{font-size:14px;color:#1f1f1f}
+.gm-sug .e{font-size:12px;color:#5f6368}
+.gm-cb{flex:1;min-height:0;display:flex;padding:8px 16px 0}
+.gm-cb textarea{flex:1;width:100%;border:0;outline:0;resize:none;background:transparent;font:13px/1.5 Arial,Helvetica,sans-serif;color:#222}
+.gm-cadj{flex:none;max-height:112px;overflow-y:auto;padding:2px 16px}
+.gm-cadj .a{display:flex;align-items:center;gap:8px;height:32px;margin:4px 0;padding:0 4px 0 8px;border-radius:4px;background:#f5f5f5;font-size:13px}
+.gm-cadj .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#0b57d0;font-weight:500;cursor:pointer}
+.gm-cadj .nm:hover{text-decoration:underline}
+.gm-cadj .kb{flex:none;color:#5f6368}
+.gm-cadj .x{margin-left:auto;width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:#444746;cursor:pointer}
+.gm-cadj .x:hover{background:rgba(68,71,70,.12)}
+.gm-cpb{flex:0 0 62px;display:flex;align-items:center;padding:0 10px 0 16px}
+.gm-env{flex:none;display:flex;height:36px;margin-right:10px;border-radius:18px;background:#0b57d0;color:#fff;font:500 14px "Google Sans","Segoe UI",Arial,sans-serif;overflow:hidden}
+.gm-env span{display:flex;align-items:center;padding:0 18px;cursor:pointer}
+.gm-env span+span{padding:0 7px;border-left:1px solid rgba(255,255,255,.35)}
+.gm-env span:hover{background:#0842a0}
+.gm-menu{position:absolute;z-index:30;min-width:250px;padding:6px 0;border-radius:4px;background:#fff;box-shadow:0 2px 6px 2px rgba(60,64,67,.15),0 1px 2px 0 rgba(60,64,67,.3);font:14px Roboto,"Segoe UI",Arial,sans-serif;color:#1f1f1f;cursor:default}
+.gm-menu .it{position:relative;display:flex;align-items:center;gap:12px;height:32px;padding:0 16px 0 24px;white-space:nowrap}
+.gm-menu .it:hover,.gm-menu .it.on{background:#f1f3f4}
+.gm-menu .it .ar{margin-left:auto;padding-left:24px;color:#444746}
+.gm-menu .hd{padding:8px 24px 6px;color:#5f6368;font:500 11px Roboto,Arial,sans-serif;letter-spacing:.8px;text-transform:uppercase}
+.gm-menu .sep{height:1px;margin:6px 0;background:#e0e0e0}
+.gm-menu .sub>.gm-menu{display:none;right:100%;bottom:-8px;margin-right:2px}
+.gm-menu .sub:hover>.gm-menu,.gm-menu .sub.on>.gm-menu{display:block}
+.gm-snack{position:absolute;left:24px;bottom:24px;z-index:35;display:flex;align-items:center;gap:20px;min-height:48px;padding:0 8px 0 22px;border-radius:4px;background:#313033;color:#f2f2f2;font-size:14px;box-shadow:0 3px 5px -1px rgba(0,0,0,.2),0 6px 10px 0 rgba(0,0,0,.14),0 1px 18px 0 rgba(0,0,0,.12)}
+.gm-snack .a{padding:8px 6px;border-radius:4px;color:#a8c7fa;font-weight:500;cursor:pointer}
+.gm-snack .a:hover{background:rgba(168,199,250,.12)}
+.gm-snack .gm-ib.w{color:#e3e3e3}
+.gm-snack .gm-ib.w:hover{background:rgba(255,255,255,.1)}
+.gm-dlgm{position:absolute;inset:0;z-index:50;background:rgba(0,0,0,.4)}
+.gm-dlg{position:absolute;left:50%;top:42%;z-index:51;width:460px;padding:24px 24px 18px;transform:translate(-50%,-50%);border-radius:8px;background:#fff;box-shadow:0 4px 8px 3px rgba(60,64,67,.15),0 1px 3px rgba(60,64,67,.3);font:14px Roboto,"Segoe UI",Arial,sans-serif}
+.gm-dlg h3{margin:0 0 14px;font:400 22px/28px "Google Sans","Segoe UI",Arial,sans-serif;color:#1f1f1f}
+.gm-dlg p{margin:0;white-space:pre-line;line-height:20px;color:#444746}
+.gm-dlg .bts{display:flex;justify-content:flex-end;gap:8px;margin-top:24px}
+.gm-btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 18px;border-radius:18px;color:#0b57d0;font:500 14px "Google Sans","Segoe UI",Arial,sans-serif;cursor:pointer}
+.gm-btn:hover{background:rgba(11,87,208,.08)}
+.gm-btn.pri{background:#0b57d0;color:#fff}
+.gm-btn.pri:hover{background:#0842a0}
+.gm-btn.out{border:1px solid #747775;color:#0b57d0}
+.gm-cta{position:absolute;top:58px;right:14px;z-index:40;width:360px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 20px 24px;border-radius:28px;background:#e9eef6;box-shadow:0 4px 8px 3px rgba(60,64,67,.15),0 1px 3px rgba(60,64,67,.3);text-align:center}
+.gm-cta .em{font-size:14px;font-weight:500;color:#1f1f1f}
+.gm-cta .hola{font:400 22px "Google Sans","Segoe UI",Arial,sans-serif;color:#1f1f1f}
+.gm-cta .sub{font-size:12px;line-height:18px;color:#444746}
+.gm-vis{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;background:rgba(0,0,0,.9)}
+.gm-vis-h{flex:0 0 56px;display:flex;align-items:center;gap:12px;padding:0 12px;background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,0));color:#fff;font-size:14px}
+.gm-vis-h .gm-ib{color:#e8eaed}
+.gm-vis-h .gm-ib:hover{background:rgba(255,255,255,.12)}
+.gm-vis-h .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gm-vis-d{flex:1;min-height:0;overflow:auto;padding:6px 0 24px}
+.gm-vis-d .pv-page{margin:0 auto 16px}
+.gm-novp{margin:120px auto 0;display:flex;flex-direction:column;align-items:center;gap:18px;color:#e8eaed;font-size:16px}
 </style>
 </head>
 <body class="h-screen overflow-hidden bg-slate-900 antialiased">
@@ -823,7 +1023,7 @@ const CONFIG = {
   empresaObjetivo: '04127',
   ultimaEmpresa: '03915',            // la que a3eco abre por defecto (última usada)
   usuario: 'Supervisor',
-  emailUsuario: 'supervisor@despacho-demo.es',
+  emailUsuario: 'supervisor@despacho-demo.simulador',
   codigoSoporte: '000000',
   personaContacto: { nombre: 'MARTA SOLIS PRIETO', telefono: '910000000' },   // ficticia
   a3asesor: { edicion: 'a3ASESOR Profesional', version: 'Versión 2.4.1 01/04/2026', actualizado: 'Actualizado a 16/10/2026 08:57' },
@@ -1113,12 +1313,13 @@ function leeDAT(txt) {
 }
 
 /* ==== 4. ESTADO COMPARTIDO ============================================= */
-const CLAVE = 'sim303.estado.v2';
+const CLAVE = 'sim303.estado.v3';
 const estadoInicial = () => ({
-  v: 2,
+  v: 3,
   reloj: { acumulado: 0 },
   ui: { guia: true, bienvenida: false, fin: false },
   portapapeles: '',                       // último texto que el simulador copió al portapapeles
+  correo: null,                           // buzón del webmail simulado (se crea en el módulo de correo)
   progreso: { paso: 1, hitos: {}, completados: [] },
   win: {
     a3asesor: { abierta: true, min: false, max: true, x: 70, y: 36, w: 1120, h: 610 },
@@ -1158,7 +1359,7 @@ function fusiona(base, extra) {
 function carga() {
   try {
     const o = JSON.parse(localStorage.getItem(CLAVE) || 'null');
-    if (o && o.v === 2) return fusiona(estadoInicial(), o);
+    if (o && o.v === 3) return fusiona(estadoInicial(), o);
   } catch (_) { /* sin almacenamiento: seguimos en memoria */ }
   return estadoInicial();
 }
@@ -1228,24 +1429,40 @@ const PASOS = [
     hitos: [{ id: 'ficheroDescargado', t: 'Comprueba el aviso: la ruta del DECLARA.DAT ya está en el portapapeles (o descárgalo en Descargas).' }] },
   { n: 11, t: 'Importar el fichero en la Sede', d: 'Vuelve a la pantalla de la AEAT, pulsa «Importar» y pega la ruta del portapapeles en «Nombre», o busca el fichero en Descargas.',
     hitos: [{ id: 'ficheroImportado', t: 'En el navegador pulsa «Importar», pega la ruta con Ctrl+V en «Nombre» y pulsa «Abrir».' }] },
-  { n: 12, t: 'Presentar declaración', d: 'Después de cargar la importación verás el formulario; pulsa «Presentar declaración».',
+  { n: 12, t: 'Enviar el borrador al cliente',
+    d: 'Antes de presentar hace falta la conformidad del cliente. Guarda el PDF del borrador y envíaselo desde el correo del despacho con la plantilla «Envío de borrador», completando sus datos: empresa, saludo, importe del Modelo 303 (este cliente no tiene 111, 115 ni 123 en el trimestre: indica «No aplica»), última factura emitida del trimestre (en a3: «Detalle Cálculo» › IVA repercutido), fecha límite para su conformidad (dentro del plazo, que acaba el 20/10) y tu nombre.',
+    hitos: [
+      { id: 'borradorGuardado', t: 'Abre el borrador (a3: «Vista Previa PDF (Borrador)» · Sede: «Vista previa») y guárdalo con «Guardar» (por ejemplo, en Descargas).' },
+      { id: 'correoAbierto', t: 'En el navegador abre el correo del despacho: marcador «Correo (simulado)» o botón «Correo» de la barra superior.' },
+      { id: 'borradorEnviado', t: 'Pulsa «Redactar», inserta la plantilla «Envío de borrador» (⋮ Más opciones › Plantillas), completa sus datos, adjunta el PDF del borrador y envíalo al cliente.' },
+    ] },
+  { n: 13, t: 'Conformidad del cliente',
+    d: 'El cliente contesta automáticamente a los pocos segundos con su conformidad. Si en tu correo faltaba algún dato o no cuadraba, te lo dirá y quedará anotado como incidencia, pero puedes continuar.',
+    hitos: [{ id: 'autorizacionLeida', t: 'Espera la respuesta del cliente en «Recibidos» y ábrela: con su conformidad ya puedes presentar.' }] },
+  { n: 14, t: 'Presentar declaración', d: 'Con la conformidad del cliente, vuelve al formulario de la Sede (pestaña del Modelo 303) y pulsa «Presentar declaración».',
     hitos: [{ id: 'formalizar', t: 'Revisa «Errores y avisos» y pulsa «Presentar declaración».' }] },
-  { n: 13, t: 'Tipo de declaración y pago (NRC)', d: 'Selecciona el tipo de declaración «A ingresar» y usa la opción de pago para obtener el NRC.',
+  { n: 15, t: 'Tipo de declaración y pago (NRC)', d: 'Selecciona el tipo de declaración «A ingresar» y usa la opción de pago para obtener el NRC.',
     hitos: [
       { id: 'pagoIniciado', t: 'Con «A ingresar» seleccionado, pulsa «Realizar pago (obtener NRC)».' },
       { id: 'nrcObtenido', t: 'Elige «Pago con cargo en cuenta», marca la opción del IBAN, pulsa «Aceptar datos y Continuar» y después «Firmar y Enviar».' },
     ] },
-  { n: 14, t: 'Pegar el NRC en a3eco y presentar', d: 'Copia el código NRC, vuelve a a3eco para colocarlo y pulsa «Presentar Declaración».',
+  { n: 16, t: 'Pegar el NRC en a3eco y presentar', d: 'Copia el código NRC, vuelve a a3eco para colocarlo y pulsa «Presentar Declaración».',
     hitos: [
       { id: 'nrcPegado', t: 'Selecciona el NRC y cópialo (Ctrl+C). En «Presentación directa» pégalo en el campo NRC (Ctrl+V).' },
       { id: 'presentadoA3', t: 'Marca «Acepto presentar la declaración con el siguiente certificado» y pulsa «Presentar Declaración».' },
     ] },
-  { n: 15, t: 'Visualizar el justificante', d: 'Pulsa «Visualizar» para abrir el justificante de presentación.',
+  { n: 17, t: 'Visualizar el justificante', d: 'Pulsa «Visualizar» para abrir el justificante de presentación.',
     hitos: [{ id: 'justVisto', t: 'En «Resultado de la presentación» pulsa «Visualizar».' }] },
-  { n: 16, t: 'Guardar en la carpeta del cliente', d: 'Guarda el justificante en la carpeta del cliente.',
+  { n: 18, t: 'Guardar en la carpeta del cliente', d: 'Guarda el justificante en la carpeta del cliente.',
     hitos: [{ id: 'justGuardado', t: `En el visor pulsa «Guardar» y guárdalo en Archivo_STG (L:) › DISTRIBUCIONES ALAMO DEMO SL › 2026 › 2026_Impuestos como «${NOMBRE_JUST}».` }] },
-  { n: 17, t: 'Estado actualizado en a3', d: 'a3 cambia automáticamente el estado del modelo.',
+  { n: 19, t: 'Estado actualizado en a3', d: 'a3 cambia automáticamente el estado del modelo.',
     hitos: [{ id: 'estadoEI', t: 'Pulsa «FINALIZAR» y comprueba en Mantenimiento de Datos que el 303 del 3T pasa de ED a EI.' }] },
+  { n: 20, t: 'Comunicar la presentación al cliente',
+    d: 'Con la declaración presentada, envía al cliente el aviso de presentación con la plantilla «Presentación de impuesto»: modelo, empresa, trimestre y año, importe y los últimos 4 dígitos de su cuenta, con el justificante adjunto. Si falta algún dato, quedará anotado como incidencia.',
+    hitos: [
+      { id: 'justificanteEnviado', t: 'Redacta el correo con la plantilla «Presentación de impuesto» (o responde al cliente), completa sus datos, adjunta el justificante guardado y envíalo.' },
+      { id: 'acuseLeido', t: 'Abre la respuesta del cliente confirmando que lo ha recibido.' },
+    ] },
 ];
 
 function hito(id) {
@@ -2274,6 +2491,7 @@ function presentarA3() {
   const p = S.a3.pres;
   const nrc = String(p.nrc || '').trim().toUpperCase();
   if (!certInstalado()) { avisoPd('Presentar Declaración', 'No hay ningún certificado electrónico instalado en este equipo.\nInstala el certificado del cliente (está en su carpeta) y vuelve a intentarlo.'); return; }
+  if (!S.progreso.hitos.autorizacionLeida) { avisoPd('Presentar Declaración', 'Falta la conformidad del cliente.\nAntes de presentar, envíale el borrador por correo y espera su respuesta (pasos 12 y 13).'); return; }
   if (!p.acepto) { avisoPd('Presentar Declaración', 'Debe marcar «Acepto presentar la declaración con el siguiente certificado».'); return; }
   if (!nrc) { avisoPd('Presentar Declaración', 'Indique el NRC (Número de Referencia Completo, 22 caracteres) que obtuvo al realizar el ingreso.'); return; }
   if (nrc.length !== 22) { avisoPd('Presentar Declaración', `El NRC debe tener 22 caracteres (ha indicado ${nrc.length}).`); return; }
@@ -2307,8 +2525,8 @@ function descargarFicheroA3() {
 function finalizarPresentacion() {
   const p = S.a3.pres;
   if (p.fase !== 'resultado') { cierraVentana('presdir'); return; }
-  if (!S.progreso.hitos.justVisto) { aviso('Antes de finalizar, pulsa «Visualizar» para abrir el justificante (paso 15).', 'warn'); return; }
-  if (!S.progreso.hitos.justGuardado) { aviso(`Antes de finalizar, guarda el justificante en la carpeta del cliente (paso 16): ${RUTA_IMPUESTOS}`, 'warn'); return; }
+  if (!S.progreso.hitos.justVisto) { aviso('Antes de finalizar, pulsa «Visualizar» para abrir el justificante (paso 17).', 'warn'); return; }
+  if (!S.progreso.hitos.justGuardado) { aviso(`Antes de finalizar, guarda el justificante en la carpeta del cliente (paso 18): ${RUTA_IMPUESTOS}`, 'warn'); return; }
   hito('estadoEI');
   S.win.presdir.abierta = false; S.z = S.z.filter(x => x !== 'presdir');
   if (S.win.eco.abierta) {
@@ -2620,15 +2838,16 @@ const RUTAS = {
   'www1/censal': { t: 'Ventana censal IVA', url: WWW1 + '/wlpl/TOAE-JDIT/VentanaCensalIva?fOrigen=pre303' },
   'www1/form303': { t: `Modelo 303 ${CONFIG.ejercicio}`, url: `${WWW1}/wlpl/A303-FWME/E${CONFIG.ejercicio}/CONT/index.zul?CYTE=${OBJ.nif}&PER=${CONFIG.periodo}` },
   'www1/pago': { t: 'Pago de Autoliquidaciones a través de Internet', url: `${WWW1}/wlpl/PAGO-JDIT/PagoAutoliquidacion?MODELO=303&EJER=${CONFIG.ejercicio}&PER=${CONFIG.periodo}` },
+  correo: { t: 'Correo', url: 'https://correo.simulador/mail/u/0/' },     // título y dirección reales: tituloCorreo() / urlCorreo()
   error: { t: 'No se puede acceder a este sitio web', url: '' },
 };
 const HITO_RUTA = { 'sede/inicio': 'sedeInicio', 'sede/presentacion': 'sedePresentacion', 'sede/todas': 'sedeTodas', 'sede/listado': 'sedeListado', 'sede/g414': 'sedeG414' };
 const tabActiva = () => S.nav.tabs.find(t => t.id === S.nav.activa) || null;
 const rutaDe = t => t ? t.hist[t.pos] : 'nueva';
-const urlDe = t => { const r = rutaDe(t); return r === 'error' ? (t.err || '') : (RUTAS[r] || RUTAS.nueva).url; };
-const tituloRuta = t => { const r = rutaDe(t); return r === 'error' ? (t.err || '').replace(/^https?:\/\//, '').split('/')[0] || RUTAS.error.t : (RUTAS[r] || RUTAS.nueva).t; };
+const urlDe = t => { const r = rutaDe(t); return r === 'error' ? (t.err || '') : r === 'correo' ? urlCorreo() : (RUTAS[r] || RUTAS.nueva).url; };
+const tituloRuta = t => { const r = rutaDe(t); return r === 'error' ? (t.err || '').replace(/^https?:\/\//, '').split('/')[0] || RUTAS.error.t : r === 'correo' ? tituloCorreo() : (RUTAS[r] || RUTAS.nueva).t; };
 function tituloNavegador() { const t = tabActiva(); return (t ? tituloRuta(t) : 'Nueva pestaña') + ' - Navegador'; }
-const favicon = r => r === 'nueva' || r === 'error' ? ICO.globo(16) : '<span class="fav">AT</span>';
+const favicon = r => r === 'nueva' || r === 'error' ? ICO.globo(16) : r === 'correo' ? FAV_CORREO : '<span class="fav">AT</span>';
 
 /* --- Pestañas e historial --- */
 function nuevaPestana(ruta) {
@@ -2639,6 +2858,7 @@ function nuevaPestana(ruta) {
 }
 function alEntrar(ruta) {
   if (HITO_RUTA[ruta]) hito(HITO_RUTA[ruta]);
+  if (ruta === 'correo') { buzon(); hito('correoAbierto'); }
   if (ruta === 'www1/form303') {
     if (!S.nav.form) S.nav.form = formNuevo();
     if (S.nav.sesion) hito('formAbierto');
@@ -2665,8 +2885,13 @@ function cierraPestana(id) {
   if (S.nav.activa === id) S.nav.activa = S.nav.tabs[Math.max(0, i - 1)].id;
   commit();
 }
-/** Al cerrar el navegador se pierde la sesión (como en Chrome); el pago ya hecho se conserva. */
+/** Al cerrar el navegador se pierde la sesión (como en Chrome); el pago ya hecho y el buzón de correo se conservan. */
 function cierraNavegador() {
+  const b = S.correo;
+  if (b) {                                            // el mensaje que se estaba escribiendo queda en «Borradores»
+    if (b.comp) { guardaBorrador(b.comp); b.comp = null; }
+    b.visor = null; b.dlg = null; b.menu = null; b.sub = null;
+  }
   S.nav.tabs = []; S.nav.activa = null; S.nav.sesion = null; S.nav.form = null; S.nav.pasarela = null;
   S.nav.pre303 = { ej: '', per: '', err: false };
   cierraVentana('nav');
@@ -2675,6 +2900,7 @@ APPS.nav.cerrar = cierraNavegador;
 function navegaUrl(txt) {
   const s = String(txt || '').trim();
   if (!s) return;
+  if (/correo|gmail|e-?mail|outlook|webmail|\bmail\b/i.test(s)) { navega('correo'); return; }
   if (/agencia\s*tributaria|agenciatributaria|aeat|hacienda|sede/i.test(s)) { navega('sede/inicio'); return; }
   navega('error', /^https?:\/\//i.test(s) ? s : 'https://' + s.replace(/\s+/g, ''));
 }
@@ -2694,10 +2920,10 @@ function pintaNavegador() {
       <span class="br-ib${t && t.pos > 0 ? '' : ' off'}" data-act="br.atras" title="Atrás">${ICO.atras}</span>
       <span class="br-ib${t && t.pos < t.hist.length - 1 ? '' : ' off'}" data-act="br.adelante" title="Adelante">${ICO.adelante}</span>
       <span class="br-ib" data-act="br.recarga" title="Volver a cargar esta página (F5)">${ICO.recarga}</span>
-      <div class="br-url">${seguro ? ICO.candado : ICO.lupa}<input data-campo="brUrl" data-key="br-url" value="${esc(url)}" placeholder="Busca o escribe una dirección web" spellcheck="false" autocomplete="off">${seguro ? '<span class="sim" title="Dominio simulado: no es la Sede electrónica real">SIMULADO</span>' : ''}</div>
+      <div class="br-url">${seguro ? ICO.candado : ICO.lupa}<input data-campo="brUrl" data-key="br-url" value="${esc(url)}" placeholder="Busca o escribe una dirección web" spellcheck="false" autocomplete="off">${seguro ? `<span class="sim" title="${r === 'correo' ? 'Dominio simulado: no es un servicio de correo real' : 'Dominio simulado: no es la Sede electrónica real'}">SIMULADO</span>` : ''}</div>
       <span class="br-ib" title="Añadir a marcadores">${ICO.estrella}</span>
     </div>
-    <div class="br-marks"><span class="br-mk" data-act="br.marcador">${favicon('sede/inicio')}Sede AEAT (simulada)</span></div>
+    <div class="br-marks"><span class="br-mk" data-act="br.marcador">${favicon('sede/inicio')}Sede AEAT (simulada)</span><span class="br-mk" data-act="br.marcadorCorreo">${favicon('correo')}Correo (simulado)</span></div>
     <div class="br-area"><div class="br-view" data-scroll="nav-${t ? t.id : 0}-${t ? t.pos : 0}">${t ? pagina(r, t) : ''}</div>${t ? capaPagina(r) : ''}</div>
   </div>`;
 }
@@ -2715,11 +2941,13 @@ function pagina(r, t) {
     case 'www1/censal': return pgCensal();
     case 'www1/form303': return pgForm();
     case 'www1/pago': return pgPago();
+    case 'correo': return pgCorreo();
     default: return pgError(t);
   }
 }
 /** Elementos que flotan sobre la página (no se desplazan con ella). */
 function capaPagina(r) {
+  if (r === 'correo') return capaCorreo();
   if (r === 'www1/form303' && S.nav.sesion) return capaForm();
   if (r === 'sede/identificate' || r === 'www1/censal' || (r.startsWith('www1/') && !S.nav.sesion)) return `<div class="sd-dudas" data-act="sd.otro">${sv(26, 26, '<circle cx="13" cy="11" r="8" fill="none" stroke="#005eb5" stroke-width="2"/><path d="M8 20l-3 5 7-3" fill="#005eb5"/>')}<div>¿Dudas?<small>Clic aquí · Información Tributaria Básica</small></div></div>`;
   return '';
@@ -2767,8 +2995,8 @@ const ICO_ID = {
 function pgNueva() {
   return `<div class="br-new-pg"><div style="font:28px 'Segoe UI',Arial,sans-serif;color:#5f6368">Navegador</div>
     <div class="q" data-act="br.url">${ICO.lupa}<span>Busca o escribe una dirección web</span></div>
-    <div class="sc"><div data-act="br.marcador"><i><span class="fav" style="width:24px;height:24px;font-size:10px">AT</span></i>Sede AEAT (simulada)</div></div>
-    <div style="max-width:520px;text-align:center;font-size:12px;color:#777">Navegador simulado: solo puede abrir la Sede electrónica de la Agencia Tributaria del simulador. No hay conexión con Internet.</div></div>`;
+    <div class="sc"><div data-act="br.marcador"><i><span class="fav" style="width:24px;height:24px;font-size:10px">AT</span></i>Sede AEAT (simulada)</div><div data-act="br.marcadorCorreo"><i><span class="fav gmf" style="width:24px;height:24px">${sv(14, 11, '<rect x=".8" y=".8" width="12.4" height="9.4" rx="1.3" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M1.5 2l5.5 4 5.5-4" fill="none" stroke="#fff" stroke-width="1.5"/>')}</span></i>Correo (simulado)</div></div>
+    <div style="max-width:560px;text-align:center;font-size:12px;color:#777">Navegador simulado: solo puede abrir la Sede electrónica (simulada) de la Agencia Tributaria y el correo (simulado) del despacho. No hay conexión con Internet.</div></div>`;
 }
 function pgError(t) {
   const host = String(t.err || '').replace(/^https?:\/\//, '').split('/')[0];
@@ -2776,8 +3004,8 @@ function pgError(t) {
     ${sv(56, 56, '<rect x="6" y="10" width="44" height="34" rx="3" fill="none" stroke="#5f6368" stroke-width="3"/><path d="M18 22l20 12M38 22L18 34" stroke="#5f6368" stroke-width="3"/>')}
     <h2 style="font:24px 'Segoe UI',Arial,sans-serif;margin:24px 0 14px">No se puede acceder a este sitio web</h2>
     <p>No se ha podido encontrar la dirección IP del servidor de <b>${esc(host)}</b>.</p>
-    <p style="margin-top:12px;color:#5f6368">Este navegador es una simulación: solo puede abrir la Sede electrónica (simulada) de la Agencia Tributaria.</p>
-    <div style="margin-top:26px"><span class="sd-btn" style="border-radius:4px" data-act="br.marcador">Ir a la Sede (simulada)</span></div></div>`;
+    <p style="margin-top:12px;color:#5f6368">Este navegador es una simulación: solo puede abrir la Sede electrónica (simulada) de la Agencia Tributaria y el correo (simulado) del despacho.</p>
+    <div style="margin-top:26px;display:flex;gap:10px"><span class="sd-btn" style="border-radius:4px" data-act="br.marcador">Ir a la Sede (simulada)</span><span class="sd-btn" style="border-radius:4px" data-act="br.marcadorCorreo">Ir al correo (simulado)</span></div></div>`;
 }
 function pgInicio() {
   const card = (ico, t, d, r) => `<div class="sd-card" data-act="${r ? 'sd.ir' : 'sd.otro'}"${r ? ` data-r="${r}"` : ''}>${ico}<div><b>${t}</b><span>${d}</span></div></div>`;
@@ -3201,6 +3429,1199 @@ function aceptaCert() {
   navega('www1/pre303');
 }
 
+/* ==== 12b. CORREO DEL DESPACHO (WEBMAIL SIMULADO) ======================== */
+// Webmail de formación con la composición de un correo web actual. Todo es ficticio: dominio
+// «correo.simulador», direcciones «.simulador», sin logotipos de terceros y sin ninguna conexión.
+// Los mensajes solo existen en el estado del simulador y las respuestas del cliente las genera el
+// propio simulador a partir de lo que el alumno envía (borrador → autorización; justificante → acuse).
+
+const DOM_CORREO = 'correo.simulador';
+const YO = { n: CONFIG.usuario, e: CONFIG.emailUsuario };
+const CT = {
+  cliente: { n: 'Javier Álamo Ortega', e: 'administracion@distribucionesalamo.simulador' },
+  norte: { n: 'Contabilidad Álamo Norte', e: 'contabilidad@alamonorte.simulador' },
+  lucero: { n: 'Elena Lucero Gil', e: 'admin@reformaslucero.simulador' },
+  laura: { n: 'Laura Ibarra', e: 'laura.ibarra@despacho-demo.simulador' },
+  boletin: { n: 'Formación Fiscal Demo', e: 'boletin@formacionfiscal.simulador' },
+  daemon: { n: 'Mail Delivery Subsystem', e: 'mailer-daemon@' + DOM_CORREO },
+};
+const CONTACTOS = [CT.cliente, CT.norte, CT.lucero, CT.laura, CT.boletin];
+const FIRMA_CLIENTE = 'Javier Álamo Ortega\nAdministración · Distribuciones Álamo Demo, S.L.';
+const FIRMA_DESPACHO = 'Despacho Demo · Asesoría fiscal y contable';
+/** Otras empresas: si un adjunto lleva su nombre, el cliente lo detecta. */
+const OTRAS_EMPRESAS = [['LUCERO', 'Reformas Lucero Demo SL'], ['NORTE', 'Distribuciones Álamo Norte Demo, S.L.']];
+
+/* --- Plantillas del despacho (Más opciones › Plantillas): texto real que usa el despacho --- */
+const PLANTILLAS = [
+  { id: 'borrador', n: 'Envío de borrador',
+    asunto: 'Borrador de impuestos del 3T- (EMPRESA)',
+    cuerpo: `Buen@s (según corresponda)
+
+Le escribimos para informarle que, de acuerdo con la información y documentación suministrada, ya disponemos del cálculo preliminar y borrador de los impuestos correspondientes al tercer trimestre:
+
+- Modelo 303: 
+- Modelo 111: 
+- Modelo 115: 
+- Modelo 123: 
+Última factura emitida del trimestre: 
+
+Agradeceríamos que sean revisados los borradores y montos adjuntos para verificar que todo esté alineado con sus expectativas. Asimismo, le solicitamos su conformidad y nos autorice la domiciliación bancaria del importe a pagar a más tardar el día xxxx, para proceder con la presentación formal.
+
+Aplazamiento del IVA (Modelo 303): En caso de que desee solicitar el aplazamiento del importe a pagar del Modelo 303 (IVA), le rogamos que nos lo indique explícitamente respondiendo a este correo antes del 15/10. Para tramitar la solicitud ante la AEAT, necesitamos que nos especifique:
+
+● El número de cuotas mensuales en las que desea aplazar la deuda (hasta un máximo de 12 meses para sociedades).
+● El día de preferencia para el cobro bancario (a elegir entre el día 5 o el día 20 de cada mes), según lo permitido por la normativa tributaria.
+
+De no recibir una solicitud explícita de aplazamiento, procederemos con la domiciliación bancaria del pago habitual.
+
+Quedamos atentos a sus comentarios. Si requiere revisar algún detalle, por favor nos lo hace saber.
+
+Un saludo.
+
+(Nombre del responsable)
+` },
+  { id: 'presentado', n: 'Presentación de impuesto (una vez presentado)',
+    asunto: 'Presentación de impuesto Modelo [Número] - [Nombre de la EMPRESA] (Pago por Domiciliación Bancaria)',
+    cuerpo: `Buen@s (según corresponda)
+
+Nos ponemos en contacto para informarle que ya hemos procedido a la presentación telemática de su declaración correspondiente al (Indicar el trimestre y año según corresponda):
+
+• Impuesto presentado: Modelo [   ]
+• Importe: 
+
+El pago se ha tramitado mediante domiciliación bancaria. La Agencia Tributaria realizará el cargo del importe indicado en su cuenta finalizada en (colocar los últimos 4 dígitos según corresponda del IBAN) el próximo día 20.
+
+Le recordamos la importancia de disponer de saldo suficiente en dicha cuenta en la fecha señalada para evitar recargos por parte de la Administración.
+
+Adjunto a este correo encontrará el justificante de la presentación emitida por la AEAT para sus archivos.
+
+Quedamos a su entera disposición para cualquier duda o aclaración al respecto.
+
+Un saludo
+` },
+];
+/** Rellena una plantilla sustituyendo trozos de texto (para los correos de ejemplo del buzón). */
+const rellena = (t, pares) => pares.reduce((acc, [a, b]) => acc.split(a).join(b), t);
+
+/* --- Iconos (trazos genéricos de interfaz; ningún logotipo) --- */
+const gi = (d, s = 20) => sv(s, s, `<path d="${d}" fill="currentColor"/>`, '0 0 24 24');
+const GI = {
+  menu: gi('M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z', 24),
+  search: gi('M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z', 24),
+  tune: gi('M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z', 24),
+  help: gi('M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z', 24),
+  gear: gi('M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z', 24),
+  apps: sv(24, 24, [5, 12, 19].map(y => [5, 12, 19].map(x => `<circle cx="${x}" cy="${y}" r="2" fill="currentColor"/>`).join('')).join(''), '0 0 24 24'),
+  edit: gi('M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM5.92 19H5v-.92l9.06-9.06.92.92L5.92 19zM20.71 5.63l-2.34-2.34c-.2-.2-.45-.29-.71-.29s-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.02 0-1.41z', 24),
+  inbox: gi('M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5v-3h3.56c.69 1.19 1.97 2 3.45 2s2.75-.81 3.45-2H19v3zm0-5h-4.99c0 1.1-.9 2-2 2s-2-.9-2-2H5V5h14v9z'),
+  inboxF: gi('M19 3H4.99c-1.11 0-1.98.89-1.98 2L3 19c0 1.1.88 2 1.99 2H19c1.1 0 2-.9 2-2V5c0-1.11-.9-2-2-2zm0 12h-4c0 1.66-1.35 3-3 3s-3-1.34-3-3H4.99V5H19v10z'),
+  star: gi('M22 9.24l-7.19-.62L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.63-7.03L22 9.24zM12 15.4l-3.76 2.27 1-4.28-3.32-2.88 4.38-.38L12 6.1l1.71 4.04 4.38.38-3.32 2.88 1 4.28L12 15.4z'),
+  starF: gi('M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z'),
+  clock: gi('M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z'),
+  send: gi('M4.01 6.03l7.51 3.22-7.52-1 .01-2.22m7.5 8.72L4 17.97v-2.22l7.51-1M2.01 3L2 10l15 2-15 2 .01 7L23 12 2.01 3z'),
+  sendF: gi('M2.01 21L23 12 2.01 3 2 10l15 2-15 2z'),
+  draft: gi('M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zM6 20V4h7v5h5v11H6z'),
+  draftF: gi('M6 2c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6H6zm7 7V3.5L18.5 9H13z'),
+  masNav: gi('M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z'),
+  menosNav: gi('M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z'),
+  imp: gi('M15 19H3l4.5-7L3 5h12c.65 0 1.26.31 1.63.84L21 12l-4.37 6.16c-.37.52-.98.84-1.63.84zm-8.5-2H15l3.5-5L15 7H6.5l3.5 5-3.5 5z'),
+  mail: gi('M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8l8 5 8-5v10zm-8-7L4 6h16l-8 5z'),
+  spam: gi('M15.73 3H8.27L3 8.27v7.46L8.27 21h7.46L21 15.73V8.27L15.73 3zM19 14.9L14.9 19H9.1L5 14.9V9.1L9.1 5h5.8L19 9.1v5.8zM11 7h2v6h-2zm0 8h2v2h-2z'),
+  del: gi('M16 9v10H8V9h8m-1.5-6h-5l-1 1H5v2h14V4h-3.5l-1-1zM18 7H6v12c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7z'),
+  label: gi('M17.63 5.84C17.27 5.33 16.67 5 16 5L5 5.01C3.9 5.01 3 5.9 3 7v10c0 1.1.9 1.99 2 1.99L16 19c.67 0 1.27-.33 1.63-.84L22 12l-4.37-6.16zM16 17H5V7h11l3.55 5L16 17z'),
+  add: gi('M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z'),
+  refresh: gi('M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z'),
+  more: gi('M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z'),
+  izq: gi('M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z'),
+  der: gi('M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z'),
+  back: gi('M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z'),
+  archive: gi('M20.54 5.23l-1.39-1.68C18.88 3.21 18.47 3 18 3H6c-.47 0-.88.21-1.16.55L3.46 5.23C3.17 5.57 3 6.02 3 6.5V19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6.5c0-.48-.17-.93-.46-1.27zM6.24 5h11.52l.81.97H5.44l.8-.97zM5 19V8h14v11H5zm8.45-9h-2.9v3H8l4 4 4-4h-2.55z'),
+  noLeido: gi('M22 8.98V18c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2h10.1c-.06.32-.1.66-.1 1 0 1.48.65 2.79 1.67 3.71L12 11 4 6v2l8 5 5.3-3.32c.54.2 1.1.32 1.7.32 1.13 0 2.16-.39 3-1.02zM16 5c0 1.66 1.34 3 3 3s3-1.34 3-3-1.34-3-3-3-3 1.34-3 3z'),
+  leido: gi('M21.99 8c0-.72-.37-1.35-.94-1.7L12 1 2.95 6.3C2.38 6.65 2 7.28 2 8v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2l-.01-10zm-2 0v.01L12 13 4 8l8-4.68L19.99 8zM4 18v-7.66l8 5.02 7.99-4.99L20 18H4z'),
+  reply: gi('M10 9V5l-7 7 7 7v-4.1c5 0 8.5 1.6 11 5.1-1-5-4-10-11-11z'),
+  forward: gi('M14 9V5l7 7-7 7v-4.1c-5 0-8.5 1.6-11 5.1 1-5 4-10 11-11z'),
+  clip: gi('M16.5 6v11.5c0 2.21-1.79 4-4 4s-4-1.79-4-4V5a2.5 2.5 0 0 1 5 0v10.5c0 .55-.45 1-1 1s-1-.45-1-1V6H10v9.5a2.5 2.5 0 0 0 5 0V5c0-2.21-1.79-4-4-4S7 2.79 7 5v12.5c0 3.04 2.46 5.5 5.5 5.5s5.5-2.46 5.5-5.5V6h-1.5z'),
+  link: gi('M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z'),
+  emoji: gi('M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z'),
+  foto: gi('M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-4.86 8.86l-3 3.87L9 13.14 6 17h12l-3.86-5.14z'),
+  lock: gi('M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm9 14H6V10h12v10zm-6-3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z'),
+  formato: gi('M5 17v2h14v-2H5zm4.5-4.2h5l.9 2.2h2.1L12.75 4h-1.5L6.5 15h2.1l.9-2.2zM12 5.98L13.87 11h-3.74L12 5.98z'),
+  min: gi('M6 19h12v2H6z'),
+  full: gi('M21 11V3h-8l3.29 3.29-10 10L3 13v8h8l-3.29-3.29 10-10z'),
+  noFull: gi('M22 3.41L16.71 8.7 20 12h-8V4l3.29 3.29L20.59 2 22 3.41zM3.41 22l5.29-5.29L12 20v-8H4l3.29 3.29L2 20.59 3.41 22z'),
+  x: gi('M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z'),
+  xs: gi('M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z', 14),
+  print: gi('M19 8h-1V3H6v5H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zM8 5h8v3H8V5zm8 12v2H8v-4h8v2zm2-2v-2H6v2H4v-4c0-.55.45-1 1-1h14c.55 0 1 .45 1 1v4h-2z'),
+  nueva: gi('M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z'),
+  download: gi('M18 15v3H6v-3H4v3c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-3h-2zm-1-4l-1.41-1.41L13 12.17V4h-2v8.17L8.41 9.59 7 11l5 5 5-5z'),
+  tag: gi('M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58s1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41s-.23-1.06-.59-1.42zM13 20.01L4 11V4h7v-.01l9 9-7 7.02zM6.5 5C7.33 5 8 5.67 8 6.5S7.33 8 6.5 8 5 7.33 5 6.5 5.67 5 6.5 5z'),
+  people: gi('M16.67 13.13C18.04 14.06 19 15.32 19 17v3h4v-3c0-2.18-3.57-3.47-6.33-3.87zM15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4c-.47 0-.91.1-1.33.24a5.98 5.98 0 0 1 0 7.52c.42.14.86.24 1.33.24zm-6 0c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0-6c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm0 7c-2.67 0-8 1.34-8 4v3h16v-3c0-2.66-5.33-4-8-4zm6 5H3v-.99C3.2 16.29 6.3 15 9 15s5.8 1.29 6 2v1z'),
+  ck: gi('M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z'),
+  ckOn: gi('M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2V5c0-1.1-.89-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z'),
+  ckInd: gi('M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2z'),
+  dd: gi('M7 10l5 5 5-5z', 18),
+  cal: gi('M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z'),
+  nota: gi('M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7zm2.85 11.1l-.85.6V16h-4v-2.3l-.85-.6A4.997 4.997 0 0 1 7 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.63-.8 3.16-2.15 4.1z'),
+  tarea: gi('M22 5.18L10.59 16.6l-4.24-4.24 1.41-1.41 2.83 2.83 10-10L22 5.18zm-2.21 5.04c.13.57.21 1.17.21 1.78 0 4.42-3.58 8-8 8s-8-3.58-8-8 3.58-8 8-8c1.58 0 3.04.46 4.28 1.25l1.44-1.44A9.9 9.9 0 0 0 12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10c0-1.19-.22-2.33-.6-3.39l-1.61 1.61z'),
+  persona: gi('M12 6c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2m0 10c2.7 0 5.8 1.29 6 2H6c.23-.72 3.31-2 6-2m0-12C9.79 4 8 5.79 8 8s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0 10c-2.67 0-8 1.34-8 4v3h16v-3c0-2.66-5.33-4-8-4z'),
+};
+const LOGO_CORREO = sv(34, 26, '<rect x="1.5" y="2" width="31" height="22" rx="3.5" fill="#fff" stroke="#0b57d0" stroke-width="2.6"/><path d="M3.8 5.2L17 15l13.2-9.8" fill="none" stroke="#0b57d0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>');
+const FAV_CORREO = `<span class="fav gmf">${sv(12, 10, '<rect x=".75" y=".75" width="10.5" height="8.5" rx="1.2" fill="none" stroke="#fff" stroke-width="1.4"/><path d="M1.4 1.8L6 5.2l4.6-3.4" fill="none" stroke="#fff" stroke-width="1.4"/>')}</span>`;
+const ib = (act, ico, tit, off, extra = '') => `<span class="gm-ib${off ? ' off' : ''}" data-act="${act}" title="${esc(tit)}"${extra}>${ico}</span>`;
+const ibs = (act, ico, tit, off, extra = '') => `<span class="gm-ib s${off ? ' off' : ''}" data-act="${act}" title="${esc(tit)}"${extra}>${ico}</span>`;
+const COLORES_AV = ['#1a73e8', '#e8710a', '#188038', '#9334e6', '#d01884', '#12858c', '#b06000', '#c5221f'];
+function avatar(d, s) {
+  const e = (d && d.e) || '', n = ((d && d.n) || e).trim(), ini = (n[0] || '?').toUpperCase();
+  let h = 0;
+  for (const ch of e) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const col = e === YO.e ? '#5e35b1' : e === CT.daemon.e ? '#5f6368' : COLORES_AV[h % COLORES_AV.length];
+  return `<span class="gm-av" style="width:${s}px;height:${s}px;background:${col};font-size:${Math.round(s * 0.46)}px">${esc(ini)}</span>`;
+}
+function icoAdj(a, s = 16) {
+  const [t, col] = a.tipo === 'pdf' ? ['PDF', '#c5221f'] : a.tipo === 'dat' ? ['DAT', '#5f6368'] : a.tipo === 'pfx' ? ['PFX', '#b06000'] : ['DOC', '#1a73e8'];
+  return `<span class="gm-fi" style="width:${s}px;height:${s}px;background:${col};font-size:${Math.max(6, Math.round(s * 0.34))}px">${t}</span>`;
+}
+
+/* --- Fechas al estilo de un correo web en castellano --- */
+const DIAS_C = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+const MESES_C = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic'];
+const mismoDia = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+const horaC = d => `${d.getHours()}:${pad2(d.getMinutes())}`;
+function fechaLista(t) {
+  const d = new Date(t), h = ahora();
+  if (mismoDia(d, h)) return horaC(d);
+  if (d.getFullYear() === h.getFullYear()) return `${d.getDate()} ${MESES_C[d.getMonth()]}`;
+  return `${pad2(d.getDate())}/${pad2(d.getMonth() + 1)}/${String(d.getFullYear()).slice(2)}`;
+}
+function haceTxt(t) {
+  const min = Math.max(0, Math.floor((ahora().getTime() - t) / 60000));
+  if (min < 60) return `hace ${min} ${min === 1 ? 'minuto' : 'minutos'}`;
+  const h = Math.floor(min / 60);
+  if (h < 24) return `hace ${h} ${h === 1 ? 'hora' : 'horas'}`;
+  const d = Math.floor(h / 24);
+  return `hace ${d} ${d === 1 ? 'día' : 'días'}`;
+}
+function fechaLarga(t) {
+  const d = new Date(t), h = ahora();
+  const base = mismoDia(d, h) ? horaC(d) : `${DIAS_C[d.getDay()]}, ${d.getDate()} ${MESES_C[d.getMonth()]}${d.getFullYear() !== h.getFullYear() ? ' ' + d.getFullYear() : ''}, ${horaC(d)}`;
+  return `${base} (${haceTxt(t)})`;
+}
+const fechaCita = t => { const d = new Date(t); return `${DIAS_C[d.getDay()]}, ${d.getDate()} ${MESES_C[d.getMonth()]} ${d.getFullYear()} a las ${horaC(d)}`; };
+
+/* --- Texto de los mensajes: citas y reenvíos --- */
+const RE_CITA = /\n*^El [^\n]{6,200} escribió:$/m;
+const RE_REENV = /\n*^-{5,} Mensaje reenviado -{5,}$/m;
+const corta = (t, re) => { const s = String(t || ''), i = s.search(re); return i < 0 ? s : s.slice(0, i); };
+const textoPropio = t => corta(t, RE_CITA);                     // sin la cita de la respuesta
+const textoNuevo = t => corta(corta(t, RE_CITA), RE_REENV);       // ni la cita ni lo reenviado
+const resumen = m => textoNuevo(m.cuerpo).replace(/\s+/g, ' ').trim().slice(0, 160) || textoPropio(m.cuerpo).replace(/\s+/g, ' ').trim().slice(0, 160);
+const sinPrefijos = a => String(a || '').replace(/^\s*((re|rv|fw|fwd|reenv)\s*:\s*)+/i, '');
+function citaDe(m) {
+  const lineas = String(m.cuerpo || '').replace(/\s+$/, '').split('\n').map(l => (l.startsWith('>') ? '>' + l : '> ' + l));
+  return `\n\nEl ${fechaCita(m.fecha)}, ${m.de.n} (<${m.de.e}>) escribió:\n${lineas.join('\n')}`;
+}
+const reenvioDe = m => `---------- Mensaje reenviado ---------\nDe: ${m.de.n} <${m.de.e}>\nFecha: ${fechaCita(m.fecha)}\nAsunto: ${m.asunto}\nPara: ${m.para.map(d => (d.n ? `${d.n} <${d.e}>` : d.e)).join(', ')}\n\n${m.cuerpo}`;
+const emailValido = e => /^[^\s@<>()[\],;:"]+@[^\s@<>()[\],;:"]+\.[A-Za-z]{2,}$/.test(String(e || '').trim());
+const primerNombre = d => (d.e === YO.e ? 'yo' : d.e === CT.daemon.e ? CT.daemon.n : (d.n || d.e).trim().split(/\s+/)[0]);
+
+/* --- Buzón: estado inicial (con un caso anterior completo como referencia) --- */
+const VER_CORREO = 2;     // si cambian las plantillas o los correos de partida, el buzón guardado se vuelve a crear
+function buzon() { if (!S.correo) S.correo = correoInicial(); return S.correo; }
+function correoInicial() {
+  const b = {
+    msgs: [], borradores: [], cola: [], sig: 1, comp: null, snack: null, dlg: null, menu: null, sub: null, visor: null, descartado: null, mov: null,
+    vista: { carpeta: 'inbox', pestana: 'principal', abierto: null, exp: [], citas: [], sel: [], busca: '', buscaTxt: '', mas: false, col: false },
+    ultCarpeta: DESCARGAS, ver: VER_CORREO, revisiones: [], stats: { enviados: 0, conInc: 0, rebotes: 0, fugas: 0 },
+  };
+  const F = (dia, h, mi) => new Date(CONFIG.ejercicio, 9, dia, h, mi).getTime();
+  const add = o => {
+    const m = Object.assign({ id: b.sig++, para: [YO], cc: [], cco: [], adj: [], leido: true, destacado: false, carpeta: 'inbox', cat: 'principal', clave: null }, o);
+    if (!m.hilo) m.hilo = m.id;
+    b.msgs.push(m);
+    return m;
+  };
+  const yo = { n: YO.n, e: YO.e };
+  add({ de: CT.cliente, fecha: F(5, 10, 14), asunto: 'Facturas de septiembre',
+    cuerpo: `Buenos días:\n\nOs envío las facturas de septiembre que faltaban para cerrar el trimestre. Con esto ya tenéis todas las de julio a septiembre.\n\nCuando tengáis el borrador del IVA del tercer trimestre, enviádmelo para revisarlo antes de presentarlo, como siempre.\n\nUn saludo,\n${FIRMA_CLIENTE}`,
+    adj: [{ nombre: 'Facturas septiembre 2026.pdf', tipo: 'pdf', doc: 'fichero', kb: 412 }] });
+  // Caso anterior de otro cliente, con las plantillas del despacho: borrador → conformidad → presentación → aviso → acuse
+  const imp = fmt(FICHAS['03915'].modelos['303']['3T'].imp), imp111 = fmt(FICHAS['03915'].modelos['111']['3T'].imp);
+  const m1 = add({ de: yo, para: [CT.lucero], fecha: F(7, 16, 5), carpeta: 'sent', asunto: 'Borrador de impuestos del 3T- Reformas Lucero Demo SL',
+    cuerpo: rellena(PLANTILLAS[0].cuerpo, [['Buen@s (según corresponda)', 'Buenas tardes, Elena:'], ['- Modelo 303: ', `- Modelo 303: ${imp} € a ingresar`],
+      ['- Modelo 111: ', `- Modelo 111: ${imp111} € a ingresar`], ['- Modelo 115: ', '- Modelo 115: No aplica'], ['- Modelo 123: ', '- Modelo 123: No aplica'],
+      ['Última factura emitida del trimestre: ', 'Última factura emitida del trimestre: F-2026/0388 (30/09/2026)'], ['el día xxxx', 'el día 09/10/2026'],
+      ['(Nombre del responsable)', `${YO.n}\n${FIRMA_DESPACHO}`]]),
+    adj: [{ nombre: 'Borrador 303 3T 2026 Reformas Lucero.pdf', tipo: 'pdf', doc: 'fichero', kb: 94 }, { nombre: 'Borrador 111 3T 2026 Reformas Lucero.pdf', tipo: 'pdf', doc: 'fichero', kb: 71 }] });
+  add({ de: CT.lucero, hilo: m1.hilo, fecha: F(8, 9, 12), asunto: 'Re: ' + m1.asunto,
+    cuerpo: `Buenos días:\n\nRevisado y conforme. No necesitamos aplazamiento: podéis domiciliar el pago en la cuenta de siempre.\n\nGracias,\nElena Lucero Gil\nReformas Lucero Demo SL` + citaDe(m1) });
+  const m3 = add({ de: yo, para: [CT.lucero], fecha: F(9, 12, 40), carpeta: 'sent', asunto: 'Presentación de impuesto Modelo 303 - Reformas Lucero Demo SL (Pago por Domiciliación Bancaria)',
+    cuerpo: rellena(PLANTILLAS[1].cuerpo, [['Buen@s (según corresponda)', 'Buenos días, Elena:'], ['(Indicar el trimestre y año según corresponda)', `3T de ${CONFIG.ejercicio}`],
+      ['Modelo [   ]', 'Modelo 303'], ['• Importe: ', `• Importe: ${imp} €`], ['(colocar los últimos 4 dígitos según corresponda del IBAN)', '4410']]) + `\n${YO.n}\n${FIRMA_DESPACHO}\n`,
+    adj: [{ nombre: `${CONFIG.ejercicio}_303_3T_Reformas Lucero Demo SL.pdf`, tipo: 'pdf', doc: 'fichero', kb: 160 }] });
+  add({ de: CT.lucero, hilo: m3.hilo, fecha: F(9, 13, 5), asunto: 'Re: ' + m3.asunto,
+    cuerpo: `Recibido, muchas gracias. Tendremos saldo en la cuenta.\n\nElena` + citaDe(m3) });
+  add({ de: CT.norte, fecha: F(13, 12, 20), asunto: 'Consulta modelo 347',
+    cuerpo: `Hola:\n\n¿Podéis confirmarnos si este año tenemos que presentar el modelo 347? Desde junio trabajamos con un proveedor nuevo.\n\nGracias,\nContabilidad\nDistribuciones Álamo Norte Demo, S.L.` });
+  add({ de: CT.boletin, fecha: F(15, 8, 0), cat: 'promos', leido: false, asunto: 'Webinar gratuito: cierre del IVA del ejercicio',
+    cuerpo: 'Apúntate a nuestra sesión en directo sobre las novedades del IVA para el cierre del ejercicio: prorrata, regularizaciones y SII.\n\nPlazas limitadas.\n\nFormación Fiscal Demo (boletín ficticio del simulador)' });
+  add({ de: CT.laura, fecha: F(15, 17, 42), leido: false, asunto: 'Procedimiento: conformidad del cliente antes de presentar',
+    cuerpo: `Hola:\n\nTe recuerdo cómo trabajamos los impuestos de este trimestre:\n\n1. Antes de presentar, envía al cliente el borrador en PDF con la plantilla «Envío de borrador» (Redactar › ⋮ Más opciones › Plantillas). Completa todos sus datos: empresa, saludo, importe de cada modelo (si alguno no aplica, indícalo), última factura emitida del trimestre, fecha límite para su conformidad y tu nombre.\n2. No presentes nada hasta tener su conformidad por escrito (su respuesta a ese correo).\n3. Una vez presentado, envíale el justificante con la plantilla «Presentación de impuesto»: modelo, empresa, trimestre y año, importe y los últimos 4 dígitos de su cuenta.\n\nSi falta algún dato, el cliente suele avisar; anótalo para la próxima vez.\n\nOjo con la dirección: tenemos dos clientes «Álamo» y es fácil equivocarse.\n\nGracias,\nLaura Ibarra\n${FIRMA_DESPACHO}` });
+  return b;
+}
+
+/* --- Conversaciones --- */
+function mapaHilos() {
+  const por = new Map();
+  for (const m of buzon().msgs) { if (!por.has(m.hilo)) por.set(m.hilo, []); por.get(m.hilo).push(m); }
+  for (const ms of por.values()) ms.sort((a, c) => a.fecha - c.fecha || a.id - c.id);
+  return por;
+}
+const ultimo = ms => ms[ms.length - 1];
+const catHilo = ms => { const e = ms.filter(m => m.carpeta === 'inbox'); return (e.length ? ultimo(e) : ultimo(ms)).cat || 'principal'; };
+function enCarpeta(ms, c) {
+  switch (c) {
+    case 'inbox': return ms.some(m => m.carpeta === 'inbox');
+    case 'starred': return ms.some(m => m.destacado && m.carpeta !== 'trash');
+    case 'sent': return ms.some(m => m.carpeta === 'sent');
+    case 'all': return ms.some(m => m.carpeta !== 'trash');
+    case 'trash': return ms.some(m => m.carpeta === 'trash');
+    default: return false;
+  }
+}
+const textoBusqueda = m => [m.de.n, m.de.e, ...m.para.map(d => `${d.n || ''} ${d.e}`), m.asunto, m.cuerpo, ...m.adj.map(a => a.nombre)].join(' ');
+function listaHilos() {
+  const v = buzon().vista, q = norm(v.busca).trim(), out = [];
+  for (const [h, ms] of mapaHilos()) {
+    if (q) { if (!ms.some(m => m.carpeta !== 'trash' && norm(textoBusqueda(m)).includes(q))) continue; }
+    else if (!enCarpeta(ms, v.carpeta) || (v.carpeta === 'inbox' && catHilo(ms) !== v.pestana)) continue;
+    out.push({ h, ms });
+  }
+  return out.sort((a, c) => ultimo(c.ms).fecha - ultimo(a.ms).fecha);
+}
+function noLeidos(cat = 'principal') {
+  let n = 0;
+  for (const ms of mapaHilos().values()) if (ms.some(m => m.carpeta === 'inbox' && !m.leido) && catHilo(ms) === cat) n++;
+  return n;
+}
+function nombresHilo(ms) {
+  const vistos = [];
+  for (const m of ms) if (!vistos.some(d => d.e === m.de.e)) vistos.push(m.de);
+  if (vistos.length === 1) return vistos[0].e === YO.e ? 'yo' : vistos[0].n || vistos[0].e;   // un solo remitente: nombre completo
+  return vistos.map(primerNombre).join(', ');
+}
+const msgPorId = id => buzon().msgs.find(m => String(m.id) === String(id)) || null;
+
+/* --- Página del correo --- */
+const NOMBRE_CARPETA = { inbox: 'Recibidos', starred: 'Destacados', snoozed: 'Pospuestos', sent: 'Enviados', drafts: 'Borradores', imp: 'Importantes', scheduled: 'Programados', all: 'Todos', spam: 'Spam', trash: 'Papelera' };
+const idUrl = h => 'FMfcgz' + semilla('hilo-' + h)('BCDFGHJKLMNPQRSTVWXZbcdfghjklmnpqrstvwxz', 26);
+function hashCorreo() {
+  const v = buzon().vista;
+  if (v.busca) return 'search/' + encodeURIComponent(v.busca).replace(/%20/g, '+');
+  const base = v.carpeta === 'all' ? 'all' : v.carpeta;
+  if (v.abierto != null) return `${base}/${idUrl(v.abierto)}`;
+  if (v.carpeta === 'inbox' && v.pestana !== 'principal') return 'category/' + (v.pestana === 'promos' ? 'promotions' : 'social');
+  return base;
+}
+const urlCorreo = () => `https://${DOM_CORREO}/mail/u/0/#${hashCorreo()}`;
+function tituloCorreo() {
+  const v = buzon().vista, n = noLeidos();
+  let t;
+  if (v.busca) t = 'Resultados de búsqueda';
+  else if (v.abierto != null) { const ms = mapaHilos().get(v.abierto); t = ms ? ms[0].asunto : 'Correo'; }
+  else t = (NOMBRE_CARPETA[v.carpeta] || 'Recibidos') + (v.carpeta === 'inbox' && n ? ` (${n})` : '');
+  return `${t} - ${YO.e} - Correo`;
+}
+function pgCorreo() {
+  const b = buzon(), v = b.vista;
+  let main;
+  if (v.carpeta === 'drafts' && !v.busca) main = pintaBorradores();
+  else if (v.abierto != null && mapaHilos().has(v.abierto)) main = pintaHilo(v.abierto);
+  else main = pintaLista();
+  return `<div class="gm${v.col ? ' col' : ''}">${cabCorreo(v)}<div class="gm-body">${navCorreo(v)}<div class="gm-main">${main}</div>${panelLateral()}</div></div>`;
+}
+function cabCorreo(v) {
+  return `<div class="gm-h">
+    ${ib('gm.menuNav', GI.menu, 'Menú principal')}
+    <div class="gm-logo" data-act="gm.carpeta" data-c="inbox" title="Recibidos">${LOGO_CORREO}<span>Correo</span><span class="tag" title="Servicio de correo simulado: no envía ni recibe correo real">SIMULADO</span></div>
+    <div class="gm-busca">${ib('gm.buscar', GI.search, 'Buscar')}<input data-gm="buscar" data-key="gm-buscar" value="${esc(v.buscaTxt)}" placeholder="Buscar correo" autocomplete="off" spellcheck="false">${v.buscaTxt ? ib('gm.buscaBorra', GI.x, 'Borrar búsqueda') : ''}${ib('gm.otro', GI.tune, 'Mostrar opciones de búsqueda')}</div>
+    <div class="gm-hr">${ib('gm.otro', GI.help, 'Soporte')}${ib('gm.otro', GI.gear, 'Configuración')}${ib('gm.otro', GI.apps, 'Aplicaciones')}
+      <span class="gm-org">Despacho Demo</span><span class="gm-ib" data-act="gm.cuenta" title="Cuenta: ${esc(YO.n)} (${esc(YO.e)})">${avatar(YO, 32)}</span></div>
+  </div>`;
+}
+function navCorreo(v) {
+  const b = buzon(), nl = noLeidos(), nb = b.borradores.length;
+  const it = (c, ico, icoOn, t, n, negrita) => `<div class="gm-ni${v.carpeta === c && !v.busca ? ' on' : ''}" data-act="gm.carpeta" data-c="${c}" title="${t}${n ? ` (${n})` : ''}">${v.carpeta === c ? icoOn : ico}<span class="t">${t}</span>${n ? `<span class="n${negrita ? ' b' : ''}">${n}</span>` : ''}</div>`;
+  const etq = (t, col) => `<div class="gm-ni" data-act="gm.otro" title="${t}"><span style="color:${col};display:flex">${GI.label}</span><span class="t">${t}</span></div>`;
+  return `<div class="gm-nav" data-scroll="gm-nav">
+    <div class="gm-red" data-act="gm.redactar" title="Redactar">${GI.edit}<span class="t">Redactar</span></div>
+    ${it('inbox', GI.inbox, GI.inboxF, 'Recibidos', nl, true)}${it('starred', GI.star, GI.starF, 'Destacados')}${it('snoozed', GI.clock, GI.clock, 'Pospuestos')}
+    ${it('sent', GI.send, GI.sendF, 'Enviados')}${it('drafts', GI.draft, GI.draftF, 'Borradores', nb)}
+    <div class="gm-ni" data-act="gm.mas">${v.mas ? GI.menosNav : GI.masNav}<span class="t">${v.mas ? 'Menos' : 'Más'}</span></div>
+    ${v.mas ? it('imp', GI.imp, GI.imp, 'Importantes') + it('scheduled', GI.clock, GI.clock, 'Programados') + it('all', GI.mail, GI.mail, 'Todos') + it('spam', GI.spam, GI.spam, 'Spam') + it('trash', GI.del, GI.del, 'Papelera') : ''}
+    <div class="gm-eh"><span>Etiquetas</span>${ibs('gm.otro', GI.add, 'Crear etiqueta')}</div>
+    ${etq('Clientes', '#16a765')}${etq('Modelos AEAT', '#4a86e8')}
+  </div>`;
+}
+const panelLateral = () => `<div class="gm-side">${ib('gm.otro', GI.cal, 'Calendario')}${ib('gm.otro', GI.nota, 'Notas')}${ib('gm.otro', GI.tarea, 'Tareas')}${ib('gm.otro', GI.persona, 'Contactos')}<div class="sep"></div>${ib('gm.otro', GI.add, 'Obtener complementos')}</div>`;
+const VACIO = {
+  principal: 'No hay conversaciones nuevas en Principal.', promos: 'No hay conversaciones en Promociones.', social: 'No hay conversaciones en Social.',
+  starred: 'No hay conversaciones destacadas. Destaca los mensajes con la estrella para encontrarlos más fácilmente.',
+  snoozed: 'No hay ninguna conversación pospuesta.', sent: 'No hay mensajes enviados.', imp: 'No hay conversaciones con esta etiqueta.',
+  scheduled: 'No hay mensajes programados.', all: 'No hay conversaciones.', spam: 'No hay spam. ¡Bien!', trash: 'No hay conversaciones en la papelera.',
+  busca: 'Ningún mensaje coincide con tu búsqueda.',
+};
+function barraLista(n) {
+  const v = buzon().vista, sel = v.sel.length;
+  const ck = `<span class="gm-ck" data-act="gm.selTodo" title="Seleccionar">${sel ? (sel >= n ? GI.ckOn : GI.ckInd) : GI.ck}</span><span class="gm-dd" data-act="gm.otro" title="Seleccionar">${GI.dd}</span>`;
+  const acc = sel
+    ? ibs('gm.archivar', GI.archive, 'Archivar') + ibs('gm.otro', GI.spam, 'Notificar spam') + ibs('gm.borrar', GI.del, 'Eliminar') + '<span class="sp"></span>' +
+      ibs('gm.leido', GI.leido, 'Marcar como leído') + ibs('gm.otro', GI.clock, 'Posponer') + '<span class="sp"></span>' + ibs('gm.otro', GI.label, 'Etiquetas') + ibs('gm.otro', GI.more, 'Más')
+    : ibs('gm.refrescar', GI.refresh, 'Actualizar') + ibs('gm.otro', GI.more, 'Más');
+  return `<div class="gm-tb">${ck}${acc}<div class="gm-pag"><span class="t">${n ? `1–${n} de ${n}` : ''}</span>${ibs('gm.otro', GI.izq, 'Más recientes', true)}${ibs('gm.otro', GI.der, 'Más antiguos', true)}</div></div>`;
+}
+function pestanas(v) {
+  const nuevos = c => { let k = 0; for (const ms of mapaHilos().values()) if (catHilo(ms) === c && ms.some(m => m.carpeta === 'inbox' && !m.leido)) k++; return k; };
+  return `<div class="gm-tabs">${[['principal', 'Principal', GI.inboxF], ['promos', 'Promociones', GI.tag], ['social', 'Social', GI.people]].map(([k, t, ico]) => {
+    const n = k !== v.pestana && k !== 'principal' ? nuevos(k) : 0;
+    return `<div class="gm-tab${v.pestana === k ? ' on' : ''}" data-act="gm.pestana" data-p="${k}">${ico}<span>${t}</span>${n ? `<span class="nv${k === 'social' ? ' so' : ''}">${n} ${n === 1 ? 'nuevo' : 'nuevos'}</span>` : ''}</div>`;
+  }).join('')}</div>`;
+}
+function filaHilo(x, v) {
+  const ms = x.ms.filter(m => v.carpeta === 'trash' || m.carpeta !== 'trash'), u = ultimo(ms.length ? ms : x.ms);
+  const nl = ms.some(m => !m.leido), dest = ms.some(m => m.destacado), sel = v.sel.includes(x.h);
+  const de = v.carpeta === 'sent' && ms.every(m => m.de.e === YO.e) ? 'Para: ' + esc(u.para.map(primerNombre).join(', ')) : esc(nombresHilo(ms));
+  const conAdj = [...ms].reverse().find(m => m.adj.length);
+  const chips = conAdj ? `<div class="gm-ach">${conAdj.adj.slice(0, 2).map((a, i) => `<span class="gm-chipa" data-act="gm.adj" data-id="${conAdj.id}" data-i="${i}" title="${esc(a.nombre)}">${icoAdj(a)}<span>${esc(a.nombre)}</span></span>`).join('')}${conAdj.adj.length > 2 ? `<span class="gm-chipa">+${conAdj.adj.length - 2}</span>` : ''}</div>` : '';
+  const h = ` data-h="${x.h}"`;
+  return `<div class="gm-row${nl ? ' nl' : ''}${sel ? ' sel' : ''}${chips ? ' adj' : ''}" data-act="gm.abrir"${h}>
+    <span class="gm-ck" data-act="gm.sel"${h} title="Seleccionar">${sel ? GI.ckOn : GI.ck}</span>
+    <span class="gm-st${dest ? ' on' : ''}" data-act="gm.estrella"${h} title="${dest ? 'Destacado' : 'No destacado'}">${dest ? GI.starF : GI.star}</span>
+    <span class="gm-de">${de}${ms.length > 1 ? `<span class="cn">${ms.length}</span>` : ''}</span>
+    <div class="gm-tx"><div class="ln"><span class="as">${esc(ms[0] ? ms[0].asunto : u.asunto)}</span><span class="sn"> - ${esc(resumen(u))}</span></div>${chips}</div>
+    <span class="gm-fe">${fechaLista(u.fecha)}</span>
+    <span class="gm-hov">${ib('gm.archivar', GI.archive, 'Archivar', false, h)}${ib('gm.borrar', GI.del, 'Eliminar', false, h)}${ib('gm.leidoFila', nl ? GI.leido : GI.noLeido, nl ? 'Marcar como leído' : 'Marcar como no leído', false, h)}${ib('gm.otro', GI.clock, 'Posponer')}</span>
+  </div>`;
+}
+function pintaLista() {
+  const v = buzon().vista, l = listaHilos();
+  const cab = v.busca ? '' : v.carpeta === 'inbox' ? pestanas(v) : '';
+  const vacio = v.busca ? VACIO.busca : v.carpeta === 'inbox' ? VACIO[v.pestana] : VACIO[v.carpeta] || VACIO.all;
+  return `${barraLista(l.length)}${cab}<div class="gm-lista" data-scroll="gm-lista-${esc(v.carpeta)}-${esc(v.pestana)}">${l.length ? l.map(x => filaHilo(x, v)).join('') : `<div class="gm-vacio">${esc(vacio)}</div>`}</div>`;
+}
+function pintaBorradores() {
+  const b = buzon(), l = b.borradores.slice().sort((x, y) => y.fecha - x.fecha);
+  const filas = l.map(d => `<div class="gm-row nl" data-act="gm.borradorAbre" data-id="${esc(d.id)}">
+      <span class="gm-ck">${GI.ck}</span><span class="gm-st">${GI.star}</span>
+      <span class="gm-de"><span class="rojo">Borrador</span>${d.para.length ? ' ' + esc(d.para.map(primerNombre).join(', ')) : ''}</span>
+      <div class="gm-tx"><div class="ln"><span class="as">${esc(d.asunto.trim() || '(sin asunto)')}</span><span class="sn"> - ${esc(textoNuevo(d.cuerpo).replace(/\s+/g, ' ').trim().slice(0, 140))}</span></div></div>
+      <span class="gm-fe">${fechaLista(d.fecha)}</span></div>`).join('');
+  return `${barraLista(l.length)}<div class="gm-lista" data-scroll="gm-lista-drafts">${filas || `<div class="gm-vacio">No tienes mensajes guardados en borradores. Guardar un borrador te permite dejar un mensaje que hayas empezado a escribir para terminarlo más tarde.</div>`}</div>`;
+}
+function paraTxt(m) {
+  const nombres = m.para.map(d => (d.e === YO.e ? 'mí' : primerNombre(d)));
+  return 'para ' + nombres.join(', ') + (m.cc.length ? `, cc: ${m.cc.map(d => (d.e === YO.e ? 'mí' : primerNombre(d))).join(', ')}` : '');
+}
+function cuerpoHtml(m, abierta) {
+  const s = String(m.cuerpo || ''), i = s.search(RE_CITA);
+  if (i < 0) return esc(s.replace(/\s+$/, ''));
+  const propio = s.slice(0, i).replace(/\s+$/, ''), cita = s.slice(i).replace(/^\n+/, '');
+  return esc(propio) + `\n<span class="gm-dots" data-act="gm.cita" data-id="${m.id}" title="${abierta ? 'Ocultar contenido ampliado' : 'Mostrar contenido recortado'}">•••</span>` + (abierta ? `<div class="gm-q">${esc(cita)}</div>` : '');
+}
+function miniatura(a) {
+  if (a.tipo !== 'pdf') return `<div class="gm-mi ot">${icoAdj(a, 44)}</div>`;
+  const t = a.doc === 'just' || /_303_\dT_/i.test(a.nombre) ? 'Modelo 303 · Justificante' : a.doc === 'borradorA3' || a.doc === 'borradorSede' ? 'Modelo 303 · Borrador' : a.doc === 'justPago' ? 'Justificante de pago' : '';
+  return `<div class="gm-mi"><div class="hoja">${t ? `<b>${t}</b>` : ''}<i style="width:72%"></i><i></i><i style="width:86%"></i><i style="width:58%"></i><i></i><i style="width:78%"></i><i style="width:90%"></i><i style="width:64%"></i></div></div>`;
+}
+function tarjetasAdj(m) {
+  if (!m.adj.length) return '';
+  const n = m.adj.length;
+  return `<div class="gm-adjs"><div class="t">${n === 1 ? 'Un archivo adjunto' : `${n} archivos adjuntos`}<span> • Analizados por el antivirus del simulador</span></div><div class="gm-cards">${m.adj.map((a, i) => {
+    const at = ` data-id="${m.id}" data-i="${i}"`;
+    return `<div class="gm-card" data-act="gm.adj"${at} title="${esc(a.nombre)}">${miniatura(a)}<div class="nm">${icoAdj(a)}<span>${esc(a.nombre)}</span></div>
+      <div class="ov"><span class="n2">${esc(a.nombre)}</span><span class="dl" data-act="gm.adjDescargar"${at} title="Descargar">${GI.download}</span></div></div>`;
+  }).join('')}</div></div>`;
+}
+function pintaHilo(h) {
+  const b = buzon(), v = b.vista;
+  const ms = (mapaHilos().get(h) || []).filter(m => v.carpeta === 'trash' || m.carpeta !== 'trash');
+  if (!ms.length) return pintaLista();
+  const l = listaHilos(), i = l.findIndex(x => x.h === h), u = ultimo(ms);
+  const etq = ms.some(m => m.carpeta === 'inbox') ? `<span class="gm-lab">Recibidos<span class="x" data-act="gm.archivar" title="Quitar esta etiqueta">${GI.xs}</span></span>` : '';
+  const barra = `<div class="gm-tb">${ibs('gm.volver', GI.back, 'Volver a ' + (v.busca ? 'los resultados' : NOMBRE_CARPETA[v.carpeta] || 'Recibidos'))}<span class="sp"></span>${ibs('gm.archivar', GI.archive, 'Archivar')}${ibs('gm.otro', GI.spam, 'Notificar spam')}${ibs('gm.borrar', GI.del, 'Eliminar')}<span class="sp"></span>
+    ${ibs('gm.noLeido', GI.noLeido, 'Marcar como no leído')}${ibs('gm.otro', GI.clock, 'Posponer')}<span class="sp"></span>${ibs('gm.otro', GI.label, 'Etiquetas')}${ibs('gm.otro', GI.more, 'Más')}
+    <div class="gm-pag">${i >= 0 ? `<span class="t">${i + 1} de ${l.length}</span>${ibs('gm.prev', GI.izq, 'Más reciente', i <= 0)}${ibs('gm.next', GI.der, 'Más antiguo', i >= l.length - 1)}` : ''}</div></div>`;
+  const msgs = ms.map(m => {
+    const abierto = m === u || v.exp.includes(m.id);
+    if (!abierto) {
+      return `<div class="gm-mcol" data-act="gm.expande" data-id="${m.id}">${avatar(m.de, 40)}<div class="who"><div class="nm${m.leido ? '' : ' b'}">${esc(m.de.n)}</div><div class="sn">${esc(resumen(m))}</div></div><span class="dt">${fechaLista(m.fecha)}</span></div>`;
+    }
+    return `<div class="gm-msg">
+      <div class="gm-mh">${avatar(m.de, 40)}
+        <div class="who" data-act="gm.expande" data-id="${m.id}"><div class="l1"><b>${esc(m.de.n)}</b><span class="em">&lt;${esc(m.de.e)}&gt;</span></div><div class="to">${esc(paraTxt(m))}${GI.dd}</div></div>
+        <div class="dt"><span>${fechaLarga(m.fecha)}</span>${ibs('gm.estrellaMsg', m.destacado ? GI.starF : GI.star, m.destacado ? 'Destacado' : 'No destacado', false, ` data-id="${m.id}"${m.destacado ? ' style="color:#f4b400"' : ''}`)}${ibs('gm.responder', GI.reply, 'Responder', false, ` data-id="${m.id}"`)}${ibs('gm.otro', GI.more, 'Más')}</div>
+      </div>
+      <div class="gm-mb">${cuerpoHtml(m, v.citas.includes(m.id))}</div>${tarjetasAdj(m)}</div>`;
+  }).join('');
+  return `${barra}<div class="gm-leer" data-scroll="gm-leer-${h}">
+    <div class="gm-asu"><h2>${esc(ms[0].asunto)}</h2>${etq}<span class="ics">${ibs('gm.otro', GI.print, 'Imprimir todo')}${ibs('gm.otro', GI.nueva, 'En una ventana nueva')}</span></div>
+    ${msgs}
+    <div class="gm-acts"><span class="gm-pill" data-act="gm.responder" data-id="${u.id}">${GI.reply}Responder</span><span class="gm-pill" data-act="gm.reenviar" data-id="${u.id}">${GI.forward}Reenviar</span></div>
+  </div>`;
+}
+
+/* --- Ventana «Mensaje nuevo» --- */
+function sugerencias(c, f) {
+  const q = norm(c.txt[f]).trim();
+  if (!q) return [];
+  const ya = new Set(c[f].map(d => d.e.toLowerCase()));
+  return CONTACTOS.concat([YO]).filter(d => !ya.has(d.e) && norm(`${d.n} ${d.e}`).includes(q)).slice(0, 6);
+}
+function chipDe(txt) {
+  const s = String(txt || '').trim(), m = /^(.*?)\s*<([^<>]+)>$/.exec(s);
+  const e = (m ? m[2] : s).trim(), n = m ? m[1].replace(/^"|"$/g, '').trim() : '';
+  const c = CONTACTOS.concat([YO]).find(d => d.e.toLowerCase() === e.toLowerCase());
+  return c ? { n: c.n, e: c.e } : { n, e };
+}
+/** Las direcciones que quedan escritas sin confirmar pasan a ser destinatarios. */
+function chipsPendientes(c, salvo) {
+  let cambio = false;
+  for (const f of ['para', 'cc', 'cco']) {
+    if (f === salvo) continue;
+    const t = (c.txt[f] || '').trim();
+    if (!t) continue;
+    t.split(/[,;]+/).map(s => s.trim()).filter(Boolean).forEach(s => c[f].push(chipDe(s)));
+    c.txt[f] = ''; cambio = true;
+  }
+  return cambio;
+}
+const compVacio = c => !c.para.length && !c.cc.length && !c.cco.length && !['para', 'cc', 'cco'].some(f => (c.txt[f] || '').trim()) && !c.asunto.trim() && !textoNuevo(c.cuerpo).trim() && !c.adj.length;
+function campoDest(c, f, lb) {
+  const chips = c[f].map((d, i) => `<span class="gm-chip${emailValido(d.e) ? '' : ' bad'}" title="${esc(d.n ? `${d.n} <${d.e}>` : d.e)}">${avatar(d, 22)}<span class="t">${esc(d.n || d.e)}</span><span class="x" data-act="gm.quitaDest" data-f="${f}" data-i="${i}" data-nofoco title="Eliminar">${GI.xs}</span></span>`).join('');
+  const sug = c.foco === f ? sugerencias(c, f) : [];
+  const ccb = f === 'para' && (!c.verCc || !c.verCco) ? `<span class="gm-ccb">${c.verCc ? '' : '<span data-act="gm.verCc" title="Añadir destinatarios en Cc">Cc</span>'}${c.verCco ? '' : '<span data-act="gm.verCco" title="Añadir destinatarios en Cco">Cco</span>'}</span>` : '';
+  return `<div class="gm-cf" data-act="gm.focoCampo" data-f="${f}"><span class="lb">${lb}</span><div class="gm-chips">${chips}<input data-gm="${f}" data-key="gm-${f}" value="${esc(c.txt[f])}" autocomplete="off" spellcheck="false" aria-label="${lb}"></div>${ccb}
+    ${sug.length ? `<div class="gm-sug">${sug.map((d, i) => `<div class="it${i === Math.min(c.sugI, sug.length - 1) ? ' on' : ''}" data-act="gm.sug" data-f="${f}" data-e="${esc(d.e)}" data-nofoco>${avatar(d, 32)}<div><div class="n">${esc(d.n)}</div><div class="e">${esc(d.e)}</div></div></div>`).join('')}</div>` : ''}</div>`;
+}
+function menuMas(b) {
+  const it = (t, act = 'gm.cpOtro', ar) => `<div class="it" data-act="${act}" data-nofoco>${t}${ar ? '<span class="ar">›</span>' : ''}</div>`;
+  return `<div class="gm-menu" style="right:44px;bottom:56px">
+    ${it('Pantalla completa predeterminada')}${it('Etiqueta', 'gm.cpOtro', true)}${it('Modo de texto sin formato')}<div class="sep"></div>${it('Imprimir')}${it('Revisar ortografía')}<div class="sep"></div>
+    <div class="it sub${b.sub === 'plant' ? ' on' : ''}" data-act="gm.subPlant" data-nofoco>Plantillas<span class="ar">›</span>
+      <div class="gm-menu">
+        <div class="hd">Insertar plantilla</div>
+        ${PLANTILLAS.map(p => `<div class="it" data-act="gm.plantilla" data-id="${p.id}" data-nofoco>${esc(p.n)}</div>`).join('')}
+        <div class="sep"></div>${it('Guardar borrador como plantilla', 'gm.cpOtro', true)}${it('Borrar plantilla', 'gm.cpOtro', true)}
+      </div></div></div>`;
+}
+function pintaCompose(b) {
+  const c = b.comp, titulo = c.asunto.trim() || (c.tipo === 'resp' ? 'Responder' : c.tipo === 'reenv' ? 'Reenviar' : 'Mensaje nuevo');
+  const cab = `<div class="gm-cp-h" data-act="gm.cpMin"><span class="tt">${esc(titulo)}</span>
+    <span class="gm-ib xs" data-act="gm.cpMin" title="${c.min ? 'Maximizar' : 'Minimizar'}">${GI.min}</span>
+    <span class="gm-ib xs" data-act="gm.cpMax" title="${c.max ? 'Salir de pantalla completa' : 'Pantalla completa'}">${c.max ? GI.noFull : GI.full}</span>
+    <span class="gm-ib xs" data-act="gm.cpCerrar" title="Guardar y cerrar">${GI.x}</span></div>`;
+  if (c.min) return `<div class="gm-cp min">${cab}</div>`;
+  const adj = c.adj.length ? `<div class="gm-cadj">${c.adj.map((a, i) => `<div class="a">${icoAdj(a)}<span class="nm" data-act="gm.adjComp" data-i="${i}" title="${esc(a.nombre)}">${esc(a.nombre)}</span><span class="kb">(${a.kb || 1} K)</span><span class="x" data-act="gm.quitaAdj" data-i="${i}" title="Eliminar archivo adjunto">${GI.xs}</span></div>`).join('')}</div>` : '';
+  const herr = (act, ico, t) => `<span class="gm-ib s" data-act="${act}" title="${t}">${ico}</span>`;
+  return `${c.max ? '<div class="gm-cpm" data-act="gm.cpMax"></div>' : ''}<div class="gm-cp${c.max ? ' max' : ''}">${cab}
+    ${campoDest(c, 'para', 'Para')}${c.verCc ? campoDest(c, 'cc', 'Cc') : ''}${c.verCco ? campoDest(c, 'cco', 'Cco') : ''}
+    <div class="gm-cf"><input class="as" data-gm="asunto" data-key="gm-asunto" value="${esc(c.asunto)}" placeholder="Asunto" autocomplete="off" spellcheck="false"></div>
+    <div class="gm-cb"><textarea data-gm="cuerpo" data-key="gm-cuerpo" spellcheck="false" aria-label="Cuerpo del mensaje">${esc(c.cuerpo)}</textarea></div>
+    ${adj}
+    <div class="gm-cpb">
+      <div class="gm-env"><span data-act="gm.enviar" data-nofoco title="Enviar (Ctrl+Intro)">Enviar</span><span data-act="gm.envMenu" data-nofoco title="Más opciones de envío">${GI.dd}</span></div>
+      ${herr('gm.cpOtro', GI.formato, 'Opciones de formato')}${herr('gm.adjuntar', GI.clip, 'Adjuntar archivos')}${herr('gm.cpOtro', GI.link, 'Insertar enlace')}${herr('gm.cpOtro', GI.emoji, 'Insertar emoji')}
+      ${herr('gm.cpOtro', GI.foto, 'Insertar foto')}${herr('gm.cpOtro', GI.lock, 'Activar o desactivar el modo confidencial')}${herr('gm.cpOtro', GI.edit, 'Insertar firma')}
+      <span class="gm-ib s" data-act="gm.cpMas" data-nofoco title="Más opciones">${GI.more}</span>
+      <span class="gm-ib s" data-act="gm.cpDescartar" style="margin-left:auto" title="Descartar borrador">${GI.del}</span>
+    </div>
+    ${b.menu === 'mas' ? menuMas(b) : ''}${b.menu === 'enviar' ? '<div class="gm-menu" style="left:16px;bottom:56px;min-width:180px"><div class="it" data-act="gm.cpOtro">Programar envío</div></div>' : ''}
+  </div>`;
+}
+/** Elementos que flotan sobre la página del correo: ventana de redacción, avisos, visor y diálogos. */
+function capaCorreo() {
+  const b = buzon();
+  let h = '';
+  if (b.comp) h += pintaCompose(b);
+  if (b.snack) h += `<div class="gm-snack"><span>${esc(b.snack.t)}</span>${b.snack.acc.map(a => `<span class="a" data-act="${a.a}">${esc(a.t)}</span>`).join('')}<span class="gm-ib xs w" data-act="gm.snackCerrar" title="Cerrar">${GI.x}</span></div>`;
+  if (b.menu === 'cuenta') h += `<div class="gm-cta"><div class="em">${esc(YO.e)}</div>${avatar(YO, 72)}<div class="hola">¡Hola, ${esc(YO.n)}!</div><div class="sub">Cuenta de correo simulada del despacho.<br>No envía ni recibe correo real.</div><span class="gm-btn out" data-act="gm.otro">Gestionar tu cuenta</span></div>`;
+  if (b.visor) h += pintaVisorCorreo(b);
+  if (b.dlg) h += `<div class="gm-dlgm" data-act="gm.nada"></div><div class="gm-dlg" role="dialog">${b.dlg.t ? `<h3>${esc(b.dlg.t)}</h3>` : ''}<p>${esc(b.dlg.x)}</p><div class="bts">${b.dlg.bts.map((x, i) => `<span class="gm-btn${x.pri ? ' pri' : ''}" data-act="gm.dlg" data-i="${i}">${esc(x.t)}</span>`).join('')}</div></div>`;
+  return h;
+}
+function adjVisor(b) {
+  const v = b.visor;
+  if (!v) return null;
+  if (v.o === 'comp') return b.comp && b.comp.adj[v.i] || null;
+  const m = msgPorId(v.id);
+  return m && m.adj[v.i] || null;
+}
+function pintaVisorCorreo(b) {
+  const a = adjVisor(b);
+  if (!a) return '';
+  const pags = a.tipo === 'pdf' ? paginasDoc(a.doc || 'fichero', a.nombre) : null;
+  const cuerpo = pags
+    ? pags.map(p => `<div class="pv-page${p.startsWith('<svg') ? ' pdf' : ''}"><div class="pv-wm">SIMULACIÓN – SIN VALIDEZ</div>${p}</div>`).join('')
+    : `<div class="gm-novp">${icoAdj(a, 64)}<div>No hay vista previa disponible</div><span class="gm-btn pri" data-act="gm.visDescargar">${GI.download}Descargar</span></div>`;
+  return `<div class="gm-vis"><div class="gm-vis-h">${ib('gm.visCerrar', GI.back, 'Cerrar')}${icoAdj(a, 20)}<span class="nm">${esc(a.nombre)}</span><span style="margin-left:auto"></span>${ib('gm.otro', GI.print, 'Imprimir')}${ib('gm.visDescargar', GI.download, 'Descargar')}${ib('gm.otro', GI.more, 'Más acciones')}</div>
+    <div class="gm-vis-d" data-scroll="gm-vis-${esc(b.visor.k)}">${cuerpo}</div></div>`;
+}
+
+/* --- Acciones del buzón --- */
+const fueraCorreo = () => aviso('Esta función del correo no forma parte del ejercicio.');
+function abreCorreo() {
+  const w = S.win.nav;
+  if (!w.abierta) w.abierta = true;
+  const t = S.nav.tabs.find(x => rutaDe(x) === 'correo');
+  if (t) S.nav.activa = t.id;
+  else { const a = tabActiva(); if (a && rutaDe(a) === 'nueva') navega('correo'); else nuevaPestana('correo'); }
+  w.min = false; S.z = S.z.filter(x => x !== 'nav'); S.z.push('nav');
+  commit();
+}
+function correoVisible() {
+  const t = tabActiva();
+  return S.win.nav.abierta && !S.win.nav.min && ventanaFoco() === 'nav' && !!t && rutaDe(t) === 'correo';
+}
+function cambiaCarpeta(c) {
+  const b = buzon(), v = b.vista;
+  Object.assign(v, { carpeta: c, abierto: null, sel: [], busca: '', buscaTxt: '' });
+  b.menu = null; commit();
+}
+function aplicaBusqueda(q) {
+  const v = buzon().vista;
+  Object.assign(v, { busca: String(q || '').trim(), buscaTxt: String(q || ''), abierto: null, sel: [] });
+  commit();
+}
+/** Abre una conversación: se marca como leída (abrir la respuesta del cliente cuenta para la guía). */
+function abreHilo(h) {
+  const b = buzon(), v = b.vista, ms = mapaHilos().get(h);
+  if (!ms) return;
+  v.abierto = h; v.sel = [];
+  v.exp = ms.filter(m => !m.leido).map(m => m.id);
+  leeMensajes(ms.filter(m => v.carpeta === 'trash' || m.carpeta !== 'trash'));
+  b.menu = null; commit();
+}
+function leeMensajes(ms) {
+  for (const m of ms) {
+    m.leido = true;
+    if (m.clave === 'autorizacion') hito('autorizacionLeida');
+    if (m.clave === 'acuse') hito('acuseLeido');
+  }
+}
+/** Conversaciones a las que se aplica un botón: la fila, la conversación abierta o la selección. */
+function objetivos(t) {
+  const v = buzon().vista;
+  if (t && t.dataset && t.dataset.h) return [+t.dataset.h];
+  if (v.abierto != null) return [v.abierto];
+  return v.sel.slice();
+}
+function mueve(hs, destino) {
+  const b = buzon(), v = b.vista, antes = [];
+  for (const m of b.msgs) {
+    if (!hs.includes(m.hilo)) continue;
+    if (destino === 'archivo' ? m.carpeta !== 'inbox' : m.carpeta === 'trash') continue;
+    antes.push([m.id, m.carpeta]); m.carpeta = destino;
+  }
+  if (!antes.length) { commit(); return; }
+  b.mov = antes; v.sel = []; v.abierto = null;
+  const n = hs.length;
+  const t = destino === 'trash' ? (n > 1 ? `${n} conversaciones enviadas a la papelera.` : 'Conversación enviada a la papelera.') : (n > 1 ? `${n} conversaciones archivadas.` : 'Conversación archivada.');
+  snack(t, [{ t: 'Deshacer', a: 'gm.undoMov' }]);
+}
+function snack(t, acc, extra) { buzon().snack = Object.assign({ t, acc: acc || [], hasta: Date.now() + 7000 }, extra); commit(); }
+function dlgCorreo(t, x, bts) { buzon().dlg = { t, x, bts: bts || [{ t: 'Aceptar', pri: true }] }; commit(); }
+
+function nuevoComp(o) {
+  const b = buzon();
+  return Object.assign({ id: 'c' + (b.sig++), tipo: 'nuevo', hilo: null, para: [], cc: [], cco: [], txt: { para: '', cc: '', cco: '' }, verCc: false, verCco: false,
+    asunto: '', cuerpo: '', adj: [], caret: 0, foco: 'para', sugI: 0, min: false, max: false }, o);
+}
+function guardaBorrador(c) {
+  const b = buzon();
+  chipsPendientes(c);
+  if (compVacio(c)) { b.borradores = b.borradores.filter(d => d.id !== c.id); return false; }
+  const d = JSON.parse(JSON.stringify(c));
+  Object.assign(d, { fecha: ahora().getTime(), min: false, max: false, foco: null });
+  const i = b.borradores.findIndex(x => x.id === c.id);
+  if (i >= 0) b.borradores[i] = d; else b.borradores.unshift(d);
+  return true;
+}
+function abreCompose(o) {
+  const b = buzon();
+  if (b.comp && !o && (b.comp.tipo === 'nuevo' || compVacio(b.comp))) { b.comp.min = false; b.menu = null; commit(); despues(() => enfoca('gm-para')); return; }   // «Redactar» con un mensaje nuevo abierto: lo muestra
+  if (b.comp) guardaBorrador(b.comp);
+  b.comp = nuevoComp(o); b.menu = null; b.sub = null;
+  commit();
+  despues(() => {
+    if (b.comp && b.comp.tipo === 'resp') { const t = document.querySelector('[data-key="gm-cuerpo"]'); if (t) { t.focus({ preventScroll: true }); t.setSelectionRange(0, 0); t.scrollTop = 0; } }
+    else enfoca('gm-para');
+  });
+}
+function responder(id, reenviar) {
+  const m = msgPorId(id);
+  if (!m) return;
+  const base = sinPrefijos(m.asunto);
+  if (reenviar) { abreCompose({ tipo: 'reenv', hilo: m.hilo, asunto: 'Fwd: ' + base, cuerpo: '\n\n' + reenvioDe(m), adj: m.adj.map(a => Object.assign({}, a)) }); return; }
+  const a = m.de.e === YO.e ? m.para[0] : m.de;      // si respondo a un mensaje mío, va al mismo destinatario
+  abreCompose({ tipo: 'resp', hilo: m.hilo, para: [{ n: a.n, e: a.e }], asunto: 'Re: ' + base, cuerpo: '\n' + citaDe(m), foco: null });
+}
+function abreBorrador(id) {
+  const b = buzon(), d = b.borradores.find(x => String(x.id) === String(id));
+  if (!d) return;
+  if (b.comp && b.comp.id === d.id) { b.comp.min = false; commit(); return; }   // ya está abierto: se muestra tal cual
+  if (b.comp) guardaBorrador(b.comp);
+  b.comp = Object.assign(JSON.parse(JSON.stringify(d)), { min: false, max: false, foco: null });
+  b.menu = null; commit();
+}
+function insertaPlantilla(id) {
+  const b = buzon(), c = b.comp, p = PLANTILLAS.find(x => x.id === id);
+  b.menu = null; b.sub = null;
+  if (!c || !p) { commit(); return; }
+  const ta = document.querySelector('[data-key="gm-cuerpo"]');
+  let pos = ta && document.activeElement === ta ? ta.selectionStart : c.caret;
+  pos = Math.max(0, Math.min(pos == null ? c.cuerpo.length : pos, c.cuerpo.length));
+  if (c.tipo === 'nuevo') c.asunto = p.asunto;          // en un mensaje nuevo, la plantilla también pone el asunto
+  c.cuerpo = c.cuerpo.slice(0, pos) + p.cuerpo + c.cuerpo.slice(pos);
+  c.caret = pos + p.cuerpo.length;
+  commit();
+  despues(() => { const t = document.querySelector('[data-key="gm-cuerpo"]'); if (t) { t.focus({ preventScroll: true }); t.setSelectionRange(pos, pos); t.scrollTop = 0; } });
+}
+ACC_ARCHIVO.adjuntarCorreo = (w, ruta) => {
+  const b = buzon(), c = b.comp, f = archivoEn(ruta);
+  b.ultCarpeta = padreDe(ruta);
+  if (!c || !f) return;
+  c.adj.push({ nombre: nombreDe(ruta), tipo: f.tipo, doc: f.doc || null, kb: f.kb || 1, contenido: f.tipo === 'dat' ? contenidoDat(f) : undefined });
+  c.min = false;
+};
+function descargaAdj(a) {
+  if (!a) return;
+  const ext = (/\.[^.\\]+$/.exec(a.nombre) || [''])[0], base = a.nombre.slice(0, a.nombre.length - ext.length);
+  let ruta = unir(DESCARGAS, a.nombre), k = 1;
+  while (archivoEn(ruta)) ruta = unir(DESCARGAS, `${base} (${k++})${ext}`);
+  const d = ahora();
+  S.fs[ruta] = { tipo: a.tipo || 'pdf', doc: a.doc || null, fecha: `${fechaTxt(d)} ${horaTxt(d)}`, kb: a.kb || 1, contenido: a.contenido };
+  aviso(`Descargado en Descargas: ${nombreDe(ruta)}`, 'ok');
+  commit();
+}
+
+/* --- Enviar --- */
+function enviaCorreo(forzar) {
+  const b = buzon(), c = b.comp;
+  if (!c) return;
+  chipsPendientes(c);
+  b.menu = null; c.foco = null;
+  const dest = c.para.concat(c.cc, c.cco);
+  if (!dest.length) { dlgCorreo('Error', 'Especifica al menos un destinatario.'); return; }
+  const mal = dest.find(d => !emailValido(d.e));
+  if (mal) { dlgCorreo('Error', `La dirección «${mal.e}» del campo «${c.para.includes(mal) ? 'Para' : c.cc.includes(mal) ? 'Cc' : 'Cco'}» no se reconoce. Asegúrate de que todas las direcciones tengan el formato correcto.`); return; }
+  if (!forzar && !c.asunto.trim() && !textoNuevo(c.cuerpo).trim()) {
+    dlgCorreo('', '¿Quieres enviar este mensaje sin asunto ni texto en el cuerpo?', [{ t: 'Cancelar' }, { t: 'Aceptar', a: 'enviar', pri: true }]); return;
+  }
+  if (!forzar && !c.adj.length && /\badjunt/i.test(c.asunto + ' ' + textoNuevo(c.cuerpo))) {
+    dlgCorreo('¿Has olvidado adjuntar algún archivo?', 'Has escrito «adjunto» en el mensaje, pero no hay ningún archivo adjunto. ¿Quieres enviarlo de todos modos?', [{ t: 'Cancelar' }, { t: 'Enviar', a: 'enviar', pri: true }]); return;
+  }
+  const limpio = d => ({ n: d.n, e: d.e.trim() });
+  const m = { id: b.sig++, hilo: null, de: { n: YO.n, e: YO.e }, para: c.para.map(limpio), cc: c.cc.map(limpio), cco: c.cco.map(limpio), asunto: c.asunto.trim() || '(sin asunto)',
+    cuerpo: c.cuerpo, adj: c.adj.map(a => Object.assign({}, a)), fecha: ahora().getTime(), leido: true, destacado: false, carpeta: 'sent', cat: 'principal', clave: null,
+    comp: JSON.parse(JSON.stringify(c)) };
+  m.hilo = c.hilo != null && b.msgs.some(x => x.hilo === c.hilo) ? c.hilo : m.id;
+  b.msgs.push(m);
+  b.borradores = b.borradores.filter(d => d.id !== c.id);
+  b.comp = null; b.sub = null;
+  b.cola.push({ t: Date.now() + 5000, acc: 'confirmar', id: m.id });        // margen para «Deshacer»
+  snack('Mensaje enviado.', [{ t: 'Deshacer', a: 'gm.deshacer' }, { t: 'Ver mensaje', a: 'gm.verEnviado' }], { id: m.id, hasta: Date.now() + 5000 });
+}
+function deshacerEnvio() {
+  const b = buzon(), id = b.snack && b.snack.id, i = b.cola.findIndex(q => q.acc === 'confirmar' && q.id === id);
+  if (i < 0) { b.snack = null; commit(); return; }
+  b.cola.splice(i, 1);
+  const m = b.msgs.find(x => x.id === id);
+  b.msgs = b.msgs.filter(x => x.id !== id);
+  if (b.comp) guardaBorrador(b.comp);
+  b.comp = Object.assign(m.comp, { min: false, max: false, foco: null });
+  snack('Envío deshecho.', [], { hasta: Date.now() + 4000 });
+}
+/** Pasado el margen para deshacer, el mensaje «sale» y el simulador decide qué respuesta recibe. */
+function confirmaEnvio(id) {
+  const b = buzon(), m = b.msgs.find(x => x.id === id);
+  if (!m) return;
+  delete m.comp;
+  b.stats.enviados++;
+  const dest = m.para.concat(m.cc, m.cco).map(d => d.e.trim().toLowerCase()), alCliente = dest.includes(CT.cliente.e);
+  for (const e of new Set(dest)) {
+    if (e === CT.cliente.e) respondeCliente(m);
+    else if (e === CT.norte.e || e === CT.lucero.e) respondeAjeno(m, e === CT.norte.e ? CT.norte : CT.lucero);
+    else if (e === CT.laura.e) { if (!alCliente) respondeLaura(m); }       // en copia junto al cliente: no contesta
+    else if (e === YO.e) programa({ de: m.de, para: m.para, cc: m.cc, hilo: m.hilo, asunto: m.asunto, cuerpo: m.cuerpo, adj: m.adj }, 1500);
+    else if (e === CT.boletin.e) { /* boletín: no contesta */ }
+    else { b.stats.rebotes++; programa(rebote(m, e), 2500); }
+  }
+}
+function programa(o, ms) { buzon().cola.push({ t: Date.now() + ms, acc: 'entregar', msg: o }); }
+function entrega(o) {
+  const b = buzon(), { revision, avisoTxt, ...datos } = o;
+  const m = Object.assign({ para: [{ n: YO.n, e: YO.e }], cc: [], cco: [], adj: [], leido: false, destacado: false, carpeta: 'inbox', cat: 'principal', clave: null }, datos, { id: b.sig++, fecha: ahora().getTime() });
+  if (m.hilo == null || !b.msgs.some(x => x.hilo === m.hilo)) m.hilo = m.id;
+  b.msgs.push(m);
+  if (revision) {                                    // lo que el alumno hizo mal queda anotado como incidencia
+    b.revisiones.push(Object.assign({ hora: horaC(new Date(m.fecha)), id: m.id }, revision));
+    if (revision.cliente && revision.pb.length) b.stats.conInc++;
+  }
+  if (b.vista.abierto === m.hilo && correoVisible()) { b.vista.exp.push(m.id); leeMensajes([m]); }   // conversación abierta y a la vista
+  if (avisoTxt) aviso(avisoTxt, 'warn'); else aviso(`Correo nuevo de ${m.de.n}: «${m.asunto}»`);
+}
+function tickCorreo() {
+  const b = S.correo;
+  if (!b) return;
+  const t = Date.now();
+  let cambio = false;
+  if (b.snack && b.snack.hasta < t) { b.snack = null; cambio = true; }
+  const listos = b.cola.filter(q => q.t <= t);
+  if (listos.length) {
+    b.cola = b.cola.filter(q => q.t > t);
+    listos.sort((x, y) => x.t - y.t).forEach(q => { if (q.acc === 'confirmar') confirmaEnvio(q.id); else if (q.acc === 'entregar') entrega(q.msg); });
+    cambio = true;
+  }
+  if (cambio) commit();
+}
+
+/* --- Respuestas automáticas y revisión de lo enviado --- */
+// El cliente no bloquea al alumno: si falta algún dato lo dice en su respuesta y queda anotado como
+// incidencia en la guía, pero da igualmente su conformidad (borrador) o su acuse de recibo (presentación).
+// Solo no contesta así si el correo no le llega (otra dirección) o si es claramente otro correo.
+const ESPERA = { cliente: 8000, ajeno: 11000, laura: 10000 };
+const saludoHora = () => (ahora().getHours() < 14 ? 'Buenos días' : 'Buenas tardes');
+const lista = xs => xs.map(x => '– ' + x).join('\n');
+const listaY = xs => (xs.length > 1 ? xs.slice(0, -1).join(', ') + ' y ' + xs[xs.length - 1] : xs.join(''));
+const nombresHuecos = hs => hs.map(h => `«${h}»`).join(', ');
+/** Datos entre corchetes que siguen sin rellenar (el hueco en blanco «[   ]» se revisa aparte). */
+const huecosDe = t => [...new Set((String(t).match(/\[[^[\]\n]{1,60}\]/g) || []).map(h => h.slice(1, -1).trim()).filter(Boolean))];
+/** Importes escritos en el texto (en céntimos): 848,89 · 1.234,56 · 848.89 */
+function importesDe(t) {
+  const out = [];
+  for (const x of String(t || '').matchAll(/\d[\d.]*,\d{2}(?!\d)|\b\d+\.\d{2}(?![\d.])/g)) {
+    const s = x[0].includes(',') ? x[0].replace(/\./g, '').replace(',', '.') : x[0];
+    const v = Math.round(parseFloat(s) * 100);
+    if (Number.isFinite(v)) out.push(v);
+  }
+  return out;
+}
+function trimestreDe(t) {
+  const s = norm(t);
+  if (/\b3\s*T\b|TERCER\s+TRIMESTRE|\b3\s*(?:ER|O|º|°)?\s*TRIMESTRE|JULIO\s*(?:-|–|A)\s*SEPTIEMBRE/.test(s)) return '3T';
+  const m = /\b([124])\s*T\b|\b(PRIMER|SEGUNDO|CUARTO)\s+TRIMESTRE/.exec(s);
+  if (m) return m[1] ? m[1] + 'T' : { PRIMER: '1T', SEGUNDO: '2T', CUARTO: '4T' }[m[2]];
+  return null;
+}
+/** Lo que sigue a «etiqueta:» en su línea: '' si está en blanco y null si la línea no está. */
+function valorLinea(texto, re) {
+  for (const l of String(texto || '').split('\n')) { const m = re.exec(l); if (m) return l.slice(m.index + m[0].length).trim(); }
+  return null;
+}
+const MESES_L = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+/** Primera fecha escrita en el texto: 19/10/2026 · 19-10 · 19 de octubre · día 19. */
+function fechaDe(t) {
+  const s = String(t || ''), ej = CONFIG.ejercicio;
+  let m = /(\d{1,2})\s*[/.-]\s*(\d{1,2})(?:\s*[/.-]\s*(\d{2,4}))?/.exec(s);
+  if (m && +m[2] >= 1 && +m[2] <= 12 && +m[1] >= 1 && +m[1] <= 31) return new Date(m[3] ? (+m[3] < 100 ? 2000 + +m[3] : +m[3]) : ej, +m[2] - 1, +m[1]);
+  m = new RegExp(`(\\d{1,2})\\s+de\\s+(${MESES_L.join('|')})(?:\\s+(?:de|del)\\s+(\\d{4}))?`).exec(norm(s).toLowerCase());
+  if (m) return new Date(m[3] ? +m[3] : ej, MESES_L.indexOf(m[2]), +m[1]);
+  m = /d[ií]a\s+(\d{1,2})\b/i.exec(s);
+  return m ? new Date(ej, ahora().getMonth(), +m[1]) : null;
+}
+const fechaCorta = d => `${pad2(d.getDate())}/${pad2(d.getMonth() + 1)}/${d.getFullYear()}`;
+/** Último día del plazo de presentación del trimestre (20 de abril, julio y octubre; 30 de enero). */
+function finPlazo() {
+  const [mes, dia, sig] = { '1T': [3, 20, 0], '2T': [6, 20, 0], '3T': [9, 20, 0], '4T': [0, 30, 1] }[CONFIG.periodo];
+  return new Date(CONFIG.ejercicio + sig, mes, dia);
+}
+/** Última factura emitida del trimestre según los libros de a3 (la que se ve en «Detalle Cálculo»). */
+function ultimaEmitida() {
+  const clave = f => f.fecha.split('/').reverse().join('') + f.num;
+  return LIBROS[CONFIG.empresaObjetivo][CONFIG.periodo].emitidas.slice().sort((a, c) => clave(a).localeCompare(clave(c))).pop();
+}
+const esBorrador = a => a.doc === 'borradorA3' || a.doc === 'borradorSede';
+const esRespuesta = m => /^\s*(re|rv|fwd?)\s*:/i.test(m.asunto || '');
+const iban4 = () => sinEspacios(CONFIG.iban).slice(-4);
+function adjuntoIncorrecto(a, quiero) {
+  const enLugar = 'en lugar ' + quiero.replace(/^el /, 'del ');          // «en lugar del borrador…»
+  if (a.tipo === 'dat') return `Se adjuntó «${a.nombre}», que no se puede abrir, ${enLugar}.`;
+  if (a.doc === 'justPago') return `Se adjuntó el justificante del pago (NRC) ${enLugar}.`;
+  if (esBorrador(a)) return `Se adjuntó el borrador ${enLugar}.`;
+  const ej = datosEjemplo303(a.nombre), otra = OTRAS_EMPRESAS.find(([k]) => norm(a.nombre).includes(k));
+  if ((ej && ej.f.cod !== OBJ.cod) || otra) return `Se adjuntó «${a.nombre}», que es de otra empresa (${ej && ej.f.cod !== OBJ.cod ? ej.f.nombre : otra[1]}).`;
+  if (ej && ej.per !== CONFIG.periodo) return `Se adjuntó «${a.nombre}», que es del ${ej.per}, ${enLugar}.`;
+  return `Se adjuntó «${a.nombre}», que no es ${quiero}.`;
+}
+function problemasAdjuntos(m, fase) {
+  const pb = [], quiero = fase === 'just' ? 'el justificante de presentación del Modelo 303' : 'el borrador del Modelo 303 en PDF';
+  const pfx = m.adj.find(a => a.tipo === 'pfx');
+  if (pfx) pb.push(`Se adjuntó el certificado digital de la empresa («${pfx.nombre}»): no debe enviarse nunca por correo.`);
+  if (m.adj.some(a => (fase === 'just' ? a.doc === 'just' : esBorrador(a)))) return pb;
+  const otros = m.adj.filter(a => a.tipo !== 'pfx');
+  if (!otros.length) pb.push(`No venía adjunto ${quiero}.`);
+  else otros.forEach(a => pb.push(adjuntoIncorrecto(a, quiero)));
+  return pb;
+}
+function revisaEmpresaAsunto(pb, asunto, hueco) {
+  if (hueco.test(asunto)) { pb.push('En el asunto falta el nombre de la empresa.'); return; }
+  const otra = OTRAS_EMPRESAS.find(([k]) => norm(asunto).includes(k));
+  if (otra) pb.push(`El asunto menciona otra empresa (${otra[1]}).`);
+  else if (!/ALAMO/.test(norm(asunto))) pb.push('El asunto no indica el nombre de la empresa.');
+}
+function revisaSaludo(pb, cuerpo) {
+  const l1 = cuerpo.split('\n').find(l => l.trim()) || '';
+  if (/buen@/i.test(cuerpo) || /seg[uú]n corresponda/i.test(l1)) pb.push('El saludo no está adaptado (sigue «Buen@s (según corresponda)»).');
+}
+function revisaImporte(pb, valor, todo, esperado, falta, etiqueta, donde) {
+  const cifras = importesDe(valor != null ? valor : todo);   // sin la línea de la plantilla, se busca en todo el texto
+  if (!cifras.length) pb.push(falta);
+  else if (!cifras.includes(esperado)) pb.push(`${etiqueta} (${fmtE(cifras[0])}) no coincide con ${donde} (${fmtE(esperado)}).`);
+}
+/** Revisión del correo del borrador (plantilla «Envío de borrador»). Devuelve la lista de incidencias. */
+function revisaBorrador(m) {
+  const pb = problemasAdjuntos(m, 'borrador'), asunto = m.asunto || '', cuerpo = textoPropio(m.cuerpo), todo = asunto + '\n' + cuerpo;
+  if (!esRespuesta(m)) revisaEmpresaAsunto(pb, asunto, /\(\s*empresa\s*\)/i);
+  revisaSaludo(pb, cuerpo);
+  const borr = m.adj.find(esBorrador);
+  revisaImporte(pb, valorLinea(cuerpo, /modelo\s*303\s*:/i), todo, borr ? importeDoc(borr.doc) : importeA3(), 'Falta el importe del Modelo 303.', 'El importe del Modelo 303', 'el del borrador');
+  // Modelos 111, 115 y 123: este cliente no los liquida en el trimestre
+  const enBlanco = [], conImporte = [];
+  for (const mod of ['111', '115', '123']) {
+    const v = valorLinea(cuerpo, new RegExp(`modelo\\s*${mod}\\s*:`, 'i'));
+    if (v == null) continue;                                   // línea quitada: correcto
+    if (!v) enBlanco.push(mod);
+    else if (importesDe(v).some(x => x > 0)) conImporte.push(mod);
+  }
+  if (enBlanco.length) pb.push(`${enBlanco.length > 1 ? 'Los modelos' : 'El modelo'} ${listaY(enBlanco)} ${enBlanco.length > 1 ? 'quedaron' : 'quedó'} en blanco: si no aplican este trimestre, hay que indicarlo («No aplica»).`);
+  if (conImporte.length) pb.push(`Se indica importe en ${conImporte.length > 1 ? 'los modelos' : 'el modelo'} ${listaY(conImporte)}, pero este cliente no ${conImporte.length > 1 ? 'los' : 'lo'} liquida este trimestre.`);
+  // Última factura emitida del trimestre
+  const uf = ultimaEmitida(), vuf = valorLinea(cuerpo, /[uú]ltima\s+factura\s+emitida[^:\n]*:/i);
+  if (!vuf) pb.push('Falta la última factura emitida del trimestre.');
+  else {
+    const n = parseInt(uf.num.replace(/^.*?(\d+)$/, '$1'), 10), [dd, mm] = uf.fecha.split('/');
+    const ok = (vuf.match(/\d+/g) || []).some(x => parseInt(x, 10) === n) || new RegExp(`\\b0?${+dd}\\s*[/.-]\\s*0?${+mm}\\b`).test(vuf) ||
+      norm(vuf).includes(`${+dd} DE ${MESES_L[+mm - 1].toUpperCase()}`);
+    if (!ok) pb.push(`La última factura emitida del trimestre es la ${uf.num} (${uf.fecha}), no «${vuf}».`);
+  }
+  // Fecha límite para la conformidad
+  if (/x{3,}/i.test(cuerpo)) pb.push('Falta la fecha límite para dar la conformidad (sigue «xxxx»).');
+  else {
+    const i = norm(cuerpo).search(/A MAS TARDAR/);
+    if (i >= 0) {
+      const f = fechaDe(cuerpo.slice(i).split(/\n|\.(?:\s|$)/)[0]), hoy = new Date(ahora().toDateString()), fin = finPlazo();
+      if (!f) pb.push('Falta la fecha límite para dar la conformidad.');
+      else if (f < hoy) pb.push(`La fecha límite indicada (${fechaCorta(f)}) ya ha pasado.`);
+      else if (f > fin) pb.push(`La fecha límite indicada (${fechaCorta(f)}) es posterior al fin del plazo de presentación (${fechaCorta(fin)}).`);
+    }
+  }
+  if (/\(\s*nombre del responsable\s*\)/i.test(cuerpo)) pb.push('Falta el nombre del responsable en la firma.');
+  const huecos = huecosDe(cuerpo);
+  if (huecos.length) pb.push(`Quedan datos sin completar: ${nombresHuecos(huecos)}.`);
+  return pb;
+}
+/** Revisión del correo de presentación (plantilla «Presentación de impuesto»). */
+function revisaJustificante(m) {
+  const r = S.a3.pres.resultado, pb = problemasAdjuntos(m, 'just'), asunto = m.asunto || '', cuerpo = textoPropio(m.cuerpo), todo = asunto + '\n' + cuerpo;
+  if (!esRespuesta(m)) {
+    if (/\[\s*n[uú]mero\s*\]/i.test(asunto)) pb.push('En el asunto falta el número de modelo.');
+    else if (!/\b303\b/.test(asunto)) pb.push('El asunto no indica el Modelo 303.');
+    revisaEmpresaAsunto(pb, asunto, /\[\s*nombre de la empresa\s*\]/i);
+  }
+  revisaSaludo(pb, cuerpo);
+  if (/indicar el trimestre/i.test(cuerpo)) pb.push('Falta indicar el trimestre y el año de la declaración.');
+  else {
+    const tri = trimestreDe(cuerpo);
+    if (!tri) pb.push('No se indica el trimestre de la declaración.');
+    else if (tri !== CONFIG.periodo) pb.push(`Se indica el ${tri}, pero la declaración es del ${CONFIG.periodo}.`);
+    if (!new RegExp(`\\b${CONFIG.ejercicio}\\b`).test(cuerpo)) pb.push(`No se indica el año de la declaración (${CONFIG.ejercicio}).`);
+  }
+  const vm = valorLinea(cuerpo, /impuesto\s+presentado\s*:/i);
+  if (vm != null) {
+    if (/\[\s*\]/.test(vm) || !/\d/.test(vm)) pb.push('Falta el número de modelo en «Impuesto presentado».');
+    else if (!/\b303\b/.test(vm)) pb.push(`En «Impuesto presentado» figura «${vm}» y no el Modelo 303.`);
+  }
+  if (r) revisaImporte(pb, valorLinea(cuerpo, /importe\s*:/i), todo, r.importe, 'Falta el importe.', 'El importe indicado', 'el de la declaración');
+  if (/colocar los [uú]ltimos/i.test(cuerpo)) pb.push('Faltan los últimos 4 dígitos de la cuenta del cliente.');
+  else {
+    const i = norm(cuerpo).search(/FINALIZADA EN|TERMINADA EN|ACABADA EN/);
+    if (i >= 0) {
+      const grupos = cuerpo.slice(i).split(/\n|\.(?:\s|$)/)[0].match(/\d{4,}/g) || [];
+      if (!grupos.length) pb.push('Faltan los últimos 4 dígitos de la cuenta del cliente.');
+      else if (!grupos.some(x => x.endsWith(iban4()))) pb.push(`Los últimos dígitos de la cuenta (${grupos[0].slice(-4)}) no son los de la cuenta del cliente (…${iban4()}).`);
+    }
+  }
+  const huecos = huecosDe(cuerpo);
+  if (huecos.length) pb.push(`Quedan datos sin completar: ${nombresHuecos(huecos)}.`);
+  return pb;
+}
+const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
+function respondeCliente(m) {
+  const presentado = !!S.a3.pres.resultado, cuerpo = textoPropio(m.cuerpo), imp = fmtE(importeA3());
+  const base = { de: CT.cliente, hilo: m.hilo, asunto: 'Re: ' + sinPrefijos(m.asunto) };
+  const responde = (partes, extra) => programa(Object.assign(base, extra, { cuerpo: `${saludoHora()}:\n\n${partes.filter(Boolean).join('\n\n')}\n\nUn saludo,\n${FIRMA_CLIENTE}` + citaDe(m) }), ESPERA.cliente);
+  const revision = (paso, titulo, pb) => ({ paso, titulo, pb, cliente: true });
+  const notas = pb => (pb.length ? `Eso sí, en vuestro correo he visto algunos datos que faltaban o no cuadraban:\n${lista(pb)}` : '');
+  if (!presentado) {
+    // El aviso de «ya presentado» antes de presentar: el cliente no ha visto nada que autorizar
+    if (/^\s*presentaci[oó]n de impuesto/i.test(sinPrefijos(m.asunto)) || /ya hemos procedido a la presentaci[oó]n/i.test(cuerpo)) {
+      responde(['Me decís que ya está presentado, pero todavía no he recibido el borrador ni os he dado mi conformidad.', '¿Me enviáis el borrador para revisarlo antes de presentar, por favor?'],
+        { clave: 'consulta', revision: revision(12, 'Correo al cliente antes de su conformidad', ['Se envió el aviso de presentación sin haber presentado y sin la conformidad del cliente.']),
+          avisoTxt: `${CT.cliente.n} pide el borrador: le has enviado el aviso de presentación antes de tiempo (anotado como incidencia).` });
+      return;
+    }
+    const pb = revisaBorrador(m), ya = !!S.progreso.hitos.borradorEnviado, borr = m.adj.some(esBorrador);
+    hito('borradorEnviado');
+    const conf = `podéis presentarlo y cargar en nuestra cuenta terminada en ${iban4()} el importe de ${imp}`;
+    responde([
+      ya ? `Recibido de nuevo. Mi conformidad sigue en pie: ${conf}.`
+        : borr ? `He revisado el borrador del modelo 303 del tercer trimestre y os doy mi conformidad: ${conf}.`
+          : `No me ha llegado el borrador adjunto, pero os doy mi conformidad con lo que teníamos previsto: ${conf}.`,
+      'No necesitamos aplazamiento del IVA: pagaremos el importe completo.',
+      notas(pb),
+      pb.length ? 'No hace falta que me lo volváis a enviar: podéis continuar con la presentación. Os lo comento para que lo tengáis en cuenta.' : (ya ? '' : 'Gracias por enviármelo con tiempo.'),
+    ], { clave: 'autorizacion', revision: revision(12, 'Correo del borrador al cliente', pb),
+      avisoTxt: pb.length ? `${CT.cliente.n} da su conformidad, pero señala ${plural(pb.length, 'dato que faltaba o no cuadraba', 'datos que faltaban o no cuadraban')} (anotados como incidencias). Puedes continuar.` : null });
+    return;
+  }
+  // Ya presentada: se espera el aviso de presentación con el justificante
+  const tardio = !m.adj.some(a => a.doc === 'just') && (m.adj.some(esBorrador) || /^\s*borrador/i.test(sinPrefijos(m.asunto)) || /c[aá]lculo preliminar y borrador/i.test(cuerpo));
+  if (tardio) {
+    responde(['Este borrador ya lo revisé y os di mi conformidad.', 'Si la declaración ya está presentada, enviadme el aviso con el justificante de presentación, por favor.'],
+      { clave: 'consulta', revision: revision(20, 'Correo al cliente tras la presentación', ['Tras presentar se volvió a enviar el borrador en lugar del aviso de presentación.']),
+        avisoTxt: `${CT.cliente.n} esperaba el aviso de presentación con el justificante, no el borrador (anotado como incidencia).` });
+    return;
+  }
+  const pb = revisaJustificante(m), ya = !!S.progreso.hitos.justificanteEnviado, conJust = m.adj.some(a => a.doc === 'just');
+  hito('justificanteEnviado');
+  responde([
+    ya ? 'Recibido de nuevo, gracias.' : `Recibido, gracias por confirmarnos la presentación del modelo 303 del tercer trimestre.${conJust ? ' Archivo el justificante con la documentación del trimestre.' : ''}`,
+    'Tendremos saldo suficiente en la cuenta para el cargo.',
+    notas(pb),
+    pb.length ? 'No hace falta que lo volváis a enviar; os lo comento para la próxima vez.' : 'Muchas gracias por la gestión.',
+  ], { clave: 'acuse', revision: revision(20, 'Aviso de presentación al cliente', pb),
+    avisoTxt: pb.length ? `${CT.cliente.n} confirma la recepción, pero señala ${plural(pb.length, 'dato que faltaba o no cuadraba', 'datos que faltaban o no cuadraban')} (anotados como incidencias).` : null });
+}
+/** ¿Lleva el correo información fiscal del cliente? (adjuntos o el borrador / la presentación del 303) */
+const datosDelCliente = m => m.adj.length > 0 || /\b303\b|borrador|justificante|presentaci[oó]n de impuesto/i.test(m.asunto + '\n' + textoPropio(m.cuerpo));
+function respondeAjeno(m, ct) {
+  const b = buzon(), norte = ct === CT.norte, paso = S.a3.pres.resultado ? 20 : 12;
+  const firma = norte ? 'Contabilidad\nDistribuciones Álamo Norte Demo, S.L.' : 'Elena Lucero Gil\nReformas Lucero Demo SL';
+  if (!datosDelCliente(m)) {                                       // p. ej., contestar a su consulta del 347
+    programa({ de: ct, hilo: m.hilo, asunto: 'Re: ' + sinPrefijos(m.asunto), cuerpo: `Hola:\n\nRecibido, muchas gracias.\n\nUn saludo,\n${firma}` + citaDe(m) }, ESPERA.ajeno);
+    return;
+  }
+  b.stats.fugas++;
+  const quien = norte ? 'Distribuciones Álamo Norte Demo, S.L.' : 'Reformas Lucero Demo SL';
+  programa({ de: ct, hilo: m.hilo, asunto: 'Re: ' + sinPrefijos(m.asunto),
+    cuerpo: `Hola:\n\nNos ha llegado este correo, pero no es para nosotros: somos ${quien} y ${m.adj.length ? 'la documentación que adjuntáis es de otra empresa' : 'creemos que se refiere a otra empresa'}.\n\nLo hemos eliminado. Revisad el destinatario antes de enviar información fiscal de un cliente, por favor.\n\nUn saludo,\n${firma}` + citaDe(m),
+    revision: { paso, titulo: 'Correo enviado a otra empresa', pb: [`Se envió «${m.asunto}» a ${ct.e} (${quien}), que no es el cliente: brecha de confidencialidad.`], cliente: false } }, ESPERA.ajeno);
+  aviso(`Has enviado «${m.asunto}» a ${ct.e}, que no es la dirección del cliente. Enviar datos fiscales a otra empresa es una brecha de confidencialidad.`, 'warn');
+}
+function respondeLaura(m) {
+  const base = { de: CT.laura, hilo: m.hilo, asunto: 'Re: ' + sinPrefijos(m.asunto) };
+  if (!datosDelCliente(m)) { programa(Object.assign(base, { cuerpo: 'Hola:\n\nRecibido, gracias.\n\nLaura' + citaDe(m) }), ESPERA.laura); return; }
+  programa(Object.assign(base, {
+    cuerpo: `Hola:\n\nMe ha llegado a mí, pero esto tiene que ir al cliente: ${CT.cliente.n} <${CT.cliente.e}>. Es él quien tiene que recibirlo${S.a3.pres.resultado ? '' : ' y dar su conformidad'}.\n\nLaura` + citaDe(m),
+    revision: { paso: S.a3.pres.resultado ? 20 : 12, titulo: 'Correo enviado a una compañera', pb: ['Se envió a una compañera del despacho en lugar de al cliente.'], cliente: false } }), ESPERA.laura);
+}
+function rebote(m, e) {
+  const externo = !/\.simulador$/.test((e.split('@')[1] || '').toLowerCase());
+  return { de: CT.daemon, hilo: m.hilo, asunto: 'Delivery Status Notification (Failure)', clave: 'rebote',
+    cuerpo: externo
+      ? `Mensaje no entregado\n\nTu mensaje no se ha entregado a ${e}: este correo es una simulación y solo entrega mensajes a las direcciones ficticias del dominio «.simulador».\n\nNo se ha enviado nada fuera del simulador.`
+      : `No se ha encontrado la dirección\n\nTu mensaje no se ha entregado a ${e} porque no se ha encontrado la dirección o esta no puede recibir correo.\n\nLa respuesta del servidor remoto fue:\n550 5.1.1 La cuenta de correo a la que has intentado escribir no existe. Comprueba si hay errores tipográficos o espacios innecesarios en la dirección.`,
+    revision: { paso: S.a3.pres.resultado ? 20 : 12, titulo: 'Correo no entregado', pb: [externo ? `${e} no es una dirección del simulador: el correo no salió.` : `La dirección ${e} no existe: el correo no se entregó.`], cliente: false } };
+}
+/** Incidencias anotadas para la guía (solo los correos con algún fallo). */
+const revisionesConFallos = () => (S.correo && S.correo.revisiones ? S.correo.revisiones.filter(r => r.pb.length) : []);
+const incidenciasPaso = n => revisionesConFallos().filter(r => r.paso === n).reduce((a, r) => a + r.pb.length, 0);
+function cajaIncidencias() {
+  const rs = revisionesConFallos();
+  if (!rs.length) return '';
+  const total = rs.reduce((a, r) => a + r.pb.length, 0), vis = rs.slice(-4);
+  return `<div class="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+    <div class="mb-1 flex items-center justify-between font-semibold"><span>Incidencias anotadas en los correos</span><span class="rounded bg-amber-200 px-1.5">${total}</span></div>
+    ${vis.map(r => `<div class="mt-2"><div class="font-medium text-amber-950">Paso ${r.paso} · ${esc(r.titulo)} <span class="font-normal text-amber-700">(${esc(r.hora)})</span></div>
+      <ul class="mt-0.5 list-disc space-y-0.5 pl-4 leading-snug">${r.pb.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}
+    ${rs.length > vis.length ? `<div class="mt-2 text-amber-700">… y ${plural(rs.length - vis.length, 'correo más', 'correos más')} con incidencias.</div>` : ''}
+  </div>`;
+}
+
+/* --- Eventos propios del correo (se integran en el marco) --- */
+function inputCorreo(t, f) {
+  const b = buzon(), c = b.comp;
+  if (f === 'buscar') { b.vista.buscaTxt = t.value; guarda(); return; }
+  if (!c) return;
+  if (f === 'asunto') {
+    c.asunto = t.value;
+    const h = document.querySelector('.gm-cp-h .tt');
+    if (h) h.textContent = t.value.trim() || (c.tipo === 'resp' ? 'Responder' : c.tipo === 'reenv' ? 'Reenviar' : 'Mensaje nuevo');
+    guarda(); return;
+  }
+  if (f === 'cuerpo') { c.cuerpo = t.value; c.caret = t.selectionStart; guarda(); return; }
+  let val = t.value;
+  if (/[,;]/.test(val)) {                     // «,» o «;» cierran la dirección escrita
+    const partes = val.split(/[,;]/);
+    val = partes.pop();
+    partes.map(s => s.trim()).filter(Boolean).forEach(s => c[f].push(chipDe(s)));
+  }
+  c.txt[f] = val; c.foco = f; c.sugI = 0;
+  commit();
+}
+function focoCorreo(f) {
+  const c = S.correo && S.correo.comp;
+  if (!c) return;
+  if (f === 'asunto' || f === 'cuerpo') { const cambio = chipsPendientes(c); if (cambio || c.foco) { c.foco = null; commit(); } }
+  else if (['para', 'cc', 'cco'].includes(f) && c.foco !== f) { chipsPendientes(c, f); c.foco = f; commit(); }
+}
+function teclaCorreo(e) {
+  const t = e.target, f = t && t.dataset ? t.dataset.gm : null, b = S.correo;
+  if (!f || !b) return false;
+  const c = b.comp;
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && c && f !== 'buscar') { e.preventDefault(); enviaCorreo(); return true; }
+  if (f === 'buscar') {
+    if (e.key === 'Enter') { e.preventDefault(); aplicaBusqueda(t.value); return true; }
+    if (e.key === 'Escape') { e.preventDefault(); aplicaBusqueda(''); return true; }
+    return false;
+  }
+  if (!c) return false;
+  if (f === 'asunto' && e.key === 'Enter') { e.preventDefault(); const ta = document.querySelector('[data-key="gm-cuerpo"]'); if (ta) { ta.focus(); ta.setSelectionRange(0, 0); } return true; }
+  if (!['para', 'cc', 'cco'].includes(f)) return false;
+  const sug = c.foco === f ? sugerencias(c, f) : [];
+  if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && sug.length) {
+    e.preventDefault();
+    c.sugI = (Math.min(c.sugI, sug.length - 1) + (e.key === 'ArrowDown' ? 1 : -1) + sug.length) % sug.length;
+    commit(); return true;
+  }
+  if (e.key === 'Enter' || (e.key === 'Tab' && t.value.trim())) {
+    e.preventDefault();
+    if (!t.value.trim()) return true;
+    c[f].push(sug.length ? { n: sug[Math.min(c.sugI, sug.length - 1)].n, e: sug[Math.min(c.sugI, sug.length - 1)].e } : chipDe(t.value));
+    c.txt[f] = ''; c.sugI = 0;
+    commit(); return true;
+  }
+  if (e.key === 'Backspace' && !t.value && c[f].length) { e.preventDefault(); c[f].pop(); commit(); return true; }
+  if (e.key === 'Escape' && c.foco) { c.foco = null; commit(); return true; }
+  return false;
+}
+/** Escape dentro del correo: cierra el visor, el diálogo o el menú abiertos. */
+function escapeCorreo() {
+  const b = S.correo, t = tabActiva();
+  if (!b || !t || rutaDe(t) !== 'correo' || ventanaFoco() !== 'nav') return false;
+  if (b.dlg) { b.dlg = null; commit(); return true; }
+  if (b.visor) { b.visor = null; commit(); return true; }
+  if (b.menu) { b.menu = null; b.sub = null; commit(); return true; }
+  return false;
+}
+/** Clic fuera de un menú o de la lista de sugerencias: se cierran. */
+function clicFueraCorreo(t, e) {
+  const b = S.correo;
+  if (!b) return false;
+  let cambio = false;
+  const act = t ? t.dataset.act : '';
+  if (b.menu && !/^gm\.(cpMas|subPlant|envMenu|cuenta)$/.test(act)) { b.menu = null; b.sub = null; cambio = true; }
+  if (b.comp && b.comp.foco && !(e.target.closest && e.target.closest('.gm-cf'))) { b.comp.foco = null; cambio = true; }
+  return cambio;
+}
+/** Arranque: lo que quedó a medias al cerrar la página se entrega ahora; después, revisión cada segundo. */
+function arrancaCorreo() {
+  if (S.correo && S.correo.ver !== VER_CORREO) S.correo = null;   // plantillas o correos de partida cambiados: buzón nuevo
+  const b = S.correo;
+  if (b) {
+    b.visor = null; b.dlg = null; b.menu = null; b.sub = null;
+    if (b.snack && b.snack.hasta < Date.now()) b.snack = null;
+    tickCorreo();
+  }
+  setInterval(tickCorreo, 1000);
+}
+
+const ACT_GM = {
+  'gm.menuNav': () => { const v = buzon().vista; v.col = !v.col; commit(); },
+  'gm.redactar': () => abreCompose(),
+  'gm.carpeta': t => cambiaCarpeta(t.dataset.c),
+  'gm.mas': () => { const v = buzon().vista; v.mas = !v.mas; commit(); },
+  'gm.pestana': t => { const v = buzon().vista; Object.assign(v, { pestana: t.dataset.p, abierto: null, sel: [] }); commit(); },
+  'gm.abrir': t => abreHilo(+t.dataset.h),
+  'gm.volver': () => { buzon().vista.abierto = null; commit(); },
+  'gm.prev': () => { const l = listaHilos(), i = l.findIndex(x => x.h === buzon().vista.abierto); if (i > 0) abreHilo(l[i - 1].h); },
+  'gm.next': () => { const l = listaHilos(), i = l.findIndex(x => x.h === buzon().vista.abierto); if (i >= 0 && i < l.length - 1) abreHilo(l[i + 1].h); },
+  'gm.sel': t => { const v = buzon().vista, h = +t.dataset.h; v.sel = v.sel.includes(h) ? v.sel.filter(x => x !== h) : v.sel.concat(h); commit(); },
+  'gm.selTodo': () => { const v = buzon().vista, l = v.carpeta === 'drafts' ? [] : listaHilos().map(x => x.h); v.sel = v.sel.length >= l.length ? [] : l; commit(); },
+  'gm.estrella': t => {
+    const ms = mapaHilos().get(+t.dataset.h) || [];
+    if (ms.some(m => m.destacado)) ms.forEach(m => { m.destacado = false; }); else if (ms.length) ultimo(ms).destacado = true;
+    commit();
+  },
+  'gm.estrellaMsg': t => { const m = msgPorId(t.dataset.id); if (m) { m.destacado = !m.destacado; commit(); } },
+  'gm.archivar': t => mueve(objetivos(t), 'archivo'),
+  'gm.borrar': t => mueve(objetivos(t), 'trash'),
+  'gm.undoMov': () => { const b = buzon(); (b.mov || []).forEach(([id, c]) => { const m = msgPorId(id); if (m) m.carpeta = c; }); b.mov = null; b.snack = null; commit(); },
+  'gm.leido': () => { const v = buzon().vista; for (const h of v.sel) (mapaHilos().get(h) || []).forEach(m => { m.leido = true; }); v.sel = []; commit(); },
+  'gm.leidoFila': t => {
+    const ms = mapaHilos().get(+t.dataset.h) || [];
+    if (ms.some(m => !m.leido)) ms.forEach(m => { m.leido = true; }); else if (ms.length) ultimo(ms).leido = false;
+    commit();
+  },
+  'gm.noLeido': () => { const v = buzon().vista, ms = mapaHilos().get(v.abierto) || []; if (ms.length) ultimo(ms).leido = false; v.abierto = null; commit(); },
+  'gm.refrescar': () => { tickCorreo(); commit(); },
+  'gm.expande': t => { const v = buzon().vista, id = +t.dataset.id; v.exp = v.exp.includes(id) ? v.exp.filter(x => x !== id) : v.exp.concat(id); commit(); },
+  'gm.cita': t => { const v = buzon().vista, id = +t.dataset.id; v.citas = v.citas.includes(id) ? v.citas.filter(x => x !== id) : v.citas.concat(id); commit(); },
+  'gm.responder': t => responder(t.dataset.id, false),
+  'gm.reenviar': t => responder(t.dataset.id, true),
+  'gm.adj': t => { const b = buzon(); b.visor = { o: 'msg', id: +t.dataset.id, i: +t.dataset.i, k: `${t.dataset.id}-${t.dataset.i}` }; b.menu = null; commit(); },
+  'gm.adjComp': t => { const b = buzon(); b.visor = { o: 'comp', i: +t.dataset.i, k: 'c' + t.dataset.i }; commit(); },
+  'gm.adjDescargar': t => { const m = msgPorId(t.dataset.id); descargaAdj(m && m.adj[+t.dataset.i]); },
+  'gm.visCerrar': () => { buzon().visor = null; commit(); },
+  'gm.visDescargar': () => descargaAdj(adjVisor(buzon())),
+  'gm.buscar': () => { const i = document.querySelector('[data-key="gm-buscar"]'); aplicaBusqueda(i ? i.value : buzon().vista.buscaTxt); },
+  'gm.buscaBorra': () => aplicaBusqueda(''),
+  'gm.cuenta': () => { const b = buzon(); b.menu = b.menu === 'cuenta' ? null : 'cuenta'; commit(); },
+  'gm.otro': () => fueraCorreo(),
+  'gm.nada': () => {},
+  'gm.borradorAbre': t => abreBorrador(t.dataset.id),
+  // Ventana de redacción
+  'gm.cpMin': () => { const b = buzon(); if (b.comp) { b.comp.min = !b.comp.min; b.comp.max = false; b.menu = null; commit(); } },
+  'gm.cpMax': () => { const b = buzon(); if (b.comp) { b.comp.max = !b.comp.max; b.comp.min = false; commit(); } },
+  'gm.cpCerrar': () => { const b = buzon(); if (!b.comp) return; guardaBorrador(b.comp); b.comp = null; b.menu = null; b.visor = b.visor && b.visor.o === 'comp' ? null : b.visor; commit(); },
+  'gm.cpDescartar': () => {
+    const b = buzon(), c = b.comp;
+    if (!c) return;
+    b.descartado = JSON.parse(JSON.stringify(c));
+    b.borradores = b.borradores.filter(d => d.id !== c.id);
+    b.comp = null; b.menu = null;
+    snack('Borrador descartado.', [{ t: 'Deshacer', a: 'gm.recupera' }]);
+  },
+  'gm.recupera': () => { const b = buzon(); if (!b.descartado) return; if (b.comp) guardaBorrador(b.comp); b.comp = b.descartado; b.descartado = null; b.snack = null; commit(); },
+  'gm.focoCampo': t => enfoca('gm-' + t.dataset.f),
+  'gm.verCc': () => { const c = buzon().comp; if (c) { c.verCc = true; commit(); despues(() => enfoca('gm-cc')); } },
+  'gm.verCco': () => { const c = buzon().comp; if (c) { c.verCco = true; commit(); despues(() => enfoca('gm-cco')); } },
+  'gm.sug': t => {
+    const c = buzon().comp, f = t.dataset.f, d = CONTACTOS.concat([YO]).find(x => x.e === t.dataset.e);
+    if (!c || !d) return;
+    c[f].push({ n: d.n, e: d.e }); c.txt[f] = ''; c.sugI = 0; c.foco = f;
+    commit(); despues(() => enfoca('gm-' + f));
+  },
+  'gm.quitaDest': t => { const c = buzon().comp; if (c) { c[t.dataset.f].splice(+t.dataset.i, 1); commit(); } },
+  'gm.adjuntar': () => { const b = buzon(); b.menu = null; dialogoArchivo('nav', { modo: 'abrir', titulo: 'Abrir', ruta: b.ultCarpeta || DESCARGAS, accion: 'adjuntarCorreo' }); },
+  'gm.quitaAdj': t => { const b = buzon(), c = b.comp; if (c) { c.adj.splice(+t.dataset.i, 1); if (b.visor && b.visor.o === 'comp') b.visor = null; commit(); } },
+  'gm.cpMas': () => { const b = buzon(); b.menu = b.menu === 'mas' ? null : 'mas'; b.sub = null; commit(); },
+  'gm.subPlant': () => { const b = buzon(); b.menu = 'mas'; b.sub = b.sub === 'plant' ? null : 'plant'; commit(); },
+  'gm.plantilla': t => insertaPlantilla(t.dataset.id),
+  'gm.envMenu': () => { const b = buzon(); b.menu = b.menu === 'enviar' ? null : 'enviar'; commit(); },
+  'gm.cpOtro': () => { const b = buzon(); b.menu = null; b.sub = null; commit(); fueraCorreo(); },
+  'gm.enviar': () => enviaCorreo(),
+  'gm.dlg': t => { const b = buzon(), d = b.dlg, x = d && d.bts[+t.dataset.i]; b.dlg = null; if (x && x.a === 'enviar') enviaCorreo(true); else commit(); },
+  'gm.deshacer': () => deshacerEnvio(),
+  'gm.verEnviado': () => {
+    const b = buzon(), m = b.snack && msgPorId(b.snack.id);
+    b.snack = null;
+    if (!m) { commit(); return; }
+    Object.assign(b.vista, { carpeta: 'sent', busca: '', buscaTxt: '' });
+    abreHilo(m.hilo);
+  },
+  'gm.snackCerrar': () => { buzon().snack = null; commit(); },
+};
+
 /* ==== 13. VISOR DE PDF Y DOCUMENTOS ==================================== */
 // Todos los documentos llevan la marca «SIMULACIÓN – SIN VALIDEZ», datos ficticios y el dominio simulado: no sirven como justificante real.
 function abrePdf(doc, nombre, ruta) {
@@ -3271,7 +4692,27 @@ function semilla(txt) {
   for (const ch of txt) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
   return (alfabeto, n) => { let o = ''; for (let i = 0; i < n; i++) { h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0; o += alfabeto[h % alfabeto.length]; } return o; };
 }
-function paginasDoc(doc) {
+/**
+ * Datos ficticios estables de los justificantes de ejemplo que ya están en las carpetas
+ * (mismo nombre de fichero → mismos identificadores). La fecha y la hora salen del fichero.
+ */
+function datosEjemplo303(n) {
+  const m = /_303_(\dT)_/i.exec(n || '');
+  if (!m) return null;
+  const cod = Object.keys(FICHAS).find(c => norm(n).includes(norm(FICHAS[c].nombre.replace(/[.,]/g, '').replace(/\s+SL$/, ''))));
+  const f = cod && FICHAS[cod], d = f ? ((f.modelos['303'] || {})[m[1]] || {}) : {};
+  if (!f || !d.imp) return null;
+  const az = semilla(n), mes = { '1T': '04', '2T': '07', '3T': '10', '4T': '01' }[m[1]];
+  const ent = FS_BASE.find(e => e.tipo === 'pdf' && nombreDe(e.ruta).toLowerCase() === String(n).toLowerCase());
+  const [fe, hf] = ent && ent.fecha ? ent.fecha.split(' ') : [`15/${mes}/${CONFIG.ejercicio}`, '10:30'];
+  const mins = Math.max(0, (+hf.slice(0, 2)) * 60 + (+hf.slice(3, 5)) - 6);   // se presentó unos minutos antes de guardar el PDF
+  const just = '303' + az(DIG, 10), c = M303.calcular({ '07': Math.round(d.imp / 0.21), '09': d.imp });
+  return { f, per: m[1], c, imp: d.imp, j: { fecha: fe, hora: `${pad2(Math.floor(mins / 60))}:${pad2(mins % 60)}:${az('012345', 1)}${az(DIG, 1)}`,
+    registro: `${CONFIG.ejercicio}303${az(DIG, 8)}S`, csv: 'SIMU' + az(ALNUM, 12), just, nrc: just + 'SIMUL' + az(ALNUM, 4), nombre: f.nombre.replace(/[.,]/g, '').replace(/\s+/g, ' ') } };
+}
+/** Importe a ingresar que muestra un borrador (el de a3 o el de la Sede). */
+const importeDoc = doc => doc === 'borradorSede' && S.nav.form && S.nav.form.c ? S.nav.form.c['71'] : casillas303()['71'];
+function paginasDoc(doc, nombre) {
   const k = (pares) => `<div class="doc-k">${pares.map(([a, b]) => `<div>${esc(a)}</div><div><b>${esc(b)}</b></div>`).join('')}</div>`;
   if (doc === 'just') {
     const r = S.a3.pres.resultado;
@@ -3293,17 +4734,9 @@ function paginasDoc(doc) {
     return paginas303({ f: OBJ, per: CONFIG.periodo, c, j: null });
   }
   // PDF ya guardados en las carpetas: los del 303 se muestran como justificantes de ejemplo
-  const n = S.pdf.nombre || '', m = /_303_(\dT)_/i.exec(n);
-  if (m) {
-    const cod = Object.keys(FICHAS).find(c => norm(n).includes(norm(FICHAS[c].nombre.replace(/[.,]/g, '').replace(/\s+SL$/, ''))));
-    const f = cod && FICHAS[cod], d = f ? ((f.modelos['303'] || {})[m[1]] || {}) : {};
-    if (f && d.imp) {
-      const az = semilla(n), mes = { '1T': '04', '2T': '07', '3T': '10', '4T': '01' }[m[1]];
-      const just = '303' + az(DIG, 10), c = M303.calcular({ '07': Math.round(d.imp / 0.21), '09': d.imp });
-      return paginas303({ f, per: m[1], c, j: { fecha: `15/${mes}/${CONFIG.ejercicio}`, hora: `10:${az('012345', 1)}${az(DIG, 1)}:${az('012345', 1)}${az(DIG, 1)}`,
-        registro: `${CONFIG.ejercicio}303${az(DIG, 8)}S`, csv: 'SIMU' + az(ALNUM, 12), just, nrc: just + 'SIMUL' + az(ALNUM, 4), nombre: f.nombre.replace(/[.,]/g, '').replace(/\s+/g, ' ') } });
-    }
-  }
+  const n = nombre != null ? nombre : (S.pdf.nombre || '');
+  const x = datosEjemplo303(n);
+  if (x) return paginas303(x);
   return [`${cabDoc('Documento')}<div class="doc-t">${esc(n.replace(/\.pdf$/i, ''))}</div>
     <p style="margin-top:14px;color:#555">Documento de ejemplo del simulador. Su contenido no forma parte del ejercicio.</p>${pieDoc()}`];
 }
@@ -3326,6 +4759,7 @@ ACC_ARCHIVO.guardarPdf = (w, destino) => {
   const d = ahora();
   S.fs[destino] = { tipo: 'pdf', doc: S.pdf.doc, fecha: `${fechaTxt(d)} ${horaTxt(d)}`, kb: S.pdf.doc === 'just' ? 161 : 96 };
   S.pdf.ruta = destino; S.pdf.nombre = nombreDe(destino); S.pdf.ultCarpeta = padreDe(destino);
+  if (S.pdf.doc === 'borradorA3' || S.pdf.doc === 'borradorSede') hito('borradorGuardado');
   if (S.pdf.doc !== 'just') { aviso(`Guardado en ${destino}`); return; }
   if (padreDe(destino).toLowerCase() !== RUTA_IMPUESTOS.toLowerCase()) {
     aviso(`Guardado en ${padreDe(destino)}. El justificante tiene que quedar en la carpeta del cliente: ${RUTA_IMPUESTOS}`, 'warn');
@@ -3346,6 +4780,7 @@ function pintaBarraSim() {
   const p = PASOS[S.progreso.paso - 1];
   const pct = Math.round(S.progreso.completados.length / PASOS.length * 100);
   const b = 'rounded px-2.5 py-1 text-xs font-medium';
+  const nCorreo = S.correo ? noLeidos() : 0;
   const titulo = S.ui.fin ? '<span class="truncate text-xs font-medium text-emerald-300">Ejercicio completado</span>'
     : `<span class="whitespace-nowrap text-xs text-slate-300">Paso <b class="text-white">${p.n}</b> de ${PASOS.length}</span><span class="truncate text-xs font-medium text-white">${esc(p.t)}</span>`;
   return `<div class="flex items-center gap-2">
@@ -3359,6 +4794,7 @@ function pintaBarraSim() {
     <div class="flex shrink-0 items-center gap-1.5">
       <button type="button" data-act="sim.a3" title="Ir a a3ASESOR | eco" class="${b} bg-slate-700 text-white hover:bg-slate-600">a3</button>
       <button type="button" data-act="sim.aeat" title="Ir al navegador (Sede AEAT)" class="${b} bg-slate-700 text-white hover:bg-slate-600">AEAT</button>
+      <button type="button" data-act="sim.correo" title="Abrir el correo del despacho (en el navegador)" class="${b} bg-slate-700 text-white hover:bg-slate-600">Correo${nCorreo ? ` <span class="ml-0.5 rounded-full bg-rose-500 px-1.5 text-[10px] font-bold">${nCorreo}</span>` : ''}</button>
       <button type="button" data-act="sim.guia" class="${b} bg-slate-700 text-white hover:bg-slate-600">${S.ui.guia ? 'Ocultar guía' : 'Guía'}</button>
       <button type="button" data-act="sim.reset" class="${b} text-rose-200 hover:bg-rose-900/50">Reiniciar</button>
     </div>`;
@@ -3380,14 +4816,18 @@ function pintaGuia() {
         return `<li class="flex gap-2 text-xs ${ok ? 'text-slate-400 line-through' : 'text-slate-800'}"><span class="${ok ? 'text-emerald-500' : 'text-slate-400'}">${ok ? '✓' : '○'}</span><span>${esc(h.t)}</span></li>`;
       }).join('')}</ul>`;
     }
+    const inc = incidenciasPaso(p.n);
+    const marca = inc ? ` <span class="ml-1 whitespace-nowrap rounded bg-amber-100 px-1 text-[10px] font-semibold text-amber-800" title="Incidencias anotadas en los correos de este paso">⚠ ${inc}</span>` : '';
     return `<li class="rounded-md px-2 py-1.5 ${actual ? 'bg-sky-50 ring-1 ring-sky-200' : ''}"><div class="flex items-start gap-2">${num}<div class="min-w-0 flex-1">
-      <div class="text-xs font-medium ${hecho ? 'text-slate-400' : actual ? 'text-sky-900' : 'text-slate-700'}">${esc(p.t)}</div>${cuerpo}</div></div></li>`;
+      <div class="text-xs font-medium ${hecho ? 'text-slate-400' : actual ? 'text-sky-900' : 'text-slate-700'}">${esc(p.t)}${marca}</div>${cuerpo}</div></div></li>`;
   };
   const r = S.a3.pres.resultado;
   const fin = S.ui.fin ? `<div class="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-900">
       <div class="mb-1 text-sm font-semibold">¡Ejercicio completado!</div>
-      <p class="leading-relaxed">Has presentado el Modelo 303 del ${CONFIG.periodo} de principio a fin: cálculo en a3, fichero, Sede, pago con NRC, presentación desde a3, justificante guardado y estado EI.</p>
+      <p class="leading-relaxed">Has presentado el Modelo 303 del ${CONFIG.periodo} de principio a fin: cálculo en a3, conformidad del cliente por correo, fichero, Sede, pago con NRC, presentación desde a3, justificante guardado, estado EI y aviso de presentación al cliente.</p>
       ${r ? `<div class="mt-2 space-y-0.5 font-mono text-[11px]"><div>Importe: ${fmtE(r.importe)}</div><div>NRC: ${esc(r.nrc)}</div><div>CSV: ${esc(r.csv)}</div></div>` : ''}
+      ${S.correo ? (() => { const st = S.correo.stats, n = revisionesConFallos().reduce((a, r) => a + r.pb.length, 0);
+        return `<p class="mt-2 text-[11px] text-emerald-800">Correo: ${st.enviados} ${st.enviados === 1 ? 'mensaje enviado' : 'mensajes enviados'} · ${n ? `<b>${n} ${n === 1 ? 'incidencia anotada' : 'incidencias anotadas'}</b> (detalle abajo)` : 'sin incidencias'}${st.rebotes ? ` · ${st.rebotes} no entregados` : ''}${st.fugas ? ` · ${st.fugas} a otra empresa` : ''}.</p>`; })() : ''}
       <p class="mt-2 text-[11px] text-emerald-800">Pulsa «Reiniciar» (arriba) para repetirlo desde el principio.</p></div>` : '';
   g.innerHTML = `<div class="space-y-4 p-4">
     <div class="flex items-center justify-between"><h2 class="text-sm font-semibold text-slate-900">Guía del ejercicio</h2>
@@ -3398,9 +4838,11 @@ function pintaGuia() {
       <div><span class="text-slate-500">Código a3:</span> ${esc(OBJ.cod)} · <span class="text-slate-500">NIF:</span> ${esc(OBJ.nif)}</div>
       <div><span class="text-slate-500">Modelo:</span> 303 · ${esc(CONFIG.periodo)} ${CONFIG.ejercicio} (julio-septiembre)</div>
       <div><span class="text-slate-500">Forma de pago:</span> NRC (cargo en cuenta desde la Sede)</div>
+      <div><span class="text-slate-500">Contacto del cliente:</span> ${esc(CT.cliente.n)} · <span class="select-all">${esc(CT.cliente.e)}</span></div>
       <div><span class="text-slate-500">Fecha de trabajo:</span> 16/10/${CONFIG.ejercicio}</div>
     </div>
     ${fin}
+    ${cajaIncidencias()}
     <ol class="space-y-1">${PASOS.map(item).join('')}</ol>
     <p class="text-[11px] leading-relaxed text-slate-500">Simulador de formación con datos ficticios. No se conecta con la Agencia Tributaria ni con a3. El certificado, el CSV y el NRC son de prueba. Tu progreso se guarda en este navegador.</p>
   </div>`;
@@ -3573,6 +5015,7 @@ const ACT = {
   'br.adelante': () => { const t = tabActiva(); if (t && t.pos < t.hist.length - 1) { t.pos++; commit(); } },
   'br.recarga': () => recargaPestana(),
   'br.marcador': () => navega('sede/inicio'),
+  'br.marcadorCorreo': () => navega('correo'),
   'br.url': () => enfoca('br-url'),
   // Sede
   'sd.ir': t => navega(t.dataset.r),
@@ -3617,7 +5060,10 @@ const ACT = {
   'z.validar': () => { S.nav.form.errores = true; commit(); aviso('Validación: 1 aviso (31190) y ningún error.'); },
   'z.cerrarErr': () => { S.nav.form.errores = false; commit(); },
   'z.iraviso': () => { S.nav.form.pag = 4; commit(); },
-  'z.presentar': () => abreFormalizar(),
+  'z.presentar': () => {
+    if (!S.progreso.hitos.autorizacionLeida) { aviso('Antes de presentar hace falta la conformidad del cliente: envíale el borrador por correo (paso 12) y abre su respuesta (paso 13).', 'warn'); return; }
+    abreFormalizar();
+  },
   'z.otro': () => fuera(),
   'z.pagar': () => iniciaPago(),
   'z.recuperar': () => {
@@ -3630,7 +5076,7 @@ const ACT = {
     S.fs[ruta] = { tipo: 'dat', fecha: `${fechaTxt()} ${horaTxt()}`, kb: 2, contenido: generaDAT(OBJ, String(CONFIG.ejercicio), CONFIG.periodo, f.c) };
     aviso(`Fichero exportado a Descargas: ${nombreDe(ruta)}`); commit();
   },
-  'z.firmar': () => aviso('En este ejercicio la declaración se presenta desde a3 (Presentación directa) con el NRC: no firmes desde la Sede. Copia el NRC y vuelve a a3eco (paso 14).', 'warn'),
+  'z.firmar': () => aviso('En este ejercicio la declaración se presenta desde a3 (Presentación directa) con el NRC: no firmes desde la Sede. Copia el NRC y vuelve a a3eco (paso 16).', 'warn'),
   'z.cancelarFz': () => { S.nav.form.formalizar = null; commit(); },
   'z.msgOk': () => { S.nav.form.msg = null; commit(); },
   // Pago de impuesto y obtención de NRC
@@ -3650,7 +5096,7 @@ const ACT = {
   'pg.modificar': () => { const g = pasarela(); g.fase = 'datos'; g.err = null; commit(); },
   'pg.firmar': () => confirmaPago(),
   'pg.justificante': () => abrePdf('justPago', `Justificante de pago ${S.nav.pago ? S.nav.pago.nrc : ''}.pdf`),
-  'pg.presentar': () => aviso('En este ejercicio la declaración se presenta desde a3 con este NRC: cópialo (Ctrl+C) y pégalo en «Presentación directa» (paso 14).', 'warn'),
+  'pg.presentar': () => aviso('En este ejercicio la declaración se presenta desde a3 con este NRC: cópialo (Ctrl+C) y pégalo en «Presentación directa» (paso 16).', 'warn'),
   // Visor de PDF
   'pv.zoom': t => { S.pdf.zoom = Math.max(50, Math.min(200, (S.pdf.zoom || 100) + +t.dataset.d)); commit(); },
   'pv.guardar': () => guardaPdfComo(),
@@ -3658,11 +5104,13 @@ const ACT = {
   // Marco del simulador
   'sim.a3': () => irA3(),
   'sim.aeat': () => irAEAT(),
+  'sim.correo': () => abreCorreo(),
   'sim.guia': () => { S.ui.guia = !S.ui.guia; commit(); },
   'sim.reset': () => confirmaReinicio(),
   'sim.reset.no': () => { $('#modal').innerHTML = ''; },
   'sim.reset.si': () => { $('#modal').innerHTML = ''; reinicia(); },
 };
+Object.assign(ACT, ACT_GM);   // correo del despacho
 
 /* --- Campos (data-campo) que cambian el estado --- */
 const CAMPOS = {
@@ -3691,6 +5139,7 @@ document.addEventListener('click', e => {
   let repinta = false;
   if (S.a3.eco.menu && !(t && /^e\.(menu|item)$/.test(t.dataset.act))) { S.a3.eco.menu = null; repinta = true; }
   if (S.nav.form && S.nav.form.apartados && !(t && /^z\.apartado/.test(t.dataset.act))) { S.nav.form.apartados = false; repinta = true; }
+  if (clicFueraCorreo(t, e)) repinta = true;
   if (t && !t.disabled && !t.classList.contains('dis') && !t.classList.contains('off')) { const fn = ACT[t.dataset.act]; if (fn) fn(t, e); }
   if (repinta) commit();
 });
@@ -3720,8 +5169,12 @@ document.addEventListener('input', e => {
     if (S.nav.form && S.nav.form.formalizar) { S.nav.form.formalizar.nrc = t.value.toUpperCase(); guarda(); }
   } else if (ds.campo === 'pgIban') {
     if (S.nav.pasarela) { S.nav.pasarela.iban = t.value; S.nav.pasarela.err = null; guarda(); }
-  }
+  } else if (ds.gm) inputCorreo(t, ds.gm);
 });
+// Correo: al pasar a otro campo, lo escrito en «Para» se convierte en destinatario
+document.addEventListener('focusin', e => { const g = e.target && e.target.dataset ? e.target.dataset.gm : null; if (g) focoCorreo(g); });
+// Botones que no deben quitar el foco del campo en el que se escribe (sugerencias, Enviar, menús)
+document.addEventListener('mousedown', e => { if (e.target.closest && e.target.closest('[data-nofoco]')) e.preventDefault(); });
 // Pegar en «Nombre» del diálogo Abrir: si el portapapeles del sistema no tiene texto (permiso denegado),
 // se usa la ruta que el simulador copió.
 document.addEventListener('paste', e => {
@@ -3767,6 +5220,8 @@ document.addEventListener('keydown', e => {
     }
     return;
   }
+  if (teclaCorreo(e)) return;
+  if (e.key === 'Escape' && escapeCorreo()) return;
   if (e.key === 'Enter' && e.target.dataset) {
     const c = e.target.dataset.campo;
     if (c === 'brUrl') { e.preventDefault(); navegaUrl(e.target.value); return; }
@@ -3783,6 +5238,7 @@ window.addEventListener('beforeunload', () => { acumulaReloj(); guarda(); });
 // Arranque: las esperas que se cortaron al recargar la página vuelven a su estado estable
 if (S.a3.pres.fase === 'enviando') S.a3.pres.fase = S.a3.pres.resultado ? 'resultado' : 'opciones';
 if (S.nav.pasarela && S.nav.pasarela.fase === 'enviando') S.nav.pasarela.fase = S.nav.pago ? 'ok' : 'enviar';
+arrancaCorreo();
 pinta();
 encaja();
 if (window.ResizeObserver) new ResizeObserver(encaja).observe($('#stage'));
@@ -3793,7 +5249,7 @@ if (!S.ui.bienvenida) {
 }
 
 // Acceso para depuración desde la consola del navegador
-window.SIM = { estado: () => S, M303, resultado303, generaDAT, leeDAT, casillas: casillas303, abrePdf };
+window.SIM = { estado: () => S, M303, resultado303, generaDAT, leeDAT, casillas: casillas303, abrePdf, buzon, tickCorreo, plantillas: PLANTILLAS };
 })();
 </script>
 </body>
